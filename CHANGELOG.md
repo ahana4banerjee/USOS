@@ -27,6 +27,7 @@
   - `baseline_sensors` ran 43s+ steady at `health=100(HEALTHY)`, `faults=0`, `cpu=0.5%`, `heap=295328B`, `ram=8313B`, `drops=0`, `hwm=2520B`.
   - `stage4_fault_injection` demonstrated `HEALTHY(99) → DEGRADED(93→90) → FAULT(89) → DEGRADED(88→94) → HEALTHY(94→96)` with `TIMEOUT`, `COMM_FAILURE`, `BUS_NACK`, `BUS_UNAVAILABLE`, `NAN_VALUE`, `OUT_OF_RANGE`, and `STUCK_VALUE` classifications.
   - Physical ESP32 sensor fault tests remain pending hardware availability.
+- **Documentation Audit Correction (2026-12-01):** Audited `Stage4_Benchmark_Report.md` against the `12909e3` `.map` build (`20,892 B` DRAM / `+7,456 B` net vs. `8,313 B` gross `libUSOS.a`), qualified the 43s heap stability claim, clarified `q=0/0/16` queue metrics, labeled Conventional-vs-USOS CPU (`0%` vs `0.5%`) as indicative due to differing measurement methods, and separated Wokwi-verified faults from host-only unit-tested faults.
 
 ---
 

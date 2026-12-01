@@ -88,6 +88,7 @@ flowchart LR
 - **Dependencies:** Phase 4-1 Stage 3.
 - **Validation Criteria:** Injected faults (NACK, disconnect, NaN, out-of-range, low heap) deterministically trigger expected fault classes and health transitions without flapping.
 - **Definition of Done:** 100% pass on host unit tests for all fault classes and health hysteresis rules.
+- **Verification Status:** Implementation complete; 100% host unit tests passed (`tests/unit/test_stage4.c`); Wokwi simulation validated (`examples/stage4_fault_injection/` + `examples/baseline_sensors/`); physical ESP32 hardware fault validation remains pending hardware availability.
 
 ### Stage 5: Recovery Engine `[MANDATORY — NEXT]`
 - **Objective:** Execute bounded, tiered self-healing actions and post-recovery verification.
