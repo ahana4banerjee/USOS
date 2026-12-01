@@ -3,6 +3,7 @@
 #include "usos_hw_monitor.h"
 #include "usos_runtime_monitor.h"
 #include "usos_resource_monitor.h"
+#include "usos_reliability.h"
 #include "usos_registry.h"
 #include "usos_pal_rtos.h"
 #include <stddef.h>
@@ -35,6 +36,7 @@ void usos_observation_process_event(const usos_obs_event_t *ev)
                                               ev->timestamp_ms);
                 }
             }
+            usos_reliability_on_sensor_event(ev->component_id, ev->timestamp_ms);
             break;
         }
         case USOS_OBS_HARDWARE:
@@ -57,20 +59,24 @@ void usos_observation_tick(uint32_t now_ms)
     usos_sensor_monitor_check_missed(now_ms);
     usos_runtime_monitor_sample(now_ms);
     const usos_runtime_stats_t *rt = usos_runtime_monitor_get();
+    usos_reliability_tick(now_ms);
     usos_resource_monitor_sample(rt);
 
 #if USOS_OBS_LOG_SUMMARY
     const usos_resource_stats_t *res = usos_resource_monitor_get();
-    if (rt != NULL && res != NULL) {
+    const usos_system_health_t *sys = usos_health_engine_get_system();
+    if (rt != NULL && res != NULL && sys != NULL) {
         uint16_t cpu_whole = (rt->total_cpu_permille == 0xFFFFU) ? 255U : (rt->total_cpu_permille / 10U);
         uint16_t cpu_tenths = (rt->total_cpu_permille == 0xFFFFU) ? 0U : (rt->total_cpu_permille % 10U);
         usos_pal_log("USOS_OBS",
-                     "tasks=%u cpu=%u.%u%% heap=%luB(min=%luB) | ram=%luB q=%lu/%lu/%u drops=%lu hwm=%luB",
+                     "health=%u(%s) faults=%lu | tasks=%u cpu=%u.%u%% heap=%luB | ram=%luB q=%lu/%lu/%u drops=%lu hwm=%luB",
+                     (unsigned)sys->score,
+                     usos_health_state_str(sys->state),
+                     (unsigned long)usos_fault_history_total_recorded(),
                      (unsigned)rt->task_count,
                      (unsigned)cpu_whole,
                      (unsigned)cpu_tenths,
                      (unsigned long)rt->free_heap_bytes,
-                     (unsigned long)rt->min_free_heap_bytes,
                      (unsigned long)res->static_ram_bytes,
                      (unsigned long)res->obs_queue_interval_peak,
                      (unsigned long)res->obs_queue_peak,

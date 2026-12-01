@@ -1,6 +1,7 @@
 #include "usos_types.h"
 #include "usos_registry.h"
 #include "usos_observation.h"
+#include "usos_reliability.h"
 #include "usos_pal_rtos.h"
 #include <stdbool.h>
 #include <stddef.h>
@@ -42,6 +43,7 @@ void __wrap_app_main(void)
             return;
         }
         usos_observation_init();
+        usos_reliability_init();
         if (usos_pal_rtos_init() != 0) {
             usos_pal_log("USOS", "FATAL: RTOS PAL init failed");
             return;
