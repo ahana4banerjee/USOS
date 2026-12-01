@@ -272,9 +272,9 @@ USOS addresses this by centralizing observation, health assessment, fault detect
 
 | ID | Requirement | Tag |
 | :--- | :--- | :--- |
-| `TST-001` | Core platform-independent modules (Health, Fault, Adaptive, Recovery) shall achieve unit test coverage on host using Unity/CMock with mocked PAL. | `[CORE / MANDATORY]` |
-| `TST-002` | End-to-end integration and fault-injection scenarios shall be validated in Wokwi simulation before physical hardware testing. | `[CORE / MANDATORY]` |
-| `TST-003` | Physical ESP32 hardware tests shall validate real sensor faults (disconnected wire, I2C NACK, timeout, noisy/stuck ADC) for DHT22, BMP280, HC-SR04, and LDR. | `[CORE / MANDATORY]` |
+| `TST-001` | Core platform-independent modules (Health, Fault, Adaptive, Recovery) shall achieve unit test coverage on host using Unity/C host tests with mocked PAL (`Host Unit Tested`). | `[CORE / MANDATORY]` |
+| `TST-002` | End-to-end integration and fault-injection scenarios shall be validated in Wokwi ESP32 simulation (`Wokwi Simulation Validated`) while physical hardware is pending. | `[CORE / MANDATORY]` |
+| `TST-003` | Physical ESP32 hardware tests shall validate real sensor faults (disconnected wire, I2C NACK, timeout, noisy/stuck ADC) for DHT22, BMP280, HC-SR04, and LDR when hardware is arranged (`Physical Hardware Validation Pending`). | `[CORE / MANDATORY]` |
 | `TST-004` | Experimental evaluation (Phase 4-2 Stage 6) shall quantitatively compare a Conventional Fixed-Rate System vs. USOS across integration effort, resource overhead, reliability, adaptation, and scalability. | `[CORE / MANDATORY]` |
 
 ---
