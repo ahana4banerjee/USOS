@@ -88,7 +88,7 @@ flowchart LR
 - **Dependencies:** Phase 4-1 Stage 3.
 - **Validation Criteria:** Injected faults (NACK, disconnect, NaN, out-of-range, low heap) deterministically trigger expected fault classes and health transitions without flapping.
 - **Definition of Done:** 100% pass on host unit tests for all fault classes and health hysteresis rules.
-- **Verification Status:** Implementation complete; 100% host unit tests passed (`tests/unit/test_stage4.c`); Wokwi simulation validated (`examples/stage4_fault_injection/` + `examples/baseline_sensors/`); physical ESP32 hardware fault validation remains pending hardware availability.
+- **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage4.c`, 100% pass); **Wokwi Simulation Validated** (`examples/stage4_fault_injection/` + `examples/baseline_sensors/`); **Physical Hardware Validation Pending**.
 
 ### Stage 5: Recovery Engine `[MANDATORY — NEXT]`
 - **Objective:** Execute bounded, tiered self-healing actions and post-recovery verification.
@@ -123,6 +123,17 @@ flowchart LR
 - **Dependencies:** Phase 4-1 Stages 5 and 6.
 - **Validation Criteria:** Live ESP32 telemetry renders on React UI; disconnecting MQTT/Wi-Fi does not interrupt local USOS recovery.
 - **Definition of Done:** End-to-end Phase 4-1 acceptance criteria (`SRS.md` Section 25) verified.
+
+### Stage 8: Final Integration & Developer Experience Refactoring `[MANDATORY]`
+- **Objective:** Eliminate manual `__wrap_*`, `__real_*`, and trampoline boilerplate from user applications so integration requires **only** `#include "usos.h"` and `USOS_ADAPTER(...)`.
+- **Tasks:**
+  - Automate or internalize wrapper and trampoline generation inside USOS / CMake build helpers (`usos_register_adapter()`).
+  - Preserve existing application-facing APIs and Stage 2–7 core reliability behavior.
+  - Refactor reference examples to demonstrate pure two-element integration (`#include "usos.h"` + `USOS_ADAPTER(...)`).
+- **Expected Deliverables:** Updated `usos.h`, CMake codegen/macro helpers, and zero-boilerplate reference examples.
+- **Dependencies:** Phase 4-1 Stage 7.
+- **Validation Criteria:** Host unit tests (`Host Unit Tested`) and Wokwi simulations (`Wokwi Simulation Validated`) pass with zero manual wrapper/trampoline code in `main.c`.
+- **Definition of Done:** Application integration requires only `#include "usos.h"` and `USOS_ADAPTER(...)`; `Physical Hardware Validation Pending` until hardware bench testing.
 
 ---
 
