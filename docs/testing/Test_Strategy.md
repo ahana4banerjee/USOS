@@ -8,12 +8,12 @@
 
 ## 1. Testing Pyramid
 
-| Level | Scope | Tools | Target Environment |
-| :--- | :--- | :--- | :--- |
-| **1. Host Unit Tests** | Health scoring, hysteresis, fault rules, adaptive clamping, recovery state machine, ring buffers. | Unity / CMock, CMake, GCC | Host OS (CI, no hardware) |
-| **2. Simulation Integration** | Full USOS + FreeRTOS + virtual sensors (DHT22, BMP280, HC-SR04, LDR) + fault injection. | Wokwi ESP32 Simulator | Virtual ESP32 |
-| **3. Hardware-in-the-Loop** | Physical ESP32 + real sensors, real I2C NACKs, disconnected wires, Wi-Fi drop tests. | ESP32, Logic Analyzer / Serial | Physical Bench |
-| **4. End-to-End Dashboard** | MQTT → FastAPI → PostgreSQL → React UI verification. | Mosquitto, pytest, Playwright/manual | Host + ESP32 |
+| Level | Scope | Tools | Target Environment | Standardized Status Term |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Host Unit Tests** | Health scoring, hysteresis, fault rules, adaptive clamping, recovery state machine, ring buffers. | Host C tests, CMake, GCC | Host OS (CI, no hardware) | `Host Unit Tested` |
+| **2. Simulation Integration** | Full USOS + FreeRTOS + virtual sensors (DHT22, BMP280, HC-SR04, LDR) + fault injection. | Wokwi ESP32 Simulator | Virtual ESP32 | `Wokwi Simulation Validated` |
+| **3. Hardware-in-the-Loop** | Physical ESP32 + real sensors, real I2C NACKs, disconnected wires, Wi-Fi drop tests. | ESP32, Logic Analyzer / Serial | Physical Bench | `Physical Hardware Validation Pending` |
+| **4. End-to-End Dashboard** | MQTT → FastAPI → PostgreSQL → React UI verification. | Mosquitto, pytest, Playwright/manual | Host + ESP32 | Planned (Stage 7) |
 
 ---
 
@@ -37,8 +37,9 @@
 
 ## 2.2 Stage 4 Health & Fault Validation Procedures
 
-1. **Host Unit Tests (`tests/unit/test_stage4.c`):** Validate fault history ring buffer capacity/overwrite/chronological order, hysteresis state transitions (`HEALTHY → DEGRADED → FAULT → RECOVERY → HEALTHY`), deduplicated active-fault latching, and all sensor/bus/runtime/memory/stack fault classes.
-2. **Wokwi Fault Injection (`examples/stage4_fault_injection/`):** Run deterministic 20-cycle fault-injection schedule (I2C NACK, DHT22 NaN + out-of-range, HC-SR04 timeout, LDR stuck) and verify `[USOS_FLT]` and `[STAGE4]` factor breakdown logs. *(Physical ESP32 hardware fault tests remain pending hardware availability.)*
+1. **Host Unit Tests (`tests/unit/test_stage4.c`) [`Host Unit Tested`]:** Validate fault history ring buffer capacity/overwrite/chronological order, hysteresis state transitions (`HEALTHY → DEGRADED → FAULT → RECOVERY → HEALTHY`), deduplicated active-fault latching, and all sensor/bus/runtime/memory/stack fault classes.
+2. **Wokwi Fault Injection (`examples/stage4_fault_injection/`) [`Wokwi Simulation Validated`]:** Run deterministic 30-cycle fault-injection schedule (I2C NACK, DHT22 NaN + out-of-range, HC-SR04 timeout, LDR stuck) and verify `[USOS_FLT]` and `[STAGE4]` factor breakdown logs.
+3. **Physical Hardware [`Physical Hardware Validation Pending`]:** Real ESP32 + physical sensor fault injection will be executed once hardware is arranged.
 
 ---
 
