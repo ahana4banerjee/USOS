@@ -6,6 +6,27 @@
 
 ---
 
+## [Phase 4-1 — Stage 4: Health and Fault Engine] — 2026-12-01
+
+### What We Built
+- **Fault History Ring Buffer (`src/reliability/usos_fault_history.c`):** Static `CONFIG_USOS_FAULT_HISTORY_SIZE` (default `32`) circular buffer with zero `malloc`, overwrite counting, and chronological retrieval.
+- **Health Assessment Engine (`src/reliability/usos_health_engine.c`):** Deterministic `0–100` integer scoring across 6 weighted factors (`comm`, `validity`, `latency`, `freshness`, `runtime`, `memory`), hysteresis state machine (`HEALTHY`, `DEGRADED`, `FAULT`, `RECOVERY`), system-level escalation on critical runtime/memory faults, and Stage 5 recovery hooks.
+- **Fault Detection Engine (`src/reliability/usos_fault_detector.c`):** Classifies communication, NACK/bus-unavailable, timeout, excessive latency, missed samples, NaN, out-of-range, stuck readings, task starvation, low heap, stack pressure, and watchdog faults with active-fault bitmask deduplication.
+- **Reliability Orchestrator (`src/reliability/usos_reliability.c`):** Wired into `usos_startup.c`, `usos_observation.c`, and `usos_resource_monitor.c`.
+- **Tests & Wokwi Example:** Added `tests/unit/test_stage4.c` and `examples/stage4_fault_injection/` (20-cycle deterministic fault-injection schedule).
+
+### Why We Made These Choices
+- **Active-fault bitmask deduplication:** Without latching active faults, a disconnected sensor would flood the 32-entry ring buffer with identical errors in seconds. Latching emits one fault per occurrence and clears automatically on recovery.
+- **Hysteresis + consecutive-observation streaks:** Prevents rapid `HEALTHY ↔ DEGRADED` flapping from single transient glitches while still allowing immediate `FAULT` transition on critical failures.
+- **Pure integer scoring:** Avoids `libm` Flash/CPU overhead while keeping health factor breakdowns transparent (`comm`, `val`, `lat`, `fresh`, `rt`, `mem`).
+
+### Verification Results
+- **Host Unit Tests (`-Wall -Wextra -Werror`):** All Stage 2, Stage 3, and Stage 4 unit tests passed 100%.
+- **ESP-IDF Build:** `examples/stage4_fault_injection` (`0x2a220` B) and `examples/baseline_sensors` (`0x2a090` B) built cleanly (`libUSOS.a` = `8,281 B` static RAM, `6,886 B` Flash).
+- **Wokwi & Hardware:** `examples/stage4_fault_injection` is built and ready for interactive Wokwi verification; physical ESP32 sensor fault tests remain pending hardware availability.
+
+---
+
 ## [Phase 4-1 — Stage 3: Observation Engine] — 2026-11-26
 
 ### What We Built

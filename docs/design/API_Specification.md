@@ -60,6 +60,12 @@ Fixed-size struct pushed non-blockingly (`O(1)`) from wrappers/monitors into `us
 - `usos_pal_rtos.h`: `usos_pal_tick_ms()`, `usos_pal_heap_free()`, `usos_pal_heap_min()`, `usos_pal_task_snapshot()`, `usos_pal_queue_send_isr_safe()`.
 - `usos_pal_hw.h`: `usos_pal_bus_recover(bus, port)`, `usos_pal_gpio_reset(pin, pulse_ms)`, `usos_pal_wdt_status()`.
 
+### 2.3 Reliability Engine Interfaces (Stage 4)
+- `include/usos_reliability_types.h`: Defines `usos_health_factors_t`, `usos_health_config_t`, `usos_component_health_t`, `usos_system_health_t`, `usos_fault_type_t`, `usos_fault_severity_t`, `usos_fault_event_t`, and `usos_fault_thresholds_t`.
+- `include/usos_health_engine.h`: Deterministic weighted `0–100` scoring, hysteresis state machine, and Stage 5 hooks (`usos_health_engine_enter_recovery()`, `usos_health_engine_notify_recovery_result()`).
+- `include/usos_fault_detector.h`: Deduplicated active-fault bitmask evaluation across sensor, bus, runtime, heap, stack, and watchdog domains.
+- `include/usos_fault_history.h`: Static `CONFIG_USOS_FAULT_HISTORY_SIZE`-entry ring buffer with chronological retrieval (`usos_fault_history_get()`).
+
 ---
 
 ## 3. MQTT Telemetry Contract (`IF-004`)

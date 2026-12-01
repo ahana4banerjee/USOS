@@ -78,7 +78,7 @@ flowchart LR
 - **Validation Criteria:** All four observation streams produce accurate timestamped events under normal and fault-injected runs.
 - **Definition of Done:** Unit tests pass on host; Wokwi run prints accurate sensor + FreeRTOS runtime metrics.
 
-### Stage 4: Health and Fault Engine `[MANDATORY — NEXT]`
+### Stage 4: Health and Fault Engine `[IMPLEMENTED — WOKWI VERIFICATION READY]`
 - **Objective:** Convert raw observations into deterministic health states/scores and classified fault events.
 - **Tasks:**
   - Implement Health Assessment Engine (`HEALTHY`, `DEGRADED`, `FAULT`, `RECOVERY`, `0–100` score + factor breakdown, hysteresis).
@@ -89,7 +89,7 @@ flowchart LR
 - **Validation Criteria:** Injected faults (NACK, disconnect, NaN, out-of-range, low heap) deterministically trigger expected fault classes and health transitions without flapping.
 - **Definition of Done:** 100% pass on host unit tests for all fault classes and health hysteresis rules.
 
-### Stage 5: Recovery Engine `[MANDATORY]`
+### Stage 5: Recovery Engine `[MANDATORY — NEXT]`
 - **Objective:** Execute bounded, tiered self-healing actions and post-recovery verification.
 - **Tasks:**
   - Implement Recovery State Machine (`RETRY → REINIT_DRIVER → RESET_HW → TASK_RESTART (opt-in) → ISOLATED`).

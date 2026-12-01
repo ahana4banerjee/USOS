@@ -35,6 +35,11 @@
 3. **Dual-Core CPU Permille Check:** Verify `total_cpu_permille` (`0.1%` resolution) normalizes across `portNUM_PROCESSORS` and handles counter wrap-around.
 4. **Conventional vs. USOS Size Diff:** Run `esp_idf_size --archives --diff` between `examples/conventional_baseline` and `examples/baseline_sensors`.
 
+## 2.2 Stage 4 Health & Fault Validation Procedures
+
+1. **Host Unit Tests (`tests/unit/test_stage4.c`):** Validate fault history ring buffer capacity/overwrite/chronological order, hysteresis state transitions (`HEALTHY → DEGRADED → FAULT → RECOVERY → HEALTHY`), deduplicated active-fault latching, and all sensor/bus/runtime/memory/stack fault classes.
+2. **Wokwi Fault Injection (`examples/stage4_fault_injection/`):** Run deterministic 20-cycle fault-injection schedule (I2C NACK, DHT22 NaN + out-of-range, HC-SR04 timeout, LDR stuck) and verify `[USOS_FLT]` and `[STAGE4]` factor breakdown logs. *(Physical ESP32 hardware fault tests remain pending hardware availability.)*
+
 ---
 
 ## 3. Phase 4-2 Stage 6: Experimental Evaluation Methodology
