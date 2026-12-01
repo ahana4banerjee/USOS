@@ -153,6 +153,8 @@ Universal binary interception of arbitrary C/C++ functions is not technically fe
 
 **Startup Initialization (`-Wl,--wrap=app_main`):** Rather than relying on GCC `__attribute__((constructor))` (which executes before the FreeRTOS scheduler is active and risks static initialization order issues), `USOS_ADAPTER(...)` expands to a pure compile-time `static const` configuration struct and USOS wraps `app_main` via `-Wl,--wrap=app_main`. `__wrap_app_main()` initializes USOS static queues and `usos_task` after the FreeRTOS scheduler is running, then invokes `__real_app_main()` (see [ADR-001](file:///d:/Projects/College/USOS/docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md)).
 
+> **Current Internal Implementation vs. Final Developer Experience:** In the current development stages (Stages 2–7), examples still declare `__wrap_*`, `__real_*`, and trampoline functions explicitly alongside `USOS_ADAPTER(...)`. This is an **internal transitional mechanism**—the final architectural requirement (delivered in **Phase 4-1, Stage 8: Final Integration & Developer Experience Refactoring**) is that an application developer needs **only** `#include "usos.h"` and `USOS_ADAPTER(...)`, with all wrapper/trampoline generation handled internally by USOS and its CMake build helpers.
+
 ```mermaid
 sequenceDiagram
     participant App as Application Task
