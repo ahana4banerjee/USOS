@@ -23,7 +23,10 @@
 ### Verification Results
 - **Host Unit Tests (`-Wall -Wextra -Werror`):** All Stage 2, Stage 3, and Stage 4 unit tests passed 100%.
 - **ESP-IDF Build:** `examples/stage4_fault_injection` (`0x2a220` B) and `examples/baseline_sensors` (`0x2a090` B) built cleanly (`libUSOS.a` = `8,281 B` static RAM, `6,886 B` Flash).
-- **Wokwi & Hardware:** `examples/stage4_fault_injection` is built and ready for interactive Wokwi verification; physical ESP32 sensor fault tests remain pending hardware availability.
+- **Wokwi Verification ([Stage4_Benchmark_Report.md](file:///d:/Projects/College/USOS/docs/testing/Stage4_Benchmark_Report.md)):**
+  - `baseline_sensors` ran 43s+ steady at `health=100(HEALTHY)`, `faults=0`, `cpu=0.5%`, `heap=295328B`, `ram=8313B`, `drops=0`, `hwm=2520B`.
+  - `stage4_fault_injection` demonstrated `HEALTHY(99) → DEGRADED(93→90) → FAULT(89) → DEGRADED(88→94) → HEALTHY(94→96)` with `TIMEOUT`, `COMM_FAILURE`, `BUS_NACK`, `BUS_UNAVAILABLE`, `NAN_VALUE`, `OUT_OF_RANGE`, and `STUCK_VALUE` classifications.
+  - Physical ESP32 sensor fault tests remain pending hardware availability.
 
 ---
 

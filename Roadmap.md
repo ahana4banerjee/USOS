@@ -78,7 +78,7 @@ flowchart LR
 - **Validation Criteria:** All four observation streams produce accurate timestamped events under normal and fault-injected runs.
 - **Definition of Done:** Unit tests pass on host; Wokwi run prints accurate sensor + FreeRTOS runtime metrics.
 
-### Stage 4: Health and Fault Engine `[IMPLEMENTED — WOKWI VERIFICATION READY]`
+### Stage 4: Health and Fault Engine `[COMPLETE]`
 - **Objective:** Convert raw observations into deterministic health states/scores and classified fault events.
 - **Tasks:**
   - Implement Health Assessment Engine (`HEALTHY`, `DEGRADED`, `FAULT`, `RECOVERY`, `0–100` score + factor breakdown, hysteresis).
