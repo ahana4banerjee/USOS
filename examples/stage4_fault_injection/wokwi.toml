@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "build/usos_stage4_fault_injection.bin"
+elf = "build/usos_stage4_fault_injection.elf"
