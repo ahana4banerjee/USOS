@@ -3,10 +3,10 @@
 **Lightweight Embedded Reliability Middleware for Adaptive Sensor, Hardware, and Runtime Management**
 
 > **Academic Context & Status:** This is my **B.Tech 4th Year Major Project** in **Electronics and Communication Engineering (ECE)**, structured across two semesters in two phases:
-> - **Phase 4-1 (4th Year, 1st Semester):** USOS Core Reliability Middleware *(Current — Stage 2 completed; Stage 3 ongoing)*
+> - **Phase 4-1 (4th Year, 1st Semester):** USOS Core Reliability Middleware *(Current — Stages 1–4 Complete; Stage 5 Recovery Engine Next)*
 > - **Phase 4-2 (4th Year, 2nd Semester):** Intelligent USOS & Experimental Evaluation
 >
-> *Note: Implementation has not yet begun; all code examples below represent the frozen Stage 1 target design.*
+> *Validation Policy: Current stages are validated via **Host Unit Tests** and **Wokwi ESP32 Simulation**. **Physical Hardware Validation is Pending** until ESP32 boards and physical sensors are arranged.*
 
 ---
 
@@ -86,11 +86,15 @@ USOS/
 ├── Roadmap.md                        # Milestone-based Development Roadmap
 ├── CONTRIBUTING.md                   # Contribution & engineering guidelines
 ├── .gitignore                        # Ignore rules (ESP-IDF, C++, Python, Node)
-├── include/                          # Public headers (usos.h, USOS_ADAPTER) [Pending Stage 2]
-├── src/                              # Platform-independent USOS core modules [Pending Stage 2+]
-├── platform/                         # FreeRTOS & ESP32 PAL implementations [Pending Stage 2+]
-├── examples/                         # Reference sensor applications [Pending Stage 2+]
-├── tests/                            # Unity/CMock host unit tests & Wokwi scenarios [Pending Stage 2+]
+├── include/                          # Public headers (usos.h, USOS_ADAPTER, PAL, reliability)
+├── src/
+│   ├── integration/                  # --wrap=app_main startup & driver wrapper dispatch
+│   ├── registry/                     # Platform-independent static sensor registry
+│   ├── observation/                  # Stage 3: Sensor, HW, Runtime & Resource monitors
+│   └── reliability/                  # Stage 4: Health Engine, Fault Detector & Fault History
+├── platform/                         # FreeRTOS/ESP32 PAL & host mock PAL
+├── examples/                         # wrap_proof, conventional_baseline, baseline_sensors, stage4_fault_injection
+├── tests/unit/                       # Host unit tests (test_stage2, test_stage3, test_stage4)
 ├── dashboard/                        # FastAPI backend & React + Vite frontend [Pending Stage 7]
 └── docs/
     ├── architecture/                 # Architecture Decision Records (ADRs)
@@ -102,12 +106,79 @@ USOS/
 
 ## Development Status & Roadmap
 
-USOS has completed **Phase 4-1, Stage 1 (Architecture & Specification)** and **Stage 2 (Integration Layer — Linker Wrapping, Static Registry & PAL)**. **Stage 3 (Observation Engine)** is next; the dashboard and higher-level reliability engines are not yet implemented.
+USOS has completed **Phase 4-1 Stages 1–4** (Specification, Integration Layer, Observation Engine, and Health & Fault Engine). **Stage 5 (Recovery Engine)**, **Stage 6 (Adaptive Engine)**, **Stage 7 (Telemetry & Dashboard)**, and **Stage 8 (Final Integration & Developer Experience Refactoring)** are upcoming.
 
-- **Phase 4-1 (4th Year, 1st Semester) — USOS Core Reliability Middleware:** Architecture → Integration Layer → Observation Engine → Health & Fault Engine → Recovery Engine → Adaptive Engine → Basic Telemetry & Dashboard.
+- **Phase 4-1 (4th Year, 1st Semester) — USOS Core Reliability Middleware:** Architecture → Integration Layer → Observation Engine → Health & Fault Engine → Recovery Engine → Adaptive Engine → Basic Telemetry & Dashboard → Final Integration Refactoring.
 - **Phase 4-2 (4th Year, 2nd Semester) — Intelligent USOS:** Advanced Adaptive Management → Advanced Reliability → Advanced Monitoring → Optional Intelligence (TinyML/Fusion) → Advanced Dashboard → Experimental Evaluation (Conventional vs. USOS).
 
 See [Roadmap.md](file:///d:/Projects/College/USOS/Roadmap.md) for detailed stage deliverables, dependencies, and definitions of done.
+
+---
+
+# Development Progress and Stage-wise Validation
+
+### Table A: Stage 3 vs Stage 4 Feature Comparison
+
+| Capability | Stage 3 — Observation Engine | Stage 4 — Health and Fault Engine |
+|---|---|---|
+| **Sensor observation** | Tracks `total_reads`, `success_reads`, `error_reads`, `timeout_count`, `consecutive_errors`, `last_value`, `rate_of_change` | Reuses Stage 3 `usos_sensor_stats_t` directly via `usos_observation_get_sensor()` |
+| **Communication monitoring** | Per-sensor error/timeout counters + per-bus (`GPIO`, `I2C`, `SPI`, `UART`, `ADC`) tx, NACK/timeout, and `available` flag | Classifies `COMM_FAILURE`, `BUS_NACK`, and `BUS_UNAVAILABLE` with active-fault deduplication |
+| **Sample validity monitoring** | Counts `nan_count`, `out_of_range_count`, `stuck_count`, plus decaying `recent_nan_count` / `recent_oor_count` | Classifies `NAN_VALUE`, `OUT_OF_RANGE`, `STUCK_VALUE`; computes `validity_score` (`0–100`) |
+| **Latency / freshness monitoring** | Tracks `min`/`max`/`avg_latency_us` (EMA) and `missed_samples` (`> 2x` interval) | Classifies `EXCESSIVE_LATENCY` and `MISSED_SAMPLES`; computes `latency_score` and `freshness_score` |
+| **Health scoring** | Not implemented (registry initialized to static `100`) | Deterministic `0–100` weighted integer score across 6 factors (`comm`, `val`, `lat`, `fresh`, `rt`, `mem`) |
+| **Health states** | Static `HEALTHY` placeholder | Active state machine: `HEALTHY`, `DEGRADED`, `FAULT`, `RECOVERY` (with Stage 5 recovery hooks) |
+| **Fault classification** | Not implemented | 13 deterministic fault classes across sensor, bus, runtime, heap, stack, and watchdog domains |
+| **Fault history** | Not implemented | Static `32`-entry circular ring buffer (`usos_fault_history.c`) with chronological retrieval & overwrite counter |
+| **Hysteresis** | Not implemented | `80`/`85` score hysteresis band + consecutive bad/good streak counters (`2`/`3`/`3`) |
+| **System-level health assessment** | Logs raw runtime/resource metrics only | Aggregates per-component health + runtime/memory scores (`usos_system_health_t`) with worst-component escalation |
+
+### Table B: Resource Overhead Comparison (Stage 3 vs Stage 4)
+
+*Measured on ESP32 (`ESP-IDF v5.5.6`, `sdkconfig.defaults` with FreeRTOS trace + runtime stats, `CONFIG_USOS_MAX_TRACKED_TASKS=24`, `CONFIG_USOS_OBS_QUEUE_LEN=16`) comparing `examples/baseline_sensors` against `examples/conventional_baseline` (`13,436 B` DRAM, `99,406 B` Flash, `53,723 B` IRAM, `5` tasks, `302,784 B` free heap).*
+
+| Metric | Stage 3 (`baseline_sensors`) | Stage 4 (`baseline_sensors`) | Stage 3 → Stage 4 Change |
+|---|---:|---:|---:|
+| **Static DRAM (`.data` + `.bss`)** | 19,980 B *(+6,544 B vs. conv.)* | 20,892 B *(+7,456 B vs. conv.)* | **+912 B** |
+| **Flash usage (`.text` + `.rodata` + `.appdesc`)** | 103,746 B *(+4,340 B vs. conv.)* | 107,918 B *(+8,512 B vs. conv.)* | **+4,172 B** |
+| **IRAM usage** | 54,051 B *(+328 B vs. conv.)* | 54,051 B *(+328 B vs. conv.)* | **0 B** |
+| **USOS static RAM (`libUSOS.a` `.bss` + `.data`)** | 7,411 B | 8,313 B | **+902 B** |
+| **Free heap (Wokwi steady-state)** | 296,240 B | 295,328 B | **-912 B** |
+| **CPU utilization (Wokwi 1s delta, 2-core)** | 0.4% | 0.5% | **+0.1%** |
+| **FreeRTOS task count (Wokwi)** | 6 | 6 | **0** |
+| **Observation queue drops (Wokwi)** | 0 | 0 | **0** |
+
+### Table C: Stage-wise Implementation and Validation Status
+
+| Stage | Module | Implementation Status | Host Testing | Wokwi Validation | Physical Hardware |
+|---|---|---|---|---|---|
+| **Phase 4-1 Stage 1** | Architecture & Specification | Complete (Frozen) | N/A | N/A | N/A |
+| **Phase 4-1 Stage 2** | Integration Layer & PAL | Complete | `Host Unit Tested` (`test_stage2.c`) | `Wokwi Simulation Validated` | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 3** | Observation Engine | Complete | `Host Unit Tested` (`test_stage3.c`) | `Wokwi Simulation Validated` | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 4** | Health & Fault Engine | Complete | `Host Unit Tested` (`test_stage4.c`) | `Wokwi Simulation Validated` | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 5** | Recovery / Self-Healing Engine | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 6** | Adaptive Sampling Engine | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 7** | Basic Telemetry & Dashboard | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 8** | Final Integration & DX Refactoring | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
+| **Phase 4-2 Stages 1–6** | Intelligent USOS & Evaluation | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
+
+### Table D: Stage 4 Fault Injection Coverage
+
+| Coverage Category | Fault Classes | Evidence Source |
+|---|---|---|
+| **Verified in Host Unit Tests (`Host Unit Tested`)** | `TIMEOUT`, `COMM_FAILURE`, `BUS_NACK`, `BUS_UNAVAILABLE`, `NAN_VALUE`, `OUT_OF_RANGE`, `STUCK_VALUE`, `MISSED_SAMPLES`, `EXCESSIVE_LATENCY`, `LOW_HEAP`, `STACK_PRESSURE`, `TASK_STARVATION`, `WATCHDOG` (mock) | [tests/unit/test_stage4.c](file:///d:/Projects/College/USOS/tests/unit/test_stage4.c) |
+| **Demonstrated in Wokwi (`Wokwi Simulation Validated`)** | `TIMEOUT`, `COMM_FAILURE`, `BUS_NACK`, `BUS_UNAVAILABLE`, `NAN_VALUE`, `OUT_OF_RANGE`, `STUCK_VALUE`, `MISSED_SAMPLES` | [examples/stage4_fault_injection](file:///d:/Projects/College/USOS/examples/stage4_fault_injection/main/main.c) & [Stage4_Benchmark_Report.md](file:///d:/Projects/College/USOS/docs/testing/Stage4_Benchmark_Report.md) |
+| **Not Yet Demonstrated in Wokwi** | `EXCESSIVE_LATENCY`, `LOW_HEAP`, `STACK_PRESSURE`, `TASK_STARVATION`, `WATCHDOG` | Covered in host tests only |
+| **Physical Hardware (`Physical Hardware Validation Pending`)** | All physical sensor/bus fault scenarios (disconnected wires, real I2C NACKs, noisy ADC) | Deferred until ESP32 + sensors are arranged |
+
+### Interpretation of Stage 3 & Stage 4 Results
+
+1. **What Stage 3 established:** Stage 3 built a deterministic, zero-`malloc` observation pipeline tracking sensor reads/latencies/anomalies, bus errors, FreeRTOS task/heap/CPU metrics, and USOS's own static RAM and queue peaks.
+2. **What Stage 4 added:** Stage 4 converts those raw observations into `0–100` factor-weighted health scores, hysteresis-stabilized states (`HEALTHY`, `DEGRADED`, `FAULT`, `RECOVERY`), deduplicated fault classifications, and a bounded 32-entry fault history ring buffer.
+3. **Incremental layering:** Stage 4 consumes Stage 3's read-only observation snapshots without replacing or duplicating Stage 3 monitors—preserving clean separation for Stage 5 (Recovery) and Stage 6 (Adaptive Sampling), which are **not yet implemented**.
+4. **Resource cost:** Adding the complete Health & Fault Engine on top of Stage 3 required **+912 B of DRAM**, **+4,172 B of Flash**, **0 B of IRAM**, and **+0.1% CPU** in Wokwi (`0.5%` total CPU).
+5. **ESP32 headroom:** Combined Stage 1–4 net overhead vs. the conventional app (`+7,456 B` DRAM, `+8,512 B` Flash) uses ~4.1% of ESP32 static DRAM and ~0.8% of a 1 MB app partition, leaving `295,328 B` free heap and `61.5%` stack headroom on `usos_task`.
+6. **What Wokwi demonstrates:** Wokwi confirms that USOS initializes cleanly before `app_main()`, monitors 4 sensors at `0.5%` CPU with `0` queue drops, detects injected faults without duplicate spam, and recovers `HEALTHY → DEGRADED → FAULT → DEGRADED → HEALTHY` via hysteresis.
+7. **What remains unverified:** Physical ESP32 hardware timing, real electrical bus/sensor faults, long-duration soak stability beyond 43 seconds, and automated recovery/adaptive sampling (Stages 5–6) remain pending.
 
 ---
 
@@ -139,9 +210,11 @@ ctest --test-dir tests/build --output-on-failure
 
 ---
 
-## Usage Example (Stage 2 Integration)
+## Usage Example (Current Internal Integration vs. Final Target)
 
-Integrate USOS into an existing ESP-IDF application using `#include <usos.h>`, `USOS_ADAPTER(...)`, and `usos_register_adapter()` in `main/CMakeLists.txt` (see [examples/baseline_sensors](file:///d:/Projects/College/USOS/examples/baseline_sensors/main/main.c)):
+In the current development stages (Stages 2–7), integration uses `#include <usos.h>`, `USOS_ADAPTER(...)`, `usos_register_adapter()` in `main/CMakeLists.txt`, and internal `__wrap_*`/`__real_*`/trampoline scaffolding (see [examples/baseline_sensors](file:///d:/Projects/College/USOS/examples/baseline_sensors/main/main.c)).
+
+**Final Developer Experience Target (Phase 4-1, Stage 8):** Move wrapper and trampoline generation inside USOS / CMake automation so user code requires **only** `#include "usos.h"` and `USOS_ADAPTER(...)`:
 
 ```c
 #include <usos.h>
@@ -180,6 +253,9 @@ void app_main(void) {
 - [Test & Evaluation Strategy (docs/testing/Test_Strategy.md)](file:///d:/Projects/College/USOS/docs/testing/Test_Strategy.md)
 - [ADR-001: Build Framework & Integration Mechanism](file:///d:/Projects/College/USOS/docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md)
 - [ADR-002: Core Reliability & Telemetry Design](file:///d:/Projects/College/USOS/docs/architecture/ADR-002-Core-Reliability-and-Telemetry-Design.md)
+- [Stage 3 Benchmark Report (docs/testing/Stage3_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage3_Benchmark_Report.md)
+- [Stage 4 Benchmark & Validation Report (docs/testing/Stage4_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage4_Benchmark_Report.md)
+- [Project Journal & Changelog (CHANGELOG.md)](file:///d:/Projects/College/USOS/CHANGELOG.md)
 - [Contributing Guidelines (CONTRIBUTING.md)](file:///d:/Projects/College/USOS/CONTRIBUTING.md)
 
 ---
@@ -188,8 +264,3 @@ void app_main(void) {
 
 Phase 4-2 explores cross-component fault correlation, sensor degradation trend analysis, and optional TinyML anomaly detection or sensor fusion—strictly after the core deterministic reliability middleware is validated.
 
----
-
-## License
-
-This project is licensed under the **MIT License** (see [STAGE_1_REVIEW.md](file:///d:/Projects/College/USOS/STAGE_1_REVIEW.md); `LICENSE` file to be added at Stage 2 initialization).
