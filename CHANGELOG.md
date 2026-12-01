@@ -28,6 +28,7 @@
   - `stage4_fault_injection` demonstrated `HEALTHY(99) → DEGRADED(93→90) → FAULT(89) → DEGRADED(88→94) → HEALTHY(94→96)` with `TIMEOUT`, `COMM_FAILURE`, `BUS_NACK`, `BUS_UNAVAILABLE`, `NAN_VALUE`, `OUT_OF_RANGE`, and `STUCK_VALUE` classifications.
   - Physical ESP32 sensor fault tests remain pending hardware availability.
 - **Documentation Audit Correction (2026-12-01):** Audited `Stage4_Benchmark_Report.md` against the `12909e3` `.map` build (`20,892 B` DRAM / `+7,456 B` net vs. `8,313 B` gross `libUSOS.a`), qualified the 43s heap stability claim, clarified `q=0/0/16` queue metrics, labeled Conventional-vs-USOS CPU (`0%` vs `0.5%`) as indicative due to differing measurement methods, and separated Wokwi-verified faults from host-only unit-tested faults.
+- **Long-Term Integration & Validation Policy Update (2026-12-01):** Recorded Phase 4-1 Stage 8 (Final Integration & Developer Experience Refactoring) to eliminate manual `__wrap_*`/`__real_*`/trampoline scaffolding so applications require only `#include "usos.h"` and `USOS_ADAPTER(...)`; standardized 3-tier validation terminology (`Host Unit Tested`, `Wokwi Simulation Validated`, `Physical Hardware Validation Pending`); and added Stage 3 vs. Stage 4 feature, resource, validation, and fault-coverage tables + interpretation to `README.md`.
 
 ---
 
