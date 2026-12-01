@@ -61,4 +61,11 @@ menu "USOS (Universal Sensor Operating System)"
         help
             Enable compact periodic observation logs for diagnostics/demos.
 
+    config USOS_FAULT_HISTORY_SIZE
+        int "Fault history ring buffer capacity"
+        default 32
+        range 8 128
+        help
+            Fixed compile-time capacity of the static fault history ring buffer.
+
 endmenu

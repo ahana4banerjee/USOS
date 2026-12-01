@@ -11,6 +11,10 @@ if(DEFINED ESP_PLATFORM AND ESP_PLATFORM)
             "src/observation/usos_hw_monitor.c"
             "src/observation/usos_runtime_monitor.c"
             "src/observation/usos_resource_monitor.c"
+            "src/reliability/usos_fault_history.c"
+            "src/reliability/usos_health_engine.c"
+            "src/reliability/usos_fault_detector.c"
+            "src/reliability/usos_reliability.c"
             "platform/esp32_freertos/usos_pal_esp32.c"
         INCLUDE_DIRS
             "include"
@@ -34,6 +38,10 @@ else()
         src/observation/usos_hw_monitor.c
         src/observation/usos_runtime_monitor.c
         src/observation/usos_resource_monitor.c
+        src/reliability/usos_fault_history.c
+        src/reliability/usos_health_engine.c
+        src/reliability/usos_fault_detector.c
+        src/reliability/usos_reliability.c
         platform/mock/usos_pal_mock.c
     )
     target_include_directories(usos_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")

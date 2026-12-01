@@ -68,6 +68,14 @@ extern "C" {
 #endif
 #endif
 
+#ifndef USOS_FAULT_HISTORY_SIZE
+#ifdef CONFIG_USOS_FAULT_HISTORY_SIZE
+#define USOS_FAULT_HISTORY_SIZE CONFIG_USOS_FAULT_HISTORY_SIZE
+#else
+#define USOS_FAULT_HISTORY_SIZE 32
+#endif
+#endif
+
 #define USOS_ACTIVE_BUS_COUNT 5
 
 typedef enum {
