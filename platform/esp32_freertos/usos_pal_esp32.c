@@ -187,13 +187,14 @@ int usos_pal_get_runtime_stats(usos_runtime_stats_t *out_stats)
         idle_core_count = (uint32_t)portNUM_PROCESSORS;
     }
 
-    uint32_t dt_total = s_has_prev_runtime ? (total_runtime - s_prev_total_runtime) : total_runtime;
-    uint32_t dt_idle = s_has_prev_runtime ? (idle_runtime_sum - s_prev_idle_runtime) : idle_runtime_sum;
+    bool had_prev = s_has_prev_runtime;
+    uint32_t dt_total = had_prev ? (total_runtime - s_prev_total_runtime) : 0U;
+    uint32_t dt_idle = had_prev ? (idle_runtime_sum - s_prev_idle_runtime) : 0U;
     s_prev_total_runtime = total_runtime;
     s_prev_idle_runtime = idle_runtime_sum;
     s_has_prev_runtime = true;
 
-    if (dt_total > 0U) {
+    if (had_prev && dt_total > 0U) {
         uint64_t denom = (uint64_t)dt_total * (uint64_t)idle_core_count;
         uint64_t idle_permille = ((uint64_t)dt_idle * 1000ULL) / denom;
         if (idle_permille > 1000ULL) {

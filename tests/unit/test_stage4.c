@@ -178,8 +178,8 @@ static void test_runtime_memory_and_stack_faults(void)
     usos_observation_init();
     usos_reliability_init();
 
-    /* Low heap (< 16384B), low stack (< 512B), CPU starvation (>= 950 permille) */
-    usos_mock_set_runtime(12000U, 12000U, 256U, 980U);
+    /* Low heap (< 16384B), low stack (< 256B), CPU starvation (>= 950 permille) */
+    usos_mock_set_runtime(12000U, 12000U, 128U, 980U);
     usos_observation_tick(1000U);
 
     assert(history_contains_fault(USOS_FAULT_LOW_HEAP));

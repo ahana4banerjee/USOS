@@ -66,7 +66,7 @@ void app_main(void)
     float t = 0.0f, p = 0.0f, d = 0.0f, l = 0.0f;
 
     for (uint32_t cycle = 0U;; ++cycle) {
-        Stage4_SetCycle(cycle % 20U);
+        Stage4_SetCycle(cycle % 30U);
 
         DHT_Read(&t);
         BMP280_ReadPressure(&p);

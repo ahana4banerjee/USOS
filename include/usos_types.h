@@ -194,6 +194,8 @@ typedef struct {
     uint32_t out_of_range_count;
     uint32_t nan_count;
     uint32_t stuck_count;
+    uint8_t recent_oor_count;      /**< Decays on consecutive valid reads for health recovery */
+    uint8_t recent_nan_count;      /**< Decays on consecutive valid reads for health recovery */
     uint32_t min_latency_us;
     uint32_t max_latency_us;
     uint32_t avg_latency_us;

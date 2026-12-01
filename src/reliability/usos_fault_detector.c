@@ -26,7 +26,7 @@ usos_fault_thresholds_t usos_fault_default_thresholds(void)
         .bus_error_threshold = 3U,
         .heap_warn_bytes = 32768U,
         .heap_crit_bytes = 16384U,
-        .stack_warn_bytes = 512U,
+        .stack_warn_bytes = 256U,
         .cpu_starvation_permille = 950U
     };
     return t;

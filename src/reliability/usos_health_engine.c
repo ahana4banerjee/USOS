@@ -28,7 +28,7 @@ usos_health_config_t usos_health_default_config(void)
         .latency_fault_us = 50000U,
         .heap_warn_bytes = 32768U,
         .heap_crit_bytes = 16384U,
-        .stack_warn_bytes = 512U
+        .stack_warn_bytes = 256U
     };
     return cfg;
 }
@@ -77,6 +77,15 @@ static uint8_t calc_comm_score(const usos_sensor_stats_t *st)
     return clamp_u8(rate - penalty);
 }
 
+static uint8_t calc_validity_score(const usos_sensor_stats_t *st)
+{
+    uint32_t stuck_excess = (st->stuck_count >= 3U) ? (st->stuck_count - 2U) : 0U;
+    int32_t penalty = (int32_t)((uint32_t)st->recent_nan_count * 40U +
+                                (uint32_t)st->recent_oor_count * 25U +
+                                stuck_excess * 20U);
+    return clamp_u8(100 - penalty);
+}
+
 static uint8_t calc_latency_score(const usos_sensor_stats_t *st)
 {
     if (st->total_reads == 0U || st->avg_latency_us <= s_cfg.latency_warn_us) {
@@ -93,15 +102,6 @@ static uint8_t calc_latency_score(const usos_sensor_stats_t *st)
 static uint8_t calc_freshness_score(const usos_sensor_stats_t *st)
 {
     int32_t penalty = (int32_t)(st->missed_samples * 20U);
-    return clamp_u8(100 - penalty);
-}
-
-static uint8_t calc_validity_score(const usos_sensor_stats_t *st)
-{
-    uint32_t stuck_excess = (st->stuck_count >= 3U) ? (st->stuck_count - 2U) : 0U;
-    int32_t penalty = (int32_t)(st->nan_count * 40U +
-                                st->out_of_range_count * 25U +
-                                stuck_excess * 20U);
     return clamp_u8(100 - penalty);
 }
 

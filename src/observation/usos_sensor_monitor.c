@@ -48,12 +48,29 @@ static void update_value_metrics(usos_sensor_stats_t *st,
 {
     if (usos_is_invalid_float(ev->value)) {
         st->nan_count++;
+        if (st->recent_nan_count < 255U) {
+            st->recent_nan_count++;
+        }
         return;
     }
 
+    bool in_range = true;
     if (cfg != NULL && cfg->valid_max > cfg->valid_min) {
         if (ev->value < cfg->valid_min || ev->value > cfg->valid_max) {
             st->out_of_range_count++;
+            if (st->recent_oor_count < 255U) {
+                st->recent_oor_count++;
+            }
+            in_range = false;
+        }
+    }
+
+    if (in_range) {
+        if (st->recent_nan_count > 0U) {
+            st->recent_nan_count--;
+        }
+        if (st->recent_oor_count > 0U) {
+            st->recent_oor_count--;
         }
     }
 
