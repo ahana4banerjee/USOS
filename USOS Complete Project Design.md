@@ -397,6 +397,8 @@ Instead:
 
 Unsupported drivers may require an adapter-specific integration mechanism, but this must remain within the single `USOS_ADAPTER` configuration boundary.
 
+> **Long-Term Integration & Validation Policy:** While intermediate development stages (Phase 4-1 Stages 2–7) use internal linker-wrapping and trampoline scaffolding, a dedicated **Final Integration & Developer Experience Refactoring** stage (Stage 8) will internalize or auto-generate that boilerplate so user applications require strictly `#include "usos.h"` and `USOS_ADAPTER(...)`. All current runtime validation uses **Host Unit Tests** and **Wokwi ESP32 Simulation**; physical ESP32 hardware testing remains **Pending** until hardware is arranged.
+
 ---
 
 #### **4.4 System Observation Layer**
