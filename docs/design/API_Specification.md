@@ -8,7 +8,9 @@
 
 ## 1. Developer-Facing Integration API (`usos.h`)
 
-USOS exposes a **single-header, declarative integration boundary** (`#include <usos.h>`). Application developers do **not** call `USOS_Init()`, `USOS_ReadSensor()`, or `USOS_Update()` inside their application loop. Initialization is handled via static `const` adapter registration combined with `-Wl,--wrap=app_main` (see [ADR-001](file:///d:/Projects/College/USOS/docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md)).
+USOS exposes a **single-header, declarative integration boundary** (`#include "usos.h"` / `#include <usos.h>`). Application developers do **not** call `USOS_Init()`, `USOS_ReadSensor()`, or `USOS_Update()` inside their application loop. Initialization is handled via static `const` adapter registration combined with `-Wl,--wrap=app_main` (see [ADR-001](file:///d:/Projects/College/USOS/docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md)).
+
+> **Transitional Note:** During Stages 2–7, reference examples include manual `__wrap_*`, `__real_*`, and trampoline definitions as internal scaffolding. Eliminating that boilerplate via build-system automation so applications contain strictly `#include "usos.h"` and `USOS_ADAPTER(...)` is scheduled for **Phase 4-1, Stage 8**.
 
 ### 1.1 `USOS_ADAPTER(...)` Declarative Configuration (Target C/C++ Structure)
 
