@@ -6,6 +6,27 @@
 
 ---
 
+## [Phase 4-1 — Stage 5: Recovery Engine] — 2026-12-02
+
+### What We Built
+- **Recovery State Machine (`src/recovery/usos_recovery.c`):** Pure C11 per-component recovery orchestrator (`IDLE → EXECUTING → VERIFYING / COOLDOWN → ISOLATED`) with 5-tier escalation (`RETRY → REINIT_DRIVER → RESET_HW → TASK_RESTART [opt-in] → ISOLATED`), fault deduplication, and `usos_recovery_bind_retry_fn()`.
+- **Bounded Recovery Policy & Sliding-Window Budget (`src/recovery/usos_recovery_policy.c`):** Enforces `max_retries`, `cooldown_ms`, `max_tier`, `task_restart_safe`, and `uint32_t`-wraparound-safe sliding-window recovery budgets (`max_recoveries_per_window` within `window_ms`).
+- **Post-Recovery Verification (`src/recovery/usos_recovery_verify.c`):** Requires `verify_required_obs` fresh, non-stale, error-free, in-range observations within `verify_timeout_ms` before notifying `usos_health_engine_notify_recovery_result(..., true)` to return to `HEALTHY`.
+- **PAL & Wrapper Integration:** Added `usos_pal_task_restart_safe()` (`usos_pal_hw.h`, `usos_pal_esp32.c`, `usos_pal_mock.c`), `USOS_FAULT_COMPONENT_ISOLATED`, wrapper short-circuiting for `ISOLATED` sensors (`usos_wrappers.c`), reliability tick integration (`usos_reliability.c`), and static RAM accounting (`usos_resource_monitor.c`).
+- **Tests & Wokwi Example:** Added `tests/unit/test_stage5.c` (Categories A–F) and `examples/stage5_fault_injection/` (6-scenario fault-recovery demo).
+
+### Why We Made These Choices
+- **Triggering recovery in `usos_reliability_tick()` rather than synchronously in `on_sensor_event()`:** Preserves deterministic `FAULT` state observability, avoids blocking or executing driver/bus resets inside event ingestion, and keeps Stage 4 state transitions clean.
+- **Dual opt-in gate for `TASK_RESTART`:** Task restart is only attempted when both `usos_sensor_config_t.task_restart_safe` and `usos_recovery_policy_t.task_restart_safe` are `true`, preventing unsafe task deletion on shared-resource tasks.
+- **Short-circuiting `ISOLATED` sensors in `usos_wrap_dispatch()`:** Once a permanently failed sensor exhausts its recovery budget or tiers, callers immediately receive `-1` without blocking on dead I2C/GPIO hardware while remaining sensors continue uninterrupted.
+
+### Verification Results
+- **Host Unit Tests (`-Wall -Wextra -Werror`):** `test_stage2`, `test_stage3`, `test_stage4`, and `test_stage5` all passed 100%.
+- **ESP-IDF Build (`v5.5.6`):** `examples/baseline_sensors` (`110,930 B` Flash, `22,140 B` DRAM, `libUSOS.a` = `9,562 B` static RAM, `+1,248 B` DRAM / `+3,012 B` Flash vs. Stage 4) and `examples/stage5_fault_injection` (`111,622 B` Flash, `22,148 B` DRAM, `0x2aff0` B `.bin`) built cleanly.
+- **Wokwi & Hardware Status:** `examples/stage5_fault_injection/` is built and ready for Wokwi VS Code simulation (`wokwi-cli` not installed in environment); **Physical Hardware Validation Pending**.
+
+---
+
 ## [Phase 4-1 — Stage 4: Health and Fault Engine] — 2026-12-01
 
 ### What We Built

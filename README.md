@@ -3,7 +3,7 @@
 **Lightweight Embedded Reliability Middleware for Adaptive Sensor, Hardware, and Runtime Management**
 
 > **Academic Context & Status:** This is my **B.Tech 4th Year Major Project** in **Electronics and Communication Engineering (ECE)**, structured across two semesters in two phases:
-> - **Phase 4-1 (4th Year, 1st Semester):** USOS Core Reliability Middleware *(Current — Stages 1–4 Complete; Stage 5 Recovery Engine Next)*
+> - **Phase 4-1 (4th Year, 1st Semester):** USOS Core Reliability Middleware *(Current — Stages 1–5 Complete; Stage 6 Adaptive Engine Next)*
 > - **Phase 4-2 (4th Year, 2nd Semester):** Intelligent USOS & Experimental Evaluation
 >
 > *Validation Policy: Current stages are validated via **Host Unit Tests** and **Wokwi ESP32 Simulation**. **Physical Hardware Validation is Pending** until ESP32 boards and physical sensors are arranged.*
@@ -91,10 +91,11 @@ USOS/
 │   ├── integration/                  # --wrap=app_main startup & driver wrapper dispatch
 │   ├── registry/                     # Platform-independent static sensor registry
 │   ├── observation/                  # Stage 3: Sensor, HW, Runtime & Resource monitors
-│   └── reliability/                  # Stage 4: Health Engine, Fault Detector & Fault History
+│   ├── reliability/                  # Stage 4: Health Engine, Fault Detector & Fault History
+│   └── recovery/                     # Stage 5: Bounded Tiered Recovery & Verification Engine
 ├── platform/                         # FreeRTOS/ESP32 PAL & host mock PAL
-├── examples/                         # wrap_proof, conventional_baseline, baseline_sensors, stage4_fault_injection
-├── tests/unit/                       # Host unit tests (test_stage2, test_stage3, test_stage4)
+├── examples/                         # wrap_proof, conventional_baseline, baseline_sensors, stage4/stage5_fault_injection
+├── tests/unit/                       # Host unit tests (test_stage2, test_stage3, test_stage4, test_stage5)
 ├── dashboard/                        # FastAPI backend & React + Vite frontend [Pending Stage 7]
 └── docs/
     ├── architecture/                 # Architecture Decision Records (ADRs)
@@ -106,7 +107,7 @@ USOS/
 
 ## Development Status & Roadmap
 
-USOS has completed **Phase 4-1 Stages 1–4** (Specification, Integration Layer, Observation Engine, and Health & Fault Engine). **Stage 5 (Recovery Engine)**, **Stage 6 (Adaptive Engine)**, **Stage 7 (Telemetry & Dashboard)**, and **Stage 8 (Final Integration & Developer Experience Refactoring)** are upcoming.
+USOS has completed **Phase 4-1 Stages 1–5** (Specification, Integration Layer, Observation Engine, Health & Fault Engine, and Recovery Engine). **Stage 6 (Adaptive Engine)**, **Stage 7 (Telemetry & Dashboard)**, and **Stage 8 (Final Integration & Developer Experience Refactoring)** are upcoming.
 
 - **Phase 4-1 (4th Year, 1st Semester) — USOS Core Reliability Middleware:** Architecture → Integration Layer → Observation Engine → Health & Fault Engine → Recovery Engine → Adaptive Engine → Basic Telemetry & Dashboard → Final Integration Refactoring.
 - **Phase 4-2 (4th Year, 2nd Semester) — Intelligent USOS:** Advanced Adaptive Management → Advanced Reliability → Advanced Monitoring → Optional Intelligence (TinyML/Fusion) → Advanced Dashboard → Experimental Evaluation (Conventional vs. USOS).
@@ -132,20 +133,20 @@ See [Roadmap.md](file:///d:/Projects/College/USOS/Roadmap.md) for detailed stage
 | **Hysteresis** | Not implemented | `80`/`85` score hysteresis band + consecutive bad/good streak counters (`2`/`3`/`3`) |
 | **System-level health assessment** | Logs raw runtime/resource metrics only | Aggregates per-component health + runtime/memory scores (`usos_system_health_t`) with worst-component escalation |
 
-### Table B: Resource Overhead Comparison (Stage 3 vs Stage 4)
+### Table B: Resource Overhead Comparison (Stage 3 vs Stage 4 vs Stage 5)
 
 *Measured on ESP32 (`ESP-IDF v5.5.6`, `sdkconfig.defaults` with FreeRTOS trace + runtime stats, `CONFIG_USOS_MAX_TRACKED_TASKS=24`, `CONFIG_USOS_OBS_QUEUE_LEN=16`) comparing `examples/baseline_sensors` against `examples/conventional_baseline` (`13,436 B` DRAM, `99,406 B` Flash, `53,723 B` IRAM, `5` tasks, `302,784 B` free heap).*
 
-| Metric | Stage 3 (`baseline_sensors`) | Stage 4 (`baseline_sensors`) | Stage 3 → Stage 4 Change |
-|---|---:|---:|---:|
-| **Static DRAM (`.data` + `.bss`)** | 19,980 B *(+6,544 B vs. conv.)* | 20,892 B *(+7,456 B vs. conv.)* | **+912 B** |
-| **Flash usage (`.text` + `.rodata` + `.appdesc`)** | 103,746 B *(+4,340 B vs. conv.)* | 107,918 B *(+8,512 B vs. conv.)* | **+4,172 B** |
-| **IRAM usage** | 54,051 B *(+328 B vs. conv.)* | 54,051 B *(+328 B vs. conv.)* | **0 B** |
-| **USOS static RAM (`libUSOS.a` `.bss` + `.data`)** | 7,411 B | 8,313 B | **+902 B** |
-| **Free heap (Wokwi steady-state)** | 296,240 B | 295,328 B | **-912 B** |
-| **CPU utilization (Wokwi 1s delta, 2-core)** | 0.4% | 0.5% | **+0.1%** |
-| **FreeRTOS task count (Wokwi)** | 6 | 6 | **0** |
-| **Observation queue drops (Wokwi)** | 0 | 0 | **0** |
+| Metric | Stage 3 (`baseline_sensors`) | Stage 4 (`baseline_sensors`) | Stage 5 (`baseline_sensors`) | Stage 4 → Stage 5 Change |
+|---|---:|---:|---:|---:|
+| **Static DRAM (`.data` + `.bss`)** | 19,980 B *(+6,544 B)* | 20,892 B *(+7,456 B)* | 22,140 B *(+8,704 B vs. conv.)* | **+1,248 B** |
+| **Flash usage (`.text` + `.rodata` + `.appdesc`)** | 103,746 B *(+4,340 B)* | 107,918 B *(+8,512 B)* | 110,930 B *(+11,524 B vs. conv.)* | **+3,012 B** |
+| **IRAM usage** | 54,051 B *(+328 B)* | 54,051 B *(+328 B)* | 54,051 B *(+328 B vs. conv.)* | **0 B** |
+| **USOS static RAM (`libUSOS.a` `.bss` + `.data`)** | 7,411 B | 8,313 B | 9,562 B | **+1,249 B** |
+| **Free heap (Wokwi steady-state)** | 296,240 B | 295,328 B | *Pending Wokwi run* | — |
+| **CPU utilization (Wokwi 1s delta, 2-core)** | 0.4% | 0.5% | *Pending Wokwi run* | — |
+| **FreeRTOS task count (Wokwi)** | 6 | 6 | *Pending Wokwi run* | — |
+| **Observation queue drops (Wokwi)** | 0 | 0 | *Pending Wokwi run* | — |
 
 ### Table C: Stage-wise Implementation and Validation Status
 
@@ -155,7 +156,7 @@ See [Roadmap.md](file:///d:/Projects/College/USOS/Roadmap.md) for detailed stage
 | **Phase 4-1 Stage 2** | Integration Layer & PAL | Complete | `Host Unit Tested` (`test_stage2.c`) | `Wokwi Simulation Validated` | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 3** | Observation Engine | Complete | `Host Unit Tested` (`test_stage3.c`) | `Wokwi Simulation Validated` | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 4** | Health & Fault Engine | Complete | `Host Unit Tested` (`test_stage4.c`) | `Wokwi Simulation Validated` | `Physical Hardware Validation Pending` |
-| **Phase 4-1 Stage 5** | Recovery / Self-Healing Engine | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 5** | Recovery / Self-Healing Engine | Complete | `Host Unit Tested` (`test_stage5.c`) | Built & Wokwi-ready (`stage5_fault_injection`; runtime pending VS Code run) | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 6** | Adaptive Sampling Engine | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 7** | Basic Telemetry & Dashboard | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 8** | Final Integration & DX Refactoring | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
@@ -255,6 +256,7 @@ void app_main(void) {
 - [ADR-002: Core Reliability & Telemetry Design](file:///d:/Projects/College/USOS/docs/architecture/ADR-002-Core-Reliability-and-Telemetry-Design.md)
 - [Stage 3 Benchmark Report (docs/testing/Stage3_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage3_Benchmark_Report.md)
 - [Stage 4 Benchmark & Validation Report (docs/testing/Stage4_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage4_Benchmark_Report.md)
+- [Stage 5 Recovery Engine Report (docs/testing/Stage5_Recovery_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage5_Recovery_Report.md)
 - [Project Journal & Changelog (CHANGELOG.md)](file:///d:/Projects/College/USOS/CHANGELOG.md)
 - [Contributing Guidelines (CONTRIBUTING.md)](file:///d:/Projects/College/USOS/CONTRIBUTING.md)
 

@@ -252,24 +252,19 @@ Detected faults are written to a fixed-size **Fault History Ring Buffer** and di
 ```mermaid
 stateDiagram-v2
     [*] --> IDLE
-    IDLE --> RETRY : Fault Detected
-    RETRY --> VERIFY : Retry Executed
-    RETRY --> REINIT_DRIVER : Retries Exhausted
-    REINIT_DRIVER --> VERIFY : Driver Reinitialized
-    REINIT_DRIVER --> RESET_HW : Reinit Failed
-    RESET_HW --> VERIFY : Sensor/Bus Reset
-    RESET_HW --> TASK_RESTART : Reset Failed (if task_restart_safe)
-    RESET_HW --> ISOLATED : Reset Failed (unsafe to restart task)
-    TASK_RESTART --> VERIFY : Task Restarted
-    TASK_RESTART --> ISOLATED : Restart Failed
-    VERIFY --> IDLE : Verification Passed (HEALTHY)
-    VERIFY --> COOLDOWN : Verification Failed
-    COOLDOWN --> RETRY : Cooldown Elapsed & Budget Remaining
-    COOLDOWN --> ISOLATED : Recovery Budget Exhausted
-    ISOLATED --> [*] : Emit Fault-Isolated Event
+    IDLE --> EXECUTING : Fault Detected (Tier=RETRY)
+    EXECUTING --> VERIFYING : Action Succeeded
+    EXECUTING --> COOLDOWN : Action Failed & Next Tier Available
+    EXECUTING --> ISOLATED : Tiers or Budget Exhausted
+    COOLDOWN --> EXECUTING : Cooldown Elapsed (Escalate Tier)
+    COOLDOWN --> ISOLATED : Budget Exhausted
+    VERIFYING --> IDLE : Required Fresh Good Obs Met (HEALTHY)
+    VERIFYING --> COOLDOWN : Verify Failed or Timeout (Escalate Tier)
+    ISOLATED --> [*] : Emit USOS_FAULT_COMPONENT_ISOLATED
 ```
 
-- **Recovery Budget:** Each component has `max_recovery_cycles` within a sliding window and `cooldown_ms` between escalations to guarantee no infinite recovery loops.
+- **5-Tier Bounded Escalation:** `RETRY` (up to `max_retries`) → `REINIT_DRIVER` (`reinit_fn`) → `RESET_HW` (`hw_reset_fn` or `usos_pal_bus_recover`) → `TASK_RESTART` (opt-in via `task_restart_safe` in both config & policy) → `ISOLATED`.
+- **Recovery Budget:** Each component tracks a static sliding-window budget (`max_recoveries_per_window` within `window_ms`, wraparound-safe) and enforces `cooldown_ms` between recovery attempts to guarantee zero infinite recovery loops.
 
 ---
 

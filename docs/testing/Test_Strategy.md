@@ -41,6 +41,12 @@
 2. **Wokwi Fault Injection (`examples/stage4_fault_injection/`) [`Wokwi Simulation Validated`]:** Run deterministic 30-cycle fault-injection schedule (I2C NACK, DHT22 NaN + out-of-range, HC-SR04 timeout, LDR stuck) and verify `[USOS_FLT]` and `[STAGE4]` factor breakdown logs.
 3. **Physical Hardware [`Physical Hardware Validation Pending`]:** Real ESP32 + physical sensor fault injection will be executed once hardware is arranged.
 
+## 2.3 Stage 5 Recovery Engine Validation Procedures
+
+1. **Host Unit Tests (`tests/unit/test_stage5.c`) [`Host Unit Tested`]:** Validate 6 categories: (A) transient fault recovery via `RETRY` + verification, (B) full tier escalation (`RETRY → REINIT_DRIVER → RESET_HW`), (C) cooldown timing + sliding-window budget + `uint32_t` wraparound, (D) post-recovery verification stale-observation rejection and timeout, (E) `TASK_RESTART` opt-in safety gate, and (F) `ISOLATED` short-circuiting with multi-sensor independence.
+2. **Wokwi Fault Injection (`examples/stage5_fault_injection/`) [`Built — Ready for Wokwi VS Code Run`]:** 6-scenario deterministic recovery demo (transient I2C, permanent disconnect → `ISOLATED`, driver reinit, HW reset, budget exhaustion, multi-sensor isolation).
+3. **Physical Hardware [`Physical Hardware Validation Pending`]:** Real ESP32 + physical sensor recovery testing pending hardware availability.
+
 ---
 
 ## 3. Phase 4-2 Stage 6: Experimental Evaluation Methodology

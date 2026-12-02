@@ -90,7 +90,7 @@ flowchart LR
 - **Definition of Done:** 100% pass on host unit tests for all fault classes and health hysteresis rules.
 - **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage4.c`, 100% pass); **Wokwi Simulation Validated** (`examples/stage4_fault_injection/` + `examples/baseline_sensors/`); **Physical Hardware Validation Pending**.
 
-### Stage 5: Recovery Engine `[MANDATORY — NEXT]`
+### Stage 5: Recovery Engine `[COMPLETE]`
 - **Objective:** Execute bounded, tiered self-healing actions and post-recovery verification.
 - **Tasks:**
   - Implement Recovery State Machine (`RETRY → REINIT_DRIVER → RESET_HW → TASK_RESTART (opt-in) → ISOLATED`).
@@ -100,8 +100,9 @@ flowchart LR
 - **Dependencies:** Phase 4-1 Stage 4.
 - **Validation Criteria:** Recoverable faults (transient I2C NACK, sensor timeout) recover and return to `HEALTHY`; permanent faults (disconnected sensor) hit retry limit and transition cleanly to `ISOLATED` without infinite loops.
 - **Definition of Done:** Unit tests and Wokwi fault-injection tests verify bounded recovery for all supported fault classes.
+- **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage5.c`, 100% pass); **ESP-IDF Built & Wokwi-Ready** (`examples/stage5_fault_injection/`, Wokwi runtime execution pending user VS Code run); **Physical Hardware Validation Pending**.
 
-### Stage 6: Adaptive Engine `[MANDATORY]`
+### Stage 6: Adaptive Engine `[MANDATORY — NEXT]`
 - **Objective:** Dynamically adjust monitoring and sampling rates within adapter constraints to balance observability and resource overhead.
 - **Tasks:**
   - Implement Adaptive Sampling Engine policy (rate-of-change, health state, fault history, CPU/heap pressure).

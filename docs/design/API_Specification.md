@@ -68,6 +68,11 @@ Fixed-size struct pushed non-blockingly (`O(1)`) from wrappers/monitors into `us
 - `include/usos_fault_detector.h`: Deduplicated active-fault bitmask evaluation across sensor, bus, runtime, heap, stack, and watchdog domains.
 - `include/usos_fault_history.h`: Static `CONFIG_USOS_FAULT_HISTORY_SIZE`-entry ring buffer with chronological retrieval (`usos_fault_history_get()`).
 
+### 2.4 Recovery Engine Interfaces (Stage 5)
+- `include/usos_recovery_types.h`: Defines `usos_recovery_tier_t` (`NONE`, `RETRY`, `REINIT_DRIVER`, `RESET_HW`, `TASK_RESTART`, `ISOLATED`), `usos_recovery_state_t` (`IDLE`, `EXECUTING`, `VERIFYING`, `COOLDOWN`, `ISOLATED`), `usos_recovery_policy_t`, `usos_recovery_budget_t`, `usos_recovery_verify_t`, and `usos_recovery_ctx_t`.
+- `include/usos_recovery.h`: Exposes `usos_recovery_init()`, `usos_recovery_set_policy()`, `usos_recovery_bind_retry_fn()`, `usos_recovery_on_fault()`, `usos_recovery_tick()`, `usos_recovery_is_isolated()`, `usos_recovery_get_ctx()`, `usos_recovery_static_ram()`, and policy/verification helpers.
+- `include/usos_pal_hw.h`: Adds `usos_pal_task_restart_safe(uint8_t sensor_index)` for opt-in task-level recovery.
+
 ---
 
 ## 3. MQTT Telemetry Contract (`IF-004`)
