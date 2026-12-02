@@ -229,8 +229,9 @@ const char *usos_fault_type_str(usos_fault_type_t fault_type)
         case USOS_FAULT_TASK_STARVATION:   return "TASK_STARVATION";
         case USOS_FAULT_LOW_HEAP:          return "LOW_HEAP";
         case USOS_FAULT_STACK_PRESSURE:    return "STACK_PRESSURE";
-        case USOS_FAULT_WATCHDOG:          return "WATCHDOG";
-        default:                           return "UNKNOWN";
+        case USOS_FAULT_WATCHDOG:           return "WATCHDOG";
+        case USOS_FAULT_COMPONENT_ISOLATED: return "COMPONENT_ISOLATED";
+        default:                            return "UNKNOWN";
     }
 }
 

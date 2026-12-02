@@ -1,6 +1,7 @@
 #include "usos_types.h"
 #include "usos_registry.h"
 #include "usos_resource_monitor.h"
+#include "usos_recovery.h"
 #include "usos_pal_rtos.h"
 #include <stdbool.h>
 #include <stddef.h>
@@ -27,6 +28,10 @@ int usos_wrap_dispatch(const char *symbol_or_id, usos_real_read_fn_t real_fn,
     uint32_t now_ms = usos_pal_tick_ms();
 
     if (idx >= 0) {
+        usos_recovery_bind_retry_fn((uint8_t)idx, real_fn, ctx);
+        if (usos_recovery_is_isolated((uint8_t)idx)) {
+            return -1;
+        }
         float cached = 0.0f;
         uint32_t orig_ts = 0U;
         bool is_stale = false;
