@@ -68,4 +68,34 @@ menu "USOS (Universal Sensor Operating System)"
         help
             Fixed compile-time capacity of the static fault history ring buffer.
 
+    config USOS_REC_MAX_RETRIES
+        int "Default max retry attempts per recovery cycle"
+        default 3
+        range 1 10
+
+    config USOS_REC_COOLDOWN_MS
+        int "Default cooldown between recovery escalations (ms)"
+        default 1000
+        range 100 60000
+
+    config USOS_REC_WINDOW_MS
+        int "Sliding-window recovery budget duration (ms)"
+        default 60000
+        range 1000 3600000
+
+    config USOS_REC_MAX_PER_WINDOW
+        int "Maximum recovery actions per sliding window"
+        default 5
+        range 1 16
+
+    config USOS_REC_VERIFY_OBS
+        int "Consecutive valid observations required to verify recovery"
+        default 3
+        range 1 10
+
+    config USOS_REC_VERIFY_TIMEOUT_MS
+        int "Post-recovery verification timeout (ms)"
+        default 5000
+        range 500 60000
+
 endmenu

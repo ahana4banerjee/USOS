@@ -23,6 +23,11 @@ int usos_pal_gpio_reset(uint16_t pin, uint32_t pulse_ms);
  */
 int usos_pal_wdt_status(void);
 
+/**
+ * @brief Attempt opt-in safe task restart for a component (returns -1 if unsupported).
+ */
+int usos_pal_task_restart_safe(uint8_t sensor_index);
+
 #ifdef __cplusplus
 }
 #endif
