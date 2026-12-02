@@ -15,6 +15,8 @@ static uint32_t s_q_head = 0;
 static uint32_t s_q_tail = 0;
 static uint32_t s_q_count = 0;
 static uint32_t s_q_peak_interval = 0;
+static int (*s_mock_task_restart_fn)(uint8_t) = NULL;
+static int s_mock_bus_recover_rc = 0;
 
 void usos_mock_reset(void)
 {
@@ -28,7 +30,19 @@ void usos_mock_reset(void)
     s_q_tail = 0;
     s_q_count = 0;
     s_q_peak_interval = 0;
+    s_mock_task_restart_fn = NULL;
+    s_mock_bus_recover_rc = 0;
     memset(s_mock_queue, 0, sizeof(s_mock_queue));
+}
+
+void usos_mock_set_task_restart_fn(int (*fn)(uint8_t))
+{
+    s_mock_task_restart_fn = fn;
+}
+
+void usos_mock_set_bus_recover_rc(int rc)
+{
+    s_mock_bus_recover_rc = rc;
 }
 
 void usos_mock_set_time_ms(uint32_t ms)
@@ -164,7 +178,7 @@ int usos_pal_bus_recover(usos_bus_type_t bus, uint8_t port)
 {
     (void)bus;
     (void)port;
-    return 0;
+    return s_mock_bus_recover_rc;
 }
 
 int usos_pal_gpio_reset(uint16_t pin, uint32_t pulse_ms)
@@ -177,4 +191,12 @@ int usos_pal_gpio_reset(uint16_t pin, uint32_t pulse_ms)
 int usos_pal_wdt_status(void)
 {
     return 0;
+}
+
+int usos_pal_task_restart_safe(uint8_t sensor_index)
+{
+    if (s_mock_task_restart_fn != NULL) {
+        return s_mock_task_restart_fn(sensor_index);
+    }
+    return -1;
 }

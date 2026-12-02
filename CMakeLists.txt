@@ -15,6 +15,9 @@ if(DEFINED ESP_PLATFORM AND ESP_PLATFORM)
             "src/reliability/usos_health_engine.c"
             "src/reliability/usos_fault_detector.c"
             "src/reliability/usos_reliability.c"
+            "src/recovery/usos_recovery.c"
+            "src/recovery/usos_recovery_policy.c"
+            "src/recovery/usos_recovery_verify.c"
             "platform/esp32_freertos/usos_pal_esp32.c"
         INCLUDE_DIRS
             "include"
@@ -42,6 +45,9 @@ else()
         src/reliability/usos_health_engine.c
         src/reliability/usos_fault_detector.c
         src/reliability/usos_reliability.c
+        src/recovery/usos_recovery.c
+        src/recovery/usos_recovery_policy.c
+        src/recovery/usos_recovery_verify.c
         platform/mock/usos_pal_mock.c
     )
     target_include_directories(usos_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")

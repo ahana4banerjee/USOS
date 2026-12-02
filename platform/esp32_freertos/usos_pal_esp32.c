@@ -280,3 +280,9 @@ int usos_pal_wdt_status(void)
 {
     return 0;
 }
+
+int usos_pal_task_restart_safe(uint8_t sensor_index)
+{
+    (void)sensor_index;
+    return -1;
+}
