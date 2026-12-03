@@ -4,6 +4,7 @@
 #include "usos_runtime_monitor.h"
 #include "usos_resource_monitor.h"
 #include "usos_reliability.h"
+#include "usos_adaptive.h"
 #include "usos_registry.h"
 #include "usos_pal_rtos.h"
 #include <stddef.h>
@@ -37,6 +38,7 @@ void usos_observation_process_event(const usos_obs_event_t *ev)
                 }
             }
             usos_reliability_on_sensor_event(ev->component_id, ev->timestamp_ms);
+            usos_adaptive_on_sensor_event(ev->component_id, ev->timestamp_ms);
             break;
         }
         case USOS_OBS_HARDWARE:
@@ -60,6 +62,7 @@ void usos_observation_tick(uint32_t now_ms)
     usos_runtime_monitor_sample(now_ms);
     const usos_runtime_stats_t *rt = usos_runtime_monitor_get();
     usos_reliability_tick(now_ms);
+    usos_adaptive_tick(now_ms);
     usos_resource_monitor_sample(rt);
 
 #if USOS_OBS_LOG_SUMMARY

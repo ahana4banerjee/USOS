@@ -5,6 +5,7 @@
 #include "usos_observation.h"
 #include "usos_reliability.h"
 #include "usos_recovery.h"
+#include "usos_adaptive.h"
 #include "usos_registry.h"
 #include "usos_pal_rtos.h"
 #include <stddef.h>
@@ -77,6 +78,7 @@ void usos_resource_monitor_sample(const usos_runtime_stats_t *rt_stats)
         usos_observation_static_ram() +
         usos_reliability_static_ram() +
         usos_recovery_static_ram() +
+        usos_adaptive_static_ram() +
         usos_startup_static_ram() +
         (uint32_t)sizeof(s_resource_stats);
 }
