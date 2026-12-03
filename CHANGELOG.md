@@ -6,6 +6,26 @@
 
 ---
 
+## [Phase 4-1 — Stage 6: Adaptive Sampling Engine] — 2026-12-03
+
+### What We Built
+- **Adaptive Policy (`src/adaptive/usos_adaptive_policy.c`):** Platform-independent integer-arithmetic policy evaluating 4 inputs — rate-of-change (`rate_of_change` from Stage 3), health state (`HEALTHY`/`DEGRADED`/`FAULT`/`RECOVERY` from Stage 4), recent fault history (`usos_fault_history_*`), and CPU/heap resource pressure — with hysteresis streaks and strict clamping to `[min_rate_ms, max_rate_ms]` or fixed `required_rate_ms` when `adaptive_allowed == false`.
+- **Adaptive Engine & Trace Ring Buffer (`src/adaptive/usos_adaptive_engine.c`):** 6-mode state machine (`NORMAL`, `STABLE`, `HIGH_ACTIVITY`, `DIAGNOSTIC`, `RESOURCE_CONSTRAINED`, `FIXED`), static `CONFIG_USOS_ADAPT_TRACE_SIZE` (default `16`) trace ring buffer for Stage 7 MQTT, `[USOS_ADAPT]` change logging, and registry `current_interval_ms` updates.
+- **Middleware Integration:** Wired into `usos_startup.c`, `usos_observation.c` (immediate event response on faults/degradation + periodic `decision_period_ms` evaluation), `usos_resource_monitor.c`, and `CMakeLists.txt`.
+- **Tests & Wokwi Example:** Added `tests/unit/test_stage6.c` (23 checks) and `examples/stage6_adaptive/` (Scenarios A–C: stable back-off, rapid change, fault diagnostic + recovery).
+
+### Why We Made These Choices
+- **Integer step-up/step-down arithmetic:** Avoids `libm` Flash/CPU overhead while keeping interval adjustments deterministic (`step_up_pct=25%`, `step_down_pct=50%`) and bounded.
+- **Diagnostics never suppressed by resource throttling:** CPU/heap pressure only throttles `HEALTHY` non-faulted sensors; `FAULT`, `DEGRADED`, `RECOVERY`, and fault bursts always retain diagnostic priority.
+- **Opt-in cache preservation:** `cache_enabled == false` remains the default pass-through behavior; adaptive interval changes only skip hardware transactions when `cache_enabled == true` and `has_valid_init_read == true`.
+
+### Verification Results
+- **Host Unit Tests (`-Wall -Wextra -Werror`):** `test_stage2` through `test_stage6` all passed 100%.
+- **ESP-IDF Build (`v5.5.6`):** `examples/baseline_sensors` (`113,666 B` Flash, `22,828 B` DRAM, `libUSOS.a` = `10,247 B` DRAM, `+688 B` DRAM / `+2,736 B` Flash vs. Stage 5) and `examples/stage6_adaptive` (`114,186 B` Flash, `22,844 B` DRAM, `0x2b9f0` B `.bin`) built cleanly.
+- **Wokwi & Hardware Status:** `examples/stage6_adaptive/` is built and ready for Wokwi VS Code simulation (`wokwi-cli` not installed); **Physical Hardware Validation Pending**.
+
+---
+
 ## [Phase 4-1 — Stage 5: Recovery Engine] — 2026-12-02
 
 ### What We Built

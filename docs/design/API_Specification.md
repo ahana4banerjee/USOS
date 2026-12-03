@@ -73,6 +73,10 @@ Fixed-size struct pushed non-blockingly (`O(1)`) from wrappers/monitors into `us
 - `include/usos_recovery.h`: Exposes `usos_recovery_init()`, `usos_recovery_set_policy()`, `usos_recovery_bind_retry_fn()`, `usos_recovery_on_fault()`, `usos_recovery_tick()`, `usos_recovery_is_isolated()`, `usos_recovery_get_ctx()`, `usos_recovery_static_ram()`, and policy/verification helpers.
 - `include/usos_pal_hw.h`: Adds `usos_pal_task_restart_safe(uint8_t sensor_index)` for opt-in task-level recovery.
 
+### 2.5 Adaptive Sampling Engine Interfaces (Stage 6)
+- `include/usos_adaptive_types.h`: Defines `usos_adaptive_mode_t` (`NORMAL`, `STABLE`, `HIGH_ACTIVITY`, `DIAGNOSTIC`, `RESOURCE_CONSTRAINED`, `FIXED`), `usos_adaptive_roc_class_t`, `usos_adaptive_resource_class_t`, `usos_adaptive_reason_t`, `usos_adaptive_policy_config_t`, `usos_adaptive_sensor_state_t`, and `usos_adaptive_trace_event_t`.
+- `include/usos_adaptive.h`: Exposes `usos_adaptive_init()`, `usos_adaptive_set_policy()`, `usos_adaptive_default_policy()`, `usos_adaptive_on_sensor_event()`, `usos_adaptive_tick()`, `usos_adaptive_get_sensor()`, `usos_adaptive_get_interval_ms()`, `usos_adaptive_trace_count()`, `usos_adaptive_trace_total()`, `usos_adaptive_trace_get()`, and `usos_adaptive_static_ram()`.
+
 ---
 
 ## 3. MQTT Telemetry Contract (`IF-004`)

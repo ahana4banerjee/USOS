@@ -102,7 +102,7 @@ flowchart LR
 - **Definition of Done:** Unit tests and Wokwi fault-injection tests verify bounded recovery for all supported fault classes.
 - **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage5.c`, 100% pass); **ESP-IDF Built & Wokwi-Ready** (`examples/stage5_fault_injection/`, Wokwi runtime execution pending user VS Code run); **Physical Hardware Validation Pending**.
 
-### Stage 6: Adaptive Engine `[MANDATORY — NEXT]`
+### Stage 6: Adaptive Engine `[COMPLETE]`
 - **Objective:** Dynamically adjust monitoring and sampling rates within adapter constraints to balance observability and resource overhead.
 - **Tasks:**
   - Implement Adaptive Sampling Engine policy (rate-of-change, health state, fault history, CPU/heap pressure).
@@ -112,8 +112,9 @@ flowchart LR
 - **Dependencies:** Phase 4-1 Stage 4.
 - **Validation Criteria:** Sampling/monitoring interval increases toward `max_rate_ms` during stable operation, decreases toward `min_rate_ms` during rapid change/degraded health, enters diagnostic sampling mode on suspected fault, and never violates `adaptive_allowed == false` (`required_rate_ms`).
 - **Definition of Done:** Unit tests and Wokwi runs demonstrate measurable transaction reduction in stable state and diagnostic step-up during faults.
+- **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage6.c`, 100% pass); **ESP-IDF Built & Wokwi-Ready** (`examples/stage6_adaptive/`, Wokwi runtime execution pending user VS Code run); **Physical Hardware Validation Pending**.
 
-### Stage 7: Basic Telemetry and Dashboard `[MANDATORY]`
+### Stage 7: Basic Telemetry and Dashboard `[MANDATORY — NEXT]`
 - **Objective:** Provide end-to-end visibility from ESP32 to the React dashboard while preserving autonomous local operation.
 - **Tasks:**
   - Implement Telemetry Engine (bounded queue, JSON batching, MQTT client with non-blocking backpressure).

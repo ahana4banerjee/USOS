@@ -3,7 +3,7 @@
 **Lightweight Embedded Reliability Middleware for Adaptive Sensor, Hardware, and Runtime Management**
 
 > **Academic Context & Status:** This is my **B.Tech 4th Year Major Project** in **Electronics and Communication Engineering (ECE)**, structured across two semesters in two phases:
-> - **Phase 4-1 (4th Year, 1st Semester):** USOS Core Reliability Middleware *(Current — Stages 1–5 Complete; Stage 6 Adaptive Engine Next)*
+> - **Phase 4-1 (4th Year, 1st Semester):** USOS Core Reliability Middleware *(Current — Stages 1–6 Complete; Stage 7 Basic Telemetry & Dashboard Next)*
 > - **Phase 4-2 (4th Year, 2nd Semester):** Intelligent USOS & Experimental Evaluation
 >
 > *Validation Policy: Current stages are validated via **Host Unit Tests** and **Wokwi ESP32 Simulation**. **Physical Hardware Validation is Pending** until ESP32 boards and physical sensors are arranged.*
@@ -92,10 +92,11 @@ USOS/
 │   ├── registry/                     # Platform-independent static sensor registry
 │   ├── observation/                  # Stage 3: Sensor, HW, Runtime & Resource monitors
 │   ├── reliability/                  # Stage 4: Health Engine, Fault Detector & Fault History
-│   └── recovery/                     # Stage 5: Bounded Tiered Recovery & Verification Engine
+│   ├── recovery/                     # Stage 5: Bounded Tiered Recovery & Verification Engine
+│   └── adaptive/                     # Stage 6: Adaptive Sampling Policy, State Machine & Trace
 ├── platform/                         # FreeRTOS/ESP32 PAL & host mock PAL
-├── examples/                         # wrap_proof, conventional_baseline, baseline_sensors, stage4/stage5_fault_injection
-├── tests/unit/                       # Host unit tests (test_stage2, test_stage3, test_stage4, test_stage5)
+├── examples/                         # wrap_proof, conventional_baseline, baseline_sensors, stage4/stage5/stage6
+├── tests/unit/                       # Host unit tests (test_stage2..test_stage6)
 ├── dashboard/                        # FastAPI backend & React + Vite frontend [Pending Stage 7]
 └── docs/
     ├── architecture/                 # Architecture Decision Records (ADRs)
@@ -107,7 +108,7 @@ USOS/
 
 ## Development Status & Roadmap
 
-USOS has completed **Phase 4-1 Stages 1–5** (Specification, Integration Layer, Observation Engine, Health & Fault Engine, and Recovery Engine). **Stage 6 (Adaptive Engine)**, **Stage 7 (Telemetry & Dashboard)**, and **Stage 8 (Final Integration & Developer Experience Refactoring)** are upcoming.
+USOS has completed **Phase 4-1 Stages 1–6** (Specification, Integration Layer, Observation Engine, Health & Fault Engine, Recovery Engine, and Adaptive Sampling Engine). **Stage 7 (Telemetry & Dashboard)** and **Stage 8 (Final Integration & Developer Experience Refactoring)** are upcoming.
 
 - **Phase 4-1 (4th Year, 1st Semester) — USOS Core Reliability Middleware:** Architecture → Integration Layer → Observation Engine → Health & Fault Engine → Recovery Engine → Adaptive Engine → Basic Telemetry & Dashboard → Final Integration Refactoring.
 - **Phase 4-2 (4th Year, 2nd Semester) — Intelligent USOS:** Advanced Adaptive Management → Advanced Reliability → Advanced Monitoring → Optional Intelligence (TinyML/Fusion) → Advanced Dashboard → Experimental Evaluation (Conventional vs. USOS).
@@ -156,8 +157,8 @@ See [Roadmap.md](file:///d:/Projects/College/USOS/Roadmap.md) for detailed stage
 | **Phase 4-1 Stage 2** | Integration Layer & PAL | Complete | `Host Unit Tested` (`test_stage2.c`) | `Wokwi Simulation Validated` | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 3** | Observation Engine | Complete | `Host Unit Tested` (`test_stage3.c`) | `Wokwi Simulation Validated` | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 4** | Health & Fault Engine | Complete | `Host Unit Tested` (`test_stage4.c`) | `Wokwi Simulation Validated` | `Physical Hardware Validation Pending` |
-| **Phase 4-1 Stage 5** | Recovery / Self-Healing Engine | Complete | `Host Unit Tested` (`test_stage5.c`) | Built & Wokwi-ready (`stage5_fault_injection`; runtime pending VS Code run) | `Physical Hardware Validation Pending` |
-| **Phase 4-1 Stage 6** | Adaptive Sampling Engine | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 5** | Recovery / Self-Healing Engine | Complete | `Host Unit Tested` (`test_stage5.c`) | `Wokwi Simulation Validated` (`stage5_fault_injection`) | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 6** | Adaptive Sampling Engine | Complete | `Host Unit Tested` (`test_stage6.c`) | Built & Wokwi-ready (`stage6_adaptive`; runtime pending VS Code run) | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 7** | Basic Telemetry & Dashboard | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 8** | Final Integration & DX Refactoring | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
 | **Phase 4-2 Stages 1–6** | Intelligent USOS & Evaluation | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
@@ -257,6 +258,7 @@ void app_main(void) {
 - [Stage 3 Benchmark Report (docs/testing/Stage3_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage3_Benchmark_Report.md)
 - [Stage 4 Benchmark & Validation Report (docs/testing/Stage4_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage4_Benchmark_Report.md)
 - [Stage 5 Recovery Engine Report (docs/testing/Stage5_Recovery_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage5_Recovery_Report.md)
+- [Stage 6 Adaptive Benchmark Report (docs/testing/Stage6_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage6_Benchmark_Report.md)
 - [Project Journal & Changelog (CHANGELOG.md)](file:///d:/Projects/College/USOS/CHANGELOG.md)
 - [Contributing Guidelines (CONTRIBUTING.md)](file:///d:/Projects/College/USOS/CONTRIBUTING.md)
 

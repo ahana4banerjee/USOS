@@ -47,6 +47,12 @@
 2. **Wokwi Fault Injection (`examples/stage5_fault_injection/`) [`Built — Ready for Wokwi VS Code Run`]:** 6-scenario deterministic recovery demo (transient I2C, permanent disconnect → `ISOLATED`, driver reinit, HW reset, budget exhaustion, multi-sensor isolation).
 3. **Physical Hardware [`Physical Hardware Validation Pending`]:** Real ESP32 + physical sensor recovery testing pending hardware availability.
 
+## 2.4 Stage 6 Adaptive Sampling Validation Procedures
+
+1. **Host Unit Tests (`tests/unit/test_stage6.c`) [`Host Unit Tested`]:** Validate all 23 checks: stable back-off, rapid change step-down, `DEGRADED`/`FAULT`/`RECOVERY` transitions, `min_rate_ms`/`max_rate_ms` clamping, `adaptive_allowed == false` (`required_rate_ms`) enforcement, fault history bursts, CPU/heap pressure without suppressing critical diagnostics, hysteresis, opt-in cache vs. pass-through, and independent per-sensor intervals.
+2. **Wokwi Adaptive Demo (`examples/stage6_adaptive/`) [`Built — Ready for Wokwi VS Code Run`]:** 3-scenario demo (Scenario A: stable transaction reduction; Scenario B: rapid change; Scenario C: fault diagnostic + recovery) with per-sensor transaction counters.
+3. **Physical Hardware [`Physical Hardware Validation Pending`]:** Real ESP32 + physical sensor adaptive benchmarking pending hardware availability.
+
 ---
 
 ## 3. Phase 4-2 Stage 6: Experimental Evaluation Methodology
