@@ -18,6 +18,8 @@ if(DEFINED ESP_PLATFORM AND ESP_PLATFORM)
             "src/recovery/usos_recovery.c"
             "src/recovery/usos_recovery_policy.c"
             "src/recovery/usos_recovery_verify.c"
+            "src/adaptive/usos_adaptive_engine.c"
+            "src/adaptive/usos_adaptive_policy.c"
             "platform/esp32_freertos/usos_pal_esp32.c"
         INCLUDE_DIRS
             "include"
@@ -48,6 +50,8 @@ else()
         src/recovery/usos_recovery.c
         src/recovery/usos_recovery_policy.c
         src/recovery/usos_recovery_verify.c
+        src/adaptive/usos_adaptive_engine.c
+        src/adaptive/usos_adaptive_policy.c
         platform/mock/usos_pal_mock.c
     )
     target_include_directories(usos_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
