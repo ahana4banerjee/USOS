@@ -98,4 +98,29 @@ menu "USOS (Universal Sensor Operating System)"
         default 5000
         range 500 60000
 
+    config USOS_ADAPT_DECISION_PERIOD_MS
+        int "Adaptive sampling decision period (ms)"
+        default 1000
+        range 100 60000
+
+    config USOS_ADAPT_TRACE_SIZE
+        int "Adaptive trace ring buffer capacity"
+        default 16
+        range 4 64
+
+    config USOS_ADAPT_STABLE_STREAK
+        int "Stable observations required before backing off interval"
+        default 3
+        range 1 20
+
+    config USOS_ADAPT_CPU_HIGH_PERMILLE
+        int "CPU permille threshold for resource-constrained throttling"
+        default 750
+        range 300 980
+
+    config USOS_ADAPT_HEAP_LOW_BYTES
+        int "Free heap threshold (bytes) for resource-constrained throttling"
+        default 32768
+        range 4096 262144
+
 endmenu
