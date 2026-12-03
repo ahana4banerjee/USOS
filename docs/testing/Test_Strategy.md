@@ -53,6 +53,10 @@
 2. **Wokwi Adaptive Demo (`examples/stage6_adaptive/`) [`Wokwi Simulation Validated`]:** 4-scenario demo (`53.5 s` run: Scenario A: stable transaction reduction; Scenario B: DHT rapid change; Scenario C: BMP cache-invalidated fault diagnostic + recovery; Scenario D: LDR stable/changing) measuring `calls`, `tx`, `cache_hits`, `cache_misses`, CPU %, heap, and stack HWM.
 3. **Physical Hardware [`Physical Hardware Validation Pending`]:** Real ESP32 + physical sensor adaptive benchmarking pending hardware availability.
 
+## 2.5 Real Hardware Sensor Driver Validation (`examples/baseline_sensors/`)
+- **Modular Drivers:** Genuine DHT22 (GPIO 4 single-wire), BMP280 (I2C0 `0x76`), HC-SR04 (TRIG=5, ECHO=18), and LDR (ADC1_CH6 / GPIO 34) drivers built on `ESP-IDF v5.5.6` (`210,753 B` total image, `0` warnings).
+- **Wokwi Validation [`Wokwi Simulation Validated`]:** `169.4 s` run verified live `DHT22` (`T` & `H`), `HC-SR04` (`45.5→403.5→30.3 cm`), `LDR` (`65–4000`), genuine `BMP280` I2C NACK → `ISOLATED` (`8.64 s`), and Stage 6 adaptive back-off/rapid-change with `heap=291,368 B`, `drops=0`, `cpu=0.4%–2.5%`. See [Wokwi_Real_Drivers_Validation_Guide.md](file:///d:/Projects/College/USOS/docs/testing/Wokwi_Real_Drivers_Validation_Guide.md).
+
 ---
 
 ## 3. Phase 4-2 Stage 6: Experimental Evaluation Methodology
