@@ -12,17 +12,19 @@
 - **Adaptive Policy (`src/adaptive/usos_adaptive_policy.c`):** Platform-independent integer-arithmetic policy evaluating 4 inputs — rate-of-change (`rate_of_change` from Stage 3), health state (`HEALTHY`/`DEGRADED`/`FAULT`/`RECOVERY` from Stage 4), recent fault history (`usos_fault_history_*`), and CPU/heap resource pressure — with hysteresis streaks and strict clamping to `[min_rate_ms, max_rate_ms]` or fixed `required_rate_ms` when `adaptive_allowed == false`.
 - **Adaptive Engine & Trace Ring Buffer (`src/adaptive/usos_adaptive_engine.c`):** 6-mode state machine (`NORMAL`, `STABLE`, `HIGH_ACTIVITY`, `DIAGNOSTIC`, `RESOURCE_CONSTRAINED`, `FIXED`), static `CONFIG_USOS_ADAPT_TRACE_SIZE` (default `16`) trace ring buffer for Stage 7 MQTT, `[USOS_ADAPT]` change logging, and registry `current_interval_ms` updates.
 - **Middleware Integration:** Wired into `usos_startup.c`, `usos_observation.c` (immediate event response on faults/degradation + periodic `decision_period_ms` evaluation), `usos_resource_monitor.c`, and `CMakeLists.txt`.
-- **Tests & Wokwi Example:** Added `tests/unit/test_stage6.c` (23 checks) and `examples/stage6_adaptive/` (Scenarios A–C: stable back-off, rapid change, fault diagnostic + recovery).
+- **Tests & Wokwi Example:** Added `tests/unit/test_stage6.c` (28+ checks including cache invalidation & diagnostic recovery) and `examples/stage6_adaptive/` (Scenarios A–D: stable back-off, DHT rapid change, BMP cache-invalidated fault diagnostic, LDR stable/changing).
+- **BMP Cache-Masked Fault Fix:** Added `usos_registry_invalidate_cache()` and per-sensor `cache_hits`/`cache_misses` counters in `usos_registry.c` so cached sensors can be forced to hit the real driver during controlled fault windows while preserving pass-through default (`cache_enabled == false`).
 
 ### Why We Made These Choices
 - **Integer step-up/step-down arithmetic:** Avoids `libm` Flash/CPU overhead while keeping interval adjustments deterministic (`step_up_pct=25%`, `step_down_pct=50%`) and bounded.
 - **Diagnostics never suppressed by resource throttling:** CPU/heap pressure only throttles `HEALTHY` non-faulted sensors; `FAULT`, `DEGRADED`, `RECOVERY`, and fault bursts always retain diagnostic priority.
-- **Opt-in cache preservation:** `cache_enabled == false` remains the default pass-through behavior; adaptive interval changes only skip hardware transactions when `cache_enabled == true` and `has_valid_init_read == true`.
+- **Opt-in cache preservation:** `cache_enabled == false` remains the default pass-through behavior; adaptive interval changes only skip hardware transactions when `cache_enabled == true` and `cache_valid == true`.
 
 ### Verification Results
 - **Host Unit Tests (`-Wall -Wextra -Werror`):** `test_stage2` through `test_stage6` all passed 100%.
-- **ESP-IDF Build (`v5.5.6`):** `examples/baseline_sensors` (`113,666 B` Flash, `22,828 B` DRAM, `libUSOS.a` = `10,247 B` DRAM, `+688 B` DRAM / `+2,736 B` Flash vs. Stage 5) and `examples/stage6_adaptive` (`114,186 B` Flash, `22,844 B` DRAM, `0x2b9f0` B `.bin`) built cleanly.
-- **Wokwi & Hardware Status:** `examples/stage6_adaptive/` is built and ready for Wokwi VS Code simulation (`wokwi-cli` not installed); **Physical Hardware Validation Pending**.
+- **ESP-IDF Build (`v5.5.6`):** `examples/baseline_sensors` (`113,726 B` Flash, `22,892 B` DRAM, `libUSOS.a` = `10,311 B` DRAM, `+752 B` DRAM / `+2,796 B` Flash vs. Stage 5) and `examples/stage6_adaptive` (`114,506 B` Flash, `22,908 B` DRAM, `0x2bb30` B `.bin`) built cleanly.
+- **Initial Wokwi Run (`51.1 s`):** Validated `500 → 4000 ms` back-off, **77.2%** (`DHT`) and **80.2%** (`BMP`) driver transaction reduction, `DHT` rapid-change step-down (`4000 → 2000 → 1000 ms`) + recovery, `1000 ms (FIXED)` on `HCSR`, `293,668 B` steady free heap, `0.7%–1.6%` CPU, `0` drops, and `2,100 B` stack HWM.
+- **Corrected Wokwi Run (`53.5 s`, `cyc=104`, `calls=105`):** Validated all 4 scenarios (`A`–`D`) + fixed-rate enforcement: `DHT` & `LDR` achieved **77.1%** tx reduction (`tx=24, hit=81`), `BMP` cache invalidation at `cyc=54` forced real driver reads → `TIMEOUT`/`COMM_FAILURE` → `DIAGNOSTIC (500 ms)` → `RECOVERY` → `HEALTHY` → back-off to `2977 ms` (**44.8%** overall tx reduction, `tx=58, hit=49`), `HCSR` stayed `1000 ms (FIXED)` (`tx=105`), `heap=293,604 B`, `cpu=0.8%–2.1%`, `drops=0`, `hwm=2,100 B`; **Physical Hardware Validation Pending**.
 
 ---
 

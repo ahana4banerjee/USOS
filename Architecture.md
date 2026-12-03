@@ -290,6 +290,7 @@ flowchart LR
 
 - **Interval Semantics:** `min_rate_ms` is the **minimum interval** (fastest sampling), `max_rate_ms` is the **maximum interval** (slowest sampling), and `required_rate_ms` is the fixed interval when `adaptive_allowed == false`.
 - **6-Mode State Machine (`src/adaptive/`):** `NORMAL`, `STABLE`, `HIGH_ACTIVITY`, `DIAGNOSTIC`, `RESOURCE_CONSTRAINED`, and `FIXED`, with hysteresis streaks, integer step-up/step-down adjustments, and a bounded `CONFIG_USOS_ADAPT_TRACE_SIZE` trace ring buffer.
+- **Diagnostic Cache Control:** Cached sensors (`cache_enabled == true`) preserve pass-through default (`false`), track `cache_hits`/`cache_misses`, and support `usos_registry_invalidate_cache()` so diagnostic reads can bypass stale cache entries to reach the real driver.
 
 ---
 

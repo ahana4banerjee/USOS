@@ -76,6 +76,7 @@ Fixed-size struct pushed non-blockingly (`O(1)`) from wrappers/monitors into `us
 ### 2.5 Adaptive Sampling Engine Interfaces (Stage 6)
 - `include/usos_adaptive_types.h`: Defines `usos_adaptive_mode_t` (`NORMAL`, `STABLE`, `HIGH_ACTIVITY`, `DIAGNOSTIC`, `RESOURCE_CONSTRAINED`, `FIXED`), `usos_adaptive_roc_class_t`, `usos_adaptive_resource_class_t`, `usos_adaptive_reason_t`, `usos_adaptive_policy_config_t`, `usos_adaptive_sensor_state_t`, and `usos_adaptive_trace_event_t`.
 - `include/usos_adaptive.h`: Exposes `usos_adaptive_init()`, `usos_adaptive_set_policy()`, `usos_adaptive_default_policy()`, `usos_adaptive_on_sensor_event()`, `usos_adaptive_tick()`, `usos_adaptive_get_sensor()`, `usos_adaptive_get_interval_ms()`, `usos_adaptive_trace_count()`, `usos_adaptive_trace_total()`, `usos_adaptive_trace_get()`, and `usos_adaptive_static_ram()`.
+- `include/usos_registry.h`: Provides `usos_registry_invalidate_cache(uint8_t index)` to mark a cached sensor entry invalid so the next wrapper call queries the underlying driver, plus `cache_hits` and `cache_misses` counters in `usos_sensor_entry_t`.
 
 ---
 

@@ -112,7 +112,7 @@ flowchart LR
 - **Dependencies:** Phase 4-1 Stage 4.
 - **Validation Criteria:** Sampling/monitoring interval increases toward `max_rate_ms` during stable operation, decreases toward `min_rate_ms` during rapid change/degraded health, enters diagnostic sampling mode on suspected fault, and never violates `adaptive_allowed == false` (`required_rate_ms`).
 - **Definition of Done:** Unit tests and Wokwi runs demonstrate measurable transaction reduction in stable state and diagnostic step-up during faults.
-- **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage6.c`, 100% pass); **ESP-IDF Built & Wokwi-Ready** (`examples/stage6_adaptive/`, Wokwi runtime execution pending user VS Code run); **Physical Hardware Validation Pending**.
+- **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage6.c`, 100% pass); **ESP-IDF Build Verified** (`examples/stage6_adaptive/`); **Wokwi Simulation Validated** (`51.1 s` initial + `53.5 s` corrected runs: Scenarios A–D, `77.1%` DHT/LDR & `44.8%`–`80.2%` BMP tx reduction, `1000 ms` fixed-rate); **Physical Hardware Validation Pending**.
 
 ### Stage 7: Basic Telemetry and Dashboard `[MANDATORY — NEXT]`
 - **Objective:** Provide end-to-end visibility from ESP32 to the React dashboard while preserving autonomous local operation.

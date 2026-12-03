@@ -158,7 +158,7 @@ See [Roadmap.md](file:///d:/Projects/College/USOS/Roadmap.md) for detailed stage
 | **Phase 4-1 Stage 3** | Observation Engine | Complete | `Host Unit Tested` (`test_stage3.c`) | `Wokwi Simulation Validated` | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 4** | Health & Fault Engine | Complete | `Host Unit Tested` (`test_stage4.c`) | `Wokwi Simulation Validated` | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 5** | Recovery / Self-Healing Engine | Complete | `Host Unit Tested` (`test_stage5.c`) | `Wokwi Simulation Validated` (`stage5_fault_injection`) | `Physical Hardware Validation Pending` |
-| **Phase 4-1 Stage 6** | Adaptive Sampling Engine | Complete | `Host Unit Tested` (`test_stage6.c`) | Built & Wokwi-ready (`stage6_adaptive`; runtime pending VS Code run) | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 6** | Adaptive Sampling Engine | Complete | `Host Unit Tested` (`test_stage6.c`) | `Wokwi Simulation Validated` (`stage6_adaptive`: `77.1%` DHT/LDR & `44.8%` BMP fault-run tx reduction, `80.2%` BMP baseline, `293,604 B` heap) | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 7** | Basic Telemetry & Dashboard | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 8** | Final Integration & DX Refactoring | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
 | **Phase 4-2 Stages 1–6** | Intelligent USOS & Evaluation | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
