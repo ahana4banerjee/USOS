@@ -6,6 +6,24 @@
 
 ---
 
+## [Pre-Stage 7 — Real Sensor Hardware Drivers Integration] — 2026-12-04
+
+### What We Built
+- **Modular Hardware Drivers (`examples/baseline_sensors/main/drivers/`):** Replaced simulated `drivers.c` values with genuine ESP-IDF v5.5.6 hardware drivers:
+  - **DHT22 (`dht22_driver.c`):** Single-wire `GPIO 4` timing protocol, 40-bit sampling, 8-bit checksum validation, bounded timeouts, and `dht22_driver_reinit()`.
+  - **BMP280 (`bmp280_driver.c`):** `driver/i2c_master.h` on `I2C_NUM_0` (`SDA=21`, `SCL=22`, `0x76`), chip ID (`0x58`) check, calibration read, Bosch 32/64-bit integer compensation, NACK/timeout error mapping, and `bmp280_driver_reinit()`.
+  - **HC-SR04 (`hcsr04_driver.c`):** `TRIG=GPIO 5` (`10 us` pulse), `ECHO=GPIO 18` (`esp_timer_get_time()` bounded `30 ms` timeout), `[2, 400] cm` range check, and `hcsr04_driver_reinit()`.
+  - **LDR (`ldr_driver.c`):** `esp_adc/adc_oneshot.h` on `GPIO 34` (`ADC_UNIT_1`, `ADC_CHANNEL_6`, `ADC_ATTEN_DB_12`), raw `0–4095` + voltage conversion, and `ldr_driver_reinit()`.
+- **Layer 2 Facade & Adapter Integration:** Kept `DHT_Read`, `BMP280_ReadPressure`, `HCSR04_ReadDistance`, `LDR_ReadRaw` unchanged for `--wrap` interception, added extended interfaces (`DHT_ReadAll`, `BMP280_ReadAll`, `LDR_ReadVoltage`), and wired `.reinit_fn` callbacks in `USOS_ADAPTER`.
+- **Wokwi Wiring & Guide:** Wired `ultrasonic1` and added `ldr1` + `10 kΩ` `r1` voltage divider in `examples/baseline_sensors/diagram.json`; created `docs/testing/Wokwi_Real_Drivers_Validation_Guide.md`.
+
+### Verification Results
+- **Host Unit Tests (`-Wall -Wextra -Werror`):** `test_stage2` through `test_stage6` all passed 100%.
+- **ESP-IDF Build (`v5.5.6`):** `examples/baseline_sensors` built cleanly with 0 warnings (`145,102 B` Flash, `23,084 B` DRAM, `55,263 B` IRAM, `210,753 B` total image; `+192 B` DRAM / `+1,212 B` IRAM / `+31,376 B` Flash vs. simulated drivers from ESP-IDF ADC/I2C HAL + `libmain.a` `3,693 B`; `libUSOS.a` unchanged at `10,311 B`).
+- **Wokwi & Hardware Status:** `examples/baseline_sensors` validated in a `169.4 s` Wokwi run (`DHT22` `24.0→60.5→-15.1→80.0→52.0°C` & `40.0→91.5%`, `HC-SR04` `45.5→403.5→30.3cm` + `OUT_OF_RANGE`, `LDR` `1001→4000→78`, `BMP280` genuine I2C NACK `rc=-1` → Stage 5 `ISOLATED` at `8.64 s` while other sensors continued at `heap=291,368 B`, `cpu=0.4%–2.5%`, `drops=0`, `hwm=1,668 B`); **Physical Hardware Validation Pending**.
+
+---
+
 ## [Phase 4-1 — Stage 6: Adaptive Sampling Engine] — 2026-12-03
 
 ### What We Built

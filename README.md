@@ -259,6 +259,7 @@ void app_main(void) {
 - [Stage 4 Benchmark & Validation Report (docs/testing/Stage4_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage4_Benchmark_Report.md)
 - [Stage 5 Recovery Engine Report (docs/testing/Stage5_Recovery_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage5_Recovery_Report.md)
 - [Stage 6 Adaptive Benchmark Report (docs/testing/Stage6_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage6_Benchmark_Report.md)
+- [Wokwi Real Drivers Manual Validation Guide (docs/testing/Wokwi_Real_Drivers_Validation_Guide.md)](file:///d:/Projects/College/USOS/docs/testing/Wokwi_Real_Drivers_Validation_Guide.md)
 - [Project Journal & Changelog (CHANGELOG.md)](file:///d:/Projects/College/USOS/CHANGELOG.md)
 - [Contributing Guidelines (CONTRIBUTING.md)](file:///d:/Projects/College/USOS/CONTRIBUTING.md)
 

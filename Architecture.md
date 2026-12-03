@@ -292,6 +292,8 @@ flowchart LR
 - **6-Mode State Machine (`src/adaptive/`):** `NORMAL`, `STABLE`, `HIGH_ACTIVITY`, `DIAGNOSTIC`, `RESOURCE_CONSTRAINED`, and `FIXED`, with hysteresis streaks, integer step-up/step-down adjustments, and a bounded `CONFIG_USOS_ADAPT_TRACE_SIZE` trace ring buffer.
 - **Diagnostic Cache Control:** Cached sensors (`cache_enabled == true`) preserve pass-through default (`false`), track `cache_hits`/`cache_misses`, and support `usos_registry_invalidate_cache()` so diagnostic reads can bypass stale cache entries to reach the real driver.
 
+- **3-Layer Driver Integration (`examples/baseline_sensors/main/drivers/`):** Layer 1 hardware drivers (`dht22_driver.c`, `bmp280_driver.c`, `hcsr04_driver.c`, `ldr_driver.c` using ESP-IDF HALs) → Layer 2 API facade (`DHT_Read`, `BMP280_ReadPressure`, `HCSR04_ReadDistance`, `LDR_ReadRaw` + `*_Reinit`) → Layer 3 USOS `--wrap` interception.
+
 ---
 
 ## 15. Resource Monitoring Architecture
