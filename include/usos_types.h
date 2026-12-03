@@ -265,7 +265,10 @@ typedef struct {
     uint32_t recovery_count;
     float cached_value;
     uint32_t cache_ts_ms;
+    uint32_t cache_hits;
+    uint32_t cache_misses;
     bool has_valid_init_read;
+    bool cache_valid;
     bool is_stale;
 } usos_sensor_entry_t;
 

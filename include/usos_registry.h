@@ -52,6 +52,11 @@ bool usos_registry_should_use_cache(uint8_t index, uint32_t now_ms,
                                     bool *out_is_stale);
 
 /**
+ * @brief Invalidate a sensor's cached sample so the next read queries the driver.
+ */
+void usos_registry_invalidate_cache(uint8_t index);
+
+/**
  * @brief Return static RAM bytes owned by the sensor registry.
  */
 uint32_t usos_registry_static_ram(void);

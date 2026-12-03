@@ -40,6 +40,7 @@ int usos_registry_init(const usos_adapter_config_t *config)
         entry->health_score = 100U;
         entry->current_interval_ms = resolve_initial_interval(cfg);
         entry->has_valid_init_read = false;
+        entry->cache_valid = false;
         entry->is_stale = false;
     }
 
@@ -101,9 +102,11 @@ void usos_registry_update_sample(uint8_t index, float value, int32_t status_code
         entry->cached_value = value;
         entry->cache_ts_ms = now_ms;
         entry->has_valid_init_read = true;
+        entry->cache_valid = true;
         entry->is_stale = false;
     } else {
         entry->fault_count++;
+        entry->cache_valid = false;
     }
 }
 
@@ -123,10 +126,17 @@ bool usos_registry_should_use_cache(uint8_t index, uint32_t now_ms,
 
     /* Never return cached data after a failed initial read unless permitted */
     if (!entry->has_valid_init_read && !entry->config->allow_stale_on_init_fail) {
+        entry->cache_misses++;
+        return false;
+    }
+
+    if (!entry->cache_valid) {
+        entry->cache_misses++;
         return false;
     }
 
     if ((now_ms - entry->cache_ts_ms) < entry->current_interval_ms) {
+        entry->cache_hits++;
         entry->is_stale = true;
         if (out_value != NULL) {
             *out_value = entry->cached_value;
@@ -140,7 +150,18 @@ bool usos_registry_should_use_cache(uint8_t index, uint32_t now_ms,
         return true;
     }
 
+    entry->cache_misses++;
     return false;
+}
+
+void usos_registry_invalidate_cache(uint8_t index)
+{
+    usos_sensor_entry_t *entry = usos_registry_get(index);
+    if (entry == NULL) {
+        return;
+    }
+    entry->cache_valid = false;
+    entry->is_stale = true;
 }
 
 uint32_t usos_registry_static_ram(void)
