@@ -344,6 +344,77 @@ static void test_cache_independence_and_observation_schedule(void)
     assert(usos_adaptive_static_ram() > 0U);
 }
 
+/* Tests 24-28: Cache invalidation during fault window, diagnostic mode, recovery, LDR RoC */
+static void test_cache_invalidation_fault_diagnostic_and_ldr(void)
+{
+    reset_all();
+    float v = 0.0f;
+
+    /* Populate cache on sensor 0 and back off interval to > 500ms */
+    s_drv_rc = 0;
+    s_drv_val = 25.0f;
+    usos_mock_set_time_ms(500U);
+    assert(usos_wrap_dispatch("DHT_Read", mock_driver_read, NULL, &v) == 0);
+    for (uint32_t t = 1000U; t <= 6000U; t += 1000U) {
+        push_obs(0U, t, 0, 500U, 25.0f + (float)(t / 1000U) * 0.02f);
+        usos_observation_tick(t);
+    }
+    uint32_t iv_before = usos_adaptive_get_interval_ms(0U);
+    assert(iv_before > 500U);
+
+    /* Refresh sample at t=6000ms, then verify normal cache hit at t=6200ms */
+    usos_mock_set_time_ms(6000U);
+    assert(usos_wrap_dispatch("DHT_Read", mock_driver_read, NULL, &v) == 0);
+    int calls_before = s_drv_calls;
+    uint32_t hits_before = usos_registry_get(0U)->cache_hits;
+    usos_mock_set_time_ms(6200U);
+    assert(usos_wrap_dispatch("DHT_Read", mock_driver_read, NULL, &v) == 0);
+    assert(s_drv_calls == calls_before);
+    assert(usos_registry_get(0U)->cache_hits == hits_before + 1U);
+
+    /* Invalidate cache -> forced cache miss reaches real driver and propagates injected -2 faults */
+    usos_registry_invalidate_cache(0U);
+    s_drv_rc = -2;
+    for (uint32_t k = 0U; k < 3U; ++k) {
+        uint32_t ts = 6500U + k * 500U;
+        usos_mock_set_time_ms(ts);
+        assert(usos_wrap_dispatch("DHT_Read", mock_driver_read, NULL, &v) == -2);
+        push_obs(0U, ts, -2, 500U, 0.0f);
+    }
+    assert(s_drv_calls == calls_before + 3);
+    assert(usos_health_engine_get_component(0U)->state == USOS_HEALTH_FAULT);
+    assert(usos_adaptive_get_sensor(0U)->mode == USOS_ADAPT_MODE_DIAGNOSTIC);
+    assert(usos_adaptive_get_interval_ms(0U) == 500U);
+
+    /* Fault removed: valid reads restore cache_valid, RECOVERY -> HEALTHY, normal caching resumes */
+    s_drv_rc = 0;
+    s_drv_val = 25.5f;
+    usos_mock_set_time_ms(8500U);
+    assert(usos_wrap_dispatch("DHT_Read", mock_driver_read, NULL, &v) == 0);
+    assert(usos_registry_get(0U)->cache_valid);
+    uint32_t hits_after_fix = usos_registry_get(0U)->cache_hits;
+    usos_mock_set_time_ms(8700U);
+    assert(usos_wrap_dispatch("DHT_Read", mock_driver_read, NULL, &v) == 0);
+    assert(usos_registry_get(0U)->cache_hits == hits_after_fix + 1U);
+
+    /* LDR-like moderate rate of change (4.0 units/s within [300,1100]) stays NORMAL at min_rate_ms;
+     * stable signal (< 1.0 units/s) backs off toward max_rate_ms */
+    reset_all();
+    for (uint32_t t = 1000U; t <= 5000U; t += 1000U) {
+        push_obs(2U, t, 0, 500U, 500.0f + (float)(t / 1000U) * 4.0f);
+        usos_observation_tick(t);
+    }
+    assert(usos_adaptive_get_sensor(2U)->mode == USOS_ADAPT_MODE_NORMAL);
+    assert(usos_adaptive_get_interval_ms(2U) == 500U);
+
+    for (uint32_t t = 6000U; t <= 11000U; t += 1000U) {
+        push_obs(2U, t, 0, 500U, 520.0f + (float)(t / 1000U) * 0.05f);
+        usos_observation_tick(t);
+    }
+    assert(usos_adaptive_get_sensor(2U)->mode == USOS_ADAPT_MODE_STABLE);
+    assert(usos_adaptive_get_interval_ms(2U) > 500U);
+}
+
 int main(void)
 {
     test_basic_roc_hysteresis_and_bounds();
@@ -352,6 +423,7 @@ int main(void)
     test_fault_history_integration();
     test_resource_pressure_and_diagnostic_priority();
     test_cache_independence_and_observation_schedule();
+    test_cache_invalidation_fault_diagnostic_and_ldr();
     printf("ALL STAGE 6 UNIT TESTS PASSED\n");
     return 0;
 }
