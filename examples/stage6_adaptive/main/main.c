@@ -3,6 +3,8 @@
 #include "freertos/task.h"
 #include "usos.h"
 #include "usos_adaptive.h"
+#include "usos_fault_history.h"
+#include "usos_registry.h"
 
 extern void Stage6_SetCycle(uint32_t cycle);
 extern void Stage6_GetTxCounts(uint32_t *dht, uint32_t *bmp, uint32_t *hcsr, uint32_t *ldr);
@@ -73,14 +75,19 @@ static void print_stage6_status(uint32_t cycle, uint32_t calls)
     const usos_adaptive_sensor_state_t *a2 = usos_adaptive_get_sensor(2U);
     const usos_adaptive_sensor_state_t *a3 = usos_adaptive_get_sensor(3U);
 
-    printf("[STAGE6 cyc=%lu calls=%lu] DHT=%lums(%s,tx=%lu) BMP=%lums(%s,tx=%lu) HCSR=%lums(%s,tx=%lu) LDR=%lums(%s,tx=%lu) traces=%lu\n",
+    const usos_sensor_entry_t *e0 = usos_registry_get(0U);
+    const usos_sensor_entry_t *e1 = usos_registry_get(1U);
+    const usos_sensor_entry_t *e3 = usos_registry_get(3U);
+
+    printf("[STAGE6 cyc=%lu calls=%lu] DHT=%lums(%s,tx=%lu,hit=%lu) BMP=%lums(%s,tx=%lu,hit=%lu,miss=%lu) HCSR=%lums(%s,tx=%lu) LDR=%lums(%s,tx=%lu,hit=%lu) traces=%lu faults=%lu\n",
            (unsigned long)cycle,
            (unsigned long)calls,
-           (unsigned long)(a0 ? a0->current_interval_ms : 0U), a0 ? usos_adaptive_mode_str(a0->mode) : "?", (unsigned long)tx_d,
-           (unsigned long)(a1 ? a1->current_interval_ms : 0U), a1 ? usos_adaptive_mode_str(a1->mode) : "?", (unsigned long)tx_b,
+           (unsigned long)(a0 ? a0->current_interval_ms : 0U), a0 ? usos_adaptive_mode_str(a0->mode) : "?", (unsigned long)tx_d, (unsigned long)(e0 ? e0->cache_hits : 0U),
+           (unsigned long)(a1 ? a1->current_interval_ms : 0U), a1 ? usos_adaptive_mode_str(a1->mode) : "?", (unsigned long)tx_b, (unsigned long)(e1 ? e1->cache_hits : 0U), (unsigned long)(e1 ? e1->cache_misses : 0U),
            (unsigned long)(a2 ? a2->current_interval_ms : 0U), a2 ? usos_adaptive_mode_str(a2->mode) : "?", (unsigned long)tx_h,
-           (unsigned long)(a3 ? a3->current_interval_ms : 0U), a3 ? usos_adaptive_mode_str(a3->mode) : "?", (unsigned long)tx_l,
-           (unsigned long)usos_adaptive_trace_total());
+           (unsigned long)(a3 ? a3->current_interval_ms : 0U), a3 ? usos_adaptive_mode_str(a3->mode) : "?", (unsigned long)tx_l, (unsigned long)(e3 ? e3->cache_hits : 0U),
+           (unsigned long)usos_adaptive_trace_total(),
+           (unsigned long)usos_fault_history_total_recorded());
 }
 
 void app_main(void)
@@ -88,6 +95,11 @@ void app_main(void)
     uint32_t cycle = 0U;
     while (1) {
         Stage6_SetCycle(cycle);
+
+        /* Scenario C: invalidate BMP280 cache at fault window start so diagnostic read reaches driver */
+        if (cycle == 54U) {
+            usos_registry_invalidate_cache(1U);
+        }
 
         float t = 0.0f, p = 0.0f, d = 0.0f, l = 0.0f;
         (void)DHT_Read(&t);

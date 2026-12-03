@@ -27,19 +27,19 @@ int DHT_Read(float *temperature)
         *temperature = 25.0f + (float)((s_cycle - 30U) * 4U);
         return 0;
     }
-    /* Scenario A/C: Stable drift */
-    *temperature = 25.0f + (float)(s_cycle % 4U) * 0.05f;
+    /* Scenario A/C/D: Stable drift (<= 0.12 C/s) */
+    *temperature = 25.0f + (float)(s_cycle % 4U) * 0.02f;
     return 0;
 }
 
 int BMP280_ReadPressure(float *p_hpa)
 {
     s_tx_bmp++;
-    /* Scenario C (cycles 44-49): Transient I2C timeout fault */
-    if (s_cycle >= 44U && s_cycle <= 49U) {
+    /* Scenario C (cycles 54-59): Controlled I2C timeout fault window */
+    if (s_cycle >= 54U && s_cycle <= 59U) {
         return -2;
     }
-    *p_hpa = 1013.0f + (float)(s_cycle % 3U) * 0.05f;
+    *p_hpa = 1013.0f + (float)(s_cycle % 3U) * 0.02f;
     return 0;
 }
 
@@ -53,6 +53,12 @@ int HCSR04_ReadDistance(float *dist_cm)
 int LDR_ReadRaw(float *adc_raw)
 {
     s_tx_ldr++;
-    *adc_raw = 2000.0f + (float)(s_cycle % 4U) * 2.0f;
+    /* Scenario D (cycles 70-83): Rapidly changing light input */
+    if (s_cycle >= 70U && s_cycle <= 83U) {
+        *adc_raw = 2000.0f + (float)((s_cycle - 70U) * 4U);
+        return 0;
+    }
+    /* Scenario A (cycles 0-69) & post-83: Stable signal (< 1.0 units/s) */
+    *adc_raw = 2000.0f + (float)(s_cycle % 4U) * 0.05f;
     return 0;
 }
