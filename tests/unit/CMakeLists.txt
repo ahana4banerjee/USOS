@@ -42,6 +42,12 @@ add_executable(test_stage7
 target_link_libraries(test_stage7 PRIVATE usos_core)
 target_compile_features(test_stage7 PRIVATE c_std_11)
 
+add_executable(emit_e2e_telemetry
+    emit_e2e_telemetry.c
+)
+target_link_libraries(emit_e2e_telemetry PRIVATE usos_core)
+target_compile_features(emit_e2e_telemetry PRIVATE c_std_11)
+
 add_test(NAME stage2_unit_tests COMMAND test_stage2)
 add_test(NAME stage3_unit_tests COMMAND test_stage3)
 add_test(NAME stage4_unit_tests COMMAND test_stage4)
