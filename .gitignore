@@ -31,6 +31,7 @@ venv/
 dashboard/**/node_modules/
 dashboard/**/dist/
 dashboard/**/.vite/
+*.tsbuildinfo
 npm-debug.log*
 pnpm-debug.log*
 
