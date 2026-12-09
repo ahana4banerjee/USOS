@@ -18,6 +18,19 @@ static usos_recovery_ctx_t s_ctx[USOS_MAX_SENSORS];
 static usos_recovery_policy_t s_policy[USOS_MAX_SENSORS];
 static usos_retry_binding_t s_retry_bindings[USOS_MAX_SENSORS];
 static bool s_initialized = false;
+static usos_recovery_event_cb_t s_event_cb = NULL;
+
+void usos_recovery_set_event_cb(usos_recovery_event_cb_t cb)
+{
+    s_event_cb = cb;
+}
+
+static void emit_recovery_event(uint8_t idx, const char *result_str, uint32_t now_ms)
+{
+    if (s_event_cb != NULL && idx < USOS_MAX_SENSORS) {
+        s_event_cb(idx, &s_ctx[idx], result_str, now_ms);
+    }
+}
 
 static void sync_policy_from_registry(uint8_t idx)
 {
@@ -103,6 +116,7 @@ static void isolate_component(uint8_t idx, uint32_t now_ms, const char *reason)
     usos_pal_log("USOS_REC", "component=%u state=ISOLATED reason=%s attempts=%lu",
                  (unsigned)idx, reason != NULL ? reason : "EXHAUSTED",
                  (unsigned long)ctx->total_attempts);
+    emit_recovery_event(idx, reason != NULL ? reason : "ISOLATED", now_ms);
 }
 
 static int execute_tier_action(uint8_t idx, usos_recovery_tier_t tier, uint32_t now_ms)
@@ -223,6 +237,7 @@ static void run_step(uint8_t idx, uint32_t now_ms)
     usos_pal_log("USOS_REC", "component=%u action=%s attempt=%u result=%s",
                  (unsigned)idx, usos_recovery_tier_str(ctx->current_tier),
                  (unsigned)ctx->retry_attempt, (rc == 0) ? "SUCCESS" : "FAILED");
+    emit_recovery_event(idx, (rc == 0) ? "SUCCESS" : "FAILED", now_ms);
 
     if (rc == 0) {
         ctx->state = USOS_REC_STATE_VERIFYING;
@@ -240,6 +255,7 @@ static void run_step(uint8_t idx, uint32_t now_ms)
                 }
                 usos_pal_log("USOS_REC", "component=%u verification=PASSED state=HEALTHY",
                              (unsigned)idx);
+                emit_recovery_event(idx, "VERIFY_PASSED", now_ms);
             }
         }
     } else {
@@ -283,6 +299,7 @@ void usos_recovery_on_fault(uint8_t sensor_index, usos_fault_type_t fault_type, 
 
     usos_pal_log("USOS_REC", "component=%u state=RECOVERY fault=%u",
                  (unsigned)sensor_index, (unsigned)fault_type);
+    emit_recovery_event(sensor_index, "STARTED", now_ms);
     run_step(sensor_index, now_ms);
 }
 
@@ -316,8 +333,10 @@ void usos_recovery_tick(uint32_t now_ms)
                 }
                 usos_pal_log("USOS_REC", "component=%u verification=PASSED state=HEALTHY",
                              (unsigned)i);
+                emit_recovery_event(i, "VERIFY_PASSED", now_ms);
             } else if (vrc < 0) {
                 usos_pal_log("USOS_REC", "component=%u verification=FAILED", (unsigned)i);
+                emit_recovery_event(i, "VERIFY_FAILED", now_ms);
                 usos_recovery_tier_t nxt = next_escalation_tier(i, ctx);
                 if (nxt == USOS_REC_TIER_ISOLATED) {
                     isolate_component(i, now_ms, "VERIFY_FAILED");

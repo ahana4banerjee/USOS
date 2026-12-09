@@ -20,6 +20,10 @@ if(DEFINED ESP_PLATFORM AND ESP_PLATFORM)
             "src/recovery/usos_recovery_verify.c"
             "src/adaptive/usos_adaptive_engine.c"
             "src/adaptive/usos_adaptive_policy.c"
+            "src/telemetry/usos_telemetry.c"
+            "src/telemetry/usos_telemetry_queue.c"
+            "src/telemetry/usos_telemetry_serializer.c"
+            "src/telemetry/usos_mqtt_client.c"
             "platform/esp32_freertos/usos_pal_esp32.c"
         INCLUDE_DIRS
             "include"
@@ -27,6 +31,12 @@ if(DEFINED ESP_PLATFORM AND ESP_PLATFORM)
             freertos
             esp_timer
             driver
+        PRIV_REQUIRES
+            mqtt
+            esp_wifi
+            esp_netif
+            nvs_flash
+            esp_event
     )
 
     # Always wrap app_main so USOS initializes deterministically before user code
@@ -52,6 +62,10 @@ else()
         src/recovery/usos_recovery_verify.c
         src/adaptive/usos_adaptive_engine.c
         src/adaptive/usos_adaptive_policy.c
+        src/telemetry/usos_telemetry.c
+        src/telemetry/usos_telemetry_queue.c
+        src/telemetry/usos_telemetry_serializer.c
+        src/telemetry/usos_mqtt_client.c
         platform/mock/usos_pal_mock.c
     )
     target_include_directories(usos_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")

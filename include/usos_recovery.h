@@ -11,6 +11,16 @@ extern "C" {
 
 typedef int (*usos_recovery_retry_fn_t)(float *out_val, void *ctx);
 
+/**
+ * @brief Optional non-blocking callback invoked on recovery state/action transitions.
+ */
+typedef void (*usos_recovery_event_cb_t)(uint8_t sensor_index,
+                                         const usos_recovery_ctx_t *ctx,
+                                         const char *result_str,
+                                         uint32_t now_ms);
+
+void usos_recovery_set_event_cb(usos_recovery_event_cb_t cb);
+
 usos_recovery_policy_t usos_recovery_default_policy(void);
 void usos_recovery_init(void);
 void usos_recovery_set_policy(uint8_t sensor_index, const usos_recovery_policy_t *policy);

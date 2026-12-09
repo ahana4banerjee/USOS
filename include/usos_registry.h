@@ -61,6 +61,12 @@ void usos_registry_invalidate_cache(uint8_t index);
  */
 uint32_t usos_registry_static_ram(void);
 
+const char *usos_registry_device_id(void);
+usos_board_type_t usos_registry_board(void);
+const char *usos_registry_board_str(usos_board_type_t board);
+const char *usos_registry_sensor_type_str(usos_sensor_type_t type);
+const char *usos_registry_bus_str(usos_bus_type_t bus);
+
 #ifdef __cplusplus
 }
 #endif

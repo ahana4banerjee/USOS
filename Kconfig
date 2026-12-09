@@ -123,4 +123,64 @@ menu "USOS (Universal Sensor Operating System)"
         default 32768
         range 4096 262144
 
+    menu "Telemetry & MQTT (Stage 7)"
+
+        config USOS_ENABLE_TELEMETRY
+            bool "Enable non-blocking MQTT telemetry engine"
+            default y
+            help
+                Enables bounded telemetry queue, JSON batching, and async MQTT
+                reporting. Local USOS operation remains fully autonomous offline.
+
+        config USOS_TEL_QUEUE_LEN
+            int "Telemetry priority queue capacity (events)"
+            default 32
+            range 8 128
+
+        config USOS_TEL_JSON_BUF_SIZE
+            int "Static JSON serialization buffer size (bytes)"
+            default 1536
+            range 512 4096
+
+        config USOS_TEL_PUBLISH_PERIOD_MS
+            int "Periodic telemetry snapshot interval (ms)"
+            default 2000
+            range 500 60000
+
+        config USOS_TEL_TASK_STACK_SIZE
+            int "Telemetry task stack size (bytes)"
+            default 4096
+            range 2048 16384
+
+        config USOS_TEL_TASK_PRIORITY
+            int "Telemetry task FreeRTOS priority"
+            default 2
+            range 1 24
+
+        config USOS_FW_VERSION
+            string "Firmware version string reported in register metadata"
+            default "0.7.0"
+
+        config USOS_WIFI_SSID
+            string "Wi-Fi SSID (leave empty for offline queue mode)"
+            default ""
+
+        config USOS_WIFI_PASSWORD
+            string "Wi-Fi password (set via menuconfig or local sdkconfig)"
+            default ""
+
+        config USOS_MQTT_BROKER_URI
+            string "MQTT broker URI (e.g. mqtt://192.168.1.10:1883)"
+            default ""
+
+        config USOS_MQTT_USERNAME
+            string "MQTT username (optional)"
+            default ""
+
+        config USOS_MQTT_PASSWORD
+            string "MQTT password (optional)"
+            default ""
+
+    endmenu
+
 endmenu

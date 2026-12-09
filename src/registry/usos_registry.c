@@ -4,6 +4,7 @@
 
 static usos_sensor_entry_t s_registry[USOS_MAX_SENSORS];
 static uint8_t s_sensor_count = 0;
+static const usos_adapter_config_t *s_adapter_cfg = NULL;
 
 static uint32_t resolve_initial_interval(const usos_sensor_config_t *cfg)
 {
@@ -24,6 +25,7 @@ int usos_registry_init(const usos_adapter_config_t *config)
 
     memset(s_registry, 0, sizeof(s_registry));
     s_sensor_count = 0;
+    s_adapter_cfg = config;
 
     for (uint8_t i = 0; i < USOS_MAX_SENSORS; ++i) {
         const usos_sensor_config_t *cfg = &config->sensors[i];
@@ -166,5 +168,51 @@ void usos_registry_invalidate_cache(uint8_t index)
 
 uint32_t usos_registry_static_ram(void)
 {
-    return (uint32_t)(sizeof(s_registry) + sizeof(s_sensor_count));
+    return (uint32_t)(sizeof(s_registry) + sizeof(s_sensor_count) + sizeof(s_adapter_cfg));
+}
+
+const char *usos_registry_device_id(void)
+{
+    if (s_adapter_cfg != NULL && s_adapter_cfg->device_id != NULL) {
+        return s_adapter_cfg->device_id;
+    }
+    return "usos-device";
+}
+
+usos_board_type_t usos_registry_board(void)
+{
+    return (s_adapter_cfg != NULL) ? s_adapter_cfg->board : USOS_BOARD_UNKNOWN;
+}
+
+const char *usos_registry_board_str(usos_board_type_t board)
+{
+    switch (board) {
+        case USOS_BOARD_ESP32: return "ESP32";
+        default:               return "UNKNOWN";
+    }
+}
+
+const char *usos_registry_sensor_type_str(usos_sensor_type_t type)
+{
+    switch (type) {
+        case USOS_SENSOR_DHT22:   return "DHT22";
+        case USOS_SENSOR_BMP280:  return "BMP280";
+        case USOS_SENSOR_HCSR04:  return "HCSR04";
+        case USOS_SENSOR_LDR:     return "LDR";
+        case USOS_SENSOR_MPU6050: return "MPU6050";
+        case USOS_SENSOR_CUSTOM:  return "CUSTOM";
+        default:                  return "NONE";
+    }
+}
+
+const char *usos_registry_bus_str(usos_bus_type_t bus)
+{
+    switch (bus) {
+        case USOS_BUS_GPIO: return "GPIO";
+        case USOS_BUS_I2C:  return "I2C";
+        case USOS_BUS_SPI:  return "SPI";
+        case USOS_BUS_UART: return "UART";
+        case USOS_BUS_ADC:  return "ADC";
+        default:            return "NONE";
+    }
 }
