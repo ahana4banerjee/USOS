@@ -3,6 +3,7 @@
 #include "usos_observation.h"
 #include "usos_reliability.h"
 #include "usos_adaptive.h"
+#include "usos_telemetry.h"
 #include "usos_pal_rtos.h"
 #include <stdbool.h>
 #include <stddef.h>
@@ -28,6 +29,7 @@ static void usos_supervisor_task(void *arg)
             usos_observation_process_event(&ev);
         }
         usos_observation_tick(usos_pal_tick_ms());
+        usos_telemetry_tick(usos_pal_tick_ms());
     }
 }
 
@@ -46,6 +48,7 @@ void __wrap_app_main(void)
         usos_observation_init();
         usos_reliability_init();
         usos_adaptive_init(NULL);
+        usos_telemetry_init(NULL);
         if (usos_pal_rtos_init() != 0) {
             usos_pal_log("USOS", "FATAL: RTOS PAL init failed");
             return;
@@ -54,6 +57,7 @@ void __wrap_app_main(void)
             usos_pal_log("USOS", "FATAL: Failed to start usos_task");
             return;
         }
+        usos_telemetry_start();
         s_usos_initialized = true;
         usos_pal_log("USOS", "Initialized (%u sensors registered)",
                      (unsigned)usos_registry_count());
