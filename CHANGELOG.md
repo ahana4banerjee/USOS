@@ -6,6 +6,19 @@
 
 ---
 
+## [Phase 4-1 — Stage 7: Basic Telemetry and Dashboard] — 2026-12-11
+
+### What We Built
+- **Embedded Telemetry Engine (`src/telemetry/`):** Statically allocated bounded priority queue (`usos_telemetry_queue.c`, `32` events, periodic coalescing, oldest-periodic eviction to preserve `CRITICAL` events), bounded static JSON batch serializer (`usos_telemetry_serializer.c`, `1,536 B` buffer), non-blocking `esp-mqtt` + Wi-Fi STA client (`usos_mqtt_client.c` with LWT), and `usos_tel_task` (`usos_telemetry.c`), wired cleanly into `usos_startup.c` with zero changes to `app_main()`.
+- **FastAPI Backend & PostgreSQL (`dashboard/backend/`):** 9 normalized SQLAlchemy tables + Alembic migration (`0001_initial_schema.py`), background `paho-mqtt` subscriber (`usos/#`), Pydantic v2 validation & `(device_id, seq)` deduplication, paginated/time-filtered REST endpoints (`/api/devices/...`, `/api/system/overview`), and live WebSocket broadcast (`/ws/live`).
+- **React + Vite NOC Dashboard (`dashboard/frontend/`):** Dark technical NOC interface (TypeScript, Tailwind CSS, shadcn/ui primitives, Recharts, Lucide) with `Overview`, `Sensors`, `Runtime`, `Faults & Recovery`, `Adaptive`, and live `ESP32` / `MQTT` / `BACKEND` / `WS` + stale-telemetry indicators.
+
+### Verification Results
+- **Host, Backend & Frontend Tests:** `6/6` CTest suites (`-std=c11 -Wall -Wextra -Werror`), `5/5` pytest tests (including C-to-Backend-to-WebSocket E2E), and `2/2` Vitest tests + `tsc -b && vite build` passed.
+- **ESP-IDF `v5.5.6` & Live Wokwi E2E:** `examples/baseline_sensors` (`940,032 B` `.bin`) streamed live over `Wokwi-GUEST` → `mqtt://broker.hivemq.com:1883` → FastAPI → PostgreSQL → React NOC in a `138.8 s` run (`0.4%` `usos_task`, `0.5%` `usos_tel_task`, `tel_q hwm=20/32`, `drops=0`, `10,315 B` core RAM / `42.2 KB` total USOS+Telemetry static RAM). See `docs/testing/Stage7_Telemetry_Benchmark_Report.md`. **Physical Hardware Validation Pending**.
+
+---
+
 ## [Pre-Stage 7 — Real Sensor Hardware Drivers Integration] — 2026-12-04
 
 ### What We Built

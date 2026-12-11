@@ -331,6 +331,7 @@ flowchart LR
 ```
 
 - **Backpressure Policy:** If `usos_tel_queue` is full (e.g., Wi-Fi down), oldest non-critical periodic snapshots are dropped while critical fault/recovery events are prioritized in a reserved slot or ring buffer.
+- **Stage 7 Implementation:** Implemented across `src/telemetry/` (static `32`-slot priority queue, `1,536 B` bounded JSON batch serializer, non-blocking `esp-mqtt` + Wi-Fi STA client), `dashboard/backend/` (FastAPI + Paho MQTT + PostgreSQL/Alembic + WebSocket), and `dashboard/frontend/` (React + Vite + Tailwind + Recharts NOC dashboard). Full wire contract documented in [Telemetry_Specification.md](file:///d:/Projects/College/USOS/docs/design/Telemetry_Specification.md).
 
 ---
 

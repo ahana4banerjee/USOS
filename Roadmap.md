@@ -114,19 +114,20 @@ flowchart LR
 - **Definition of Done:** Unit tests and Wokwi runs demonstrate measurable transaction reduction in stable state and diagnostic step-up during faults.
 - **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage6.c`, 100% pass); **ESP-IDF Build Verified** (`examples/stage6_adaptive/`); **Wokwi Simulation Validated** (`51.1 s` initial + `53.5 s` corrected runs: Scenarios A–D, `77.1%` DHT/LDR & `44.8%`–`80.2%` BMP tx reduction, `1000 ms` fixed-rate); **Physical Hardware Validation Pending**.
 
-### Stage 7: Basic Telemetry and Dashboard `[MANDATORY — NEXT]`
+### Stage 7: Basic Telemetry and Dashboard `[COMPLETE]`
 - **Objective:** Provide end-to-end visibility from ESP32 to the React dashboard while preserving autonomous local operation.
 - **Tasks:**
   - Implement Telemetry Engine (bounded queue, JSON batching, MQTT client with non-blocking backpressure).
   - Implement FastAPI MQTT subscriber, PostgreSQL schema, and REST/WebSocket API.
   - Implement React + Vite dashboard (System Overview, Sensor Monitoring, Runtime Monitoring, Fault/Recovery & Adaptive views).
   - Measure baseline Phase 4-1 performance metrics (`PRF-001`–`PRF-006`).
-- **Expected Deliverables:** `src/telemetry/`, `dashboard/backend/`, `dashboard/frontend/`, and initial benchmark report.
+- **Expected Deliverables:** `src/telemetry/`, `dashboard/backend/`, `dashboard/frontend/`, and initial benchmark report (`docs/testing/Stage7_Telemetry_Benchmark_Report.md`).
 - **Dependencies:** Phase 4-1 Stages 5 and 6.
 - **Validation Criteria:** Live ESP32 telemetry renders on React UI; disconnecting MQTT/Wi-Fi does not interrupt local USOS recovery.
 - **Definition of Done:** End-to-end Phase 4-1 acceptance criteria (`SRS.md` Section 25) verified.
+- **Verification Status:** Implementation complete; **Host Unit Tested** (`test_stage7.c`, `test_backend.py`, `test_e2e_pipeline.py`, `App.test.tsx`); **ESP-IDF Build Verified** (`baseline_sensors` + `conventional_baseline`); **Wokwi Simulation Validated** (`138.8 s` live run via `Wokwi-GUEST` → `broker.hivemq.com` → FastAPI → PostgreSQL → React NOC); **Physical Hardware Validation Pending**.
 
-### Stage 8: Final Integration & Developer Experience Refactoring `[MANDATORY]`
+### Stage 8: Final Integration & Developer Experience Refactoring `[MANDATORY — NEXT]`
 - **Objective:** Eliminate manual `__wrap_*`, `__real_*`, and trampoline boilerplate from user applications so integration requires **only** `#include "usos.h"` and `USOS_ADAPTER(...)`.
 - **Tasks:**
   - Automate or internalize wrapper and trampoline generation inside USOS / CMake build helpers (`usos_register_adapter()`).

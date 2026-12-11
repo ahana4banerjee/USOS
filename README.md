@@ -159,8 +159,8 @@ See [Roadmap.md](file:///d:/Projects/College/USOS/Roadmap.md) for detailed stage
 | **Phase 4-1 Stage 4** | Health & Fault Engine | Complete | `Host Unit Tested` (`test_stage4.c`) | `Wokwi Simulation Validated` | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 5** | Recovery / Self-Healing Engine | Complete | `Host Unit Tested` (`test_stage5.c`) | `Wokwi Simulation Validated` (`stage5_fault_injection`) | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 6** | Adaptive Sampling Engine | Complete | `Host Unit Tested` (`test_stage6.c`) | `Wokwi Simulation Validated` (`stage6_adaptive`: `77.1%` DHT/LDR & `44.8%` BMP fault-run tx reduction, `80.2%` BMP baseline, `293,604 B` heap) | `Physical Hardware Validation Pending` |
-| **Phase 4-1 Stage 7** | Basic Telemetry & Dashboard | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
-| **Phase 4-1 Stage 8** | Final Integration & DX Refactoring | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 7** | Basic Telemetry & Dashboard | Complete | `Host Unit Tested` (`test_stage7.c`, `test_backend.py`, `test_e2e_pipeline.py`, `App.test.tsx`) | `Wokwi Simulation Validated` (`baseline_sensors` + HiveMQ + PostgreSQL + FastAPI + React NOC) | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 8** | Final Integration & DX Refactoring | `PLANNED — NEXT` | Pending | Pending | `Physical Hardware Validation Pending` |
 | **Phase 4-2 Stages 1–6** | Intelligent USOS & Evaluation | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
 
 ### Table D: Stage 4 Fault Injection Coverage
@@ -252,6 +252,7 @@ void app_main(void) {
 - [System & Software Architecture (Architecture.md)](file:///d:/Projects/College/USOS/Architecture.md)
 - [Development Roadmap (Roadmap.md)](file:///d:/Projects/College/USOS/Roadmap.md)
 - [API & Adapter Specification (docs/design/API_Specification.md)](file:///d:/Projects/College/USOS/docs/design/API_Specification.md)
+- [Telemetry & JSON Schema Specification (docs/design/Telemetry_Specification.md)](file:///d:/Projects/College/USOS/docs/design/Telemetry_Specification.md)
 - [Test & Evaluation Strategy (docs/testing/Test_Strategy.md)](file:///d:/Projects/College/USOS/docs/testing/Test_Strategy.md)
 - [ADR-001: Build Framework & Integration Mechanism](file:///d:/Projects/College/USOS/docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md)
 - [ADR-002: Core Reliability & Telemetry Design](file:///d:/Projects/College/USOS/docs/architecture/ADR-002-Core-Reliability-and-Telemetry-Design.md)
@@ -259,6 +260,7 @@ void app_main(void) {
 - [Stage 4 Benchmark & Validation Report (docs/testing/Stage4_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage4_Benchmark_Report.md)
 - [Stage 5 Recovery Engine Report (docs/testing/Stage5_Recovery_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage5_Recovery_Report.md)
 - [Stage 6 Adaptive Benchmark Report (docs/testing/Stage6_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage6_Benchmark_Report.md)
+- [Stage 7 Telemetry & Dashboard Benchmark Report (docs/testing/Stage7_Telemetry_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage7_Telemetry_Benchmark_Report.md)
 - [Wokwi Real Drivers Manual Validation Guide (docs/testing/Wokwi_Real_Drivers_Validation_Guide.md)](file:///d:/Projects/College/USOS/docs/testing/Wokwi_Real_Drivers_Validation_Guide.md)
 - [Project Journal & Changelog (CHANGELOG.md)](file:///d:/Projects/College/USOS/CHANGELOG.md)
 - [Contributing Guidelines (CONTRIBUTING.md)](file:///d:/Projects/College/USOS/CONTRIBUTING.md)
