@@ -48,9 +48,25 @@ add_executable(emit_e2e_telemetry
 target_link_libraries(emit_e2e_telemetry PRIVATE usos_core)
 target_compile_features(emit_e2e_telemetry PRIVATE c_std_11)
 
+add_executable(test_stage8
+    test_stage8.c
+    test_stage8_drivers.c
+)
+target_link_libraries(test_stage8 PRIVATE usos_core)
+target_compile_features(test_stage8 PRIVATE c_std_11)
+# Test Stage 8 CMake wrapper generation, multiple symbols, and duplicate deduplication
+usos_register_adapter(
+    TARGET test_stage8
+    WRAP_SYMBOLS
+        Mock_DHT_Read
+        Mock_BMP_Read
+        Mock_DHT_Read
+)
+
 add_test(NAME stage2_unit_tests COMMAND test_stage2)
 add_test(NAME stage3_unit_tests COMMAND test_stage3)
 add_test(NAME stage4_unit_tests COMMAND test_stage4)
 add_test(NAME stage5_unit_tests COMMAND test_stage5)
 add_test(NAME stage6_unit_tests COMMAND test_stage6)
 add_test(NAME stage7_unit_tests COMMAND test_stage7)
+add_test(NAME stage8_unit_tests COMMAND test_stage8)
