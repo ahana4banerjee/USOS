@@ -71,3 +71,9 @@ Python analysis scripts will compare:
 3. **Reliability:** Fault detection latency (`PRF-004`), recovery time (`PRF-005`), recovery success rate, false-positive rate.
 4. **Adaptation:** Reduction in sensor transactions, bus traffic, and CPU active time during stable vs. faulted periods (`PRF-006`).
 5. **Scalability:** RAM and CPU growth from 1 to 5+ sensors.
+
+### 2.6 Stage 7 — Telemetry & End-to-End Dashboard Validation
+- **Host Unit Tests (`tests/unit/test_stage7.c`):** Bounded queue coalescing, critical event preservation under full-queue pressure, JSON bounds/NaN safety, monotonic sequence numbers, and MQTT disconnect/reconnect isolation.
+- **Backend & C-to-WS E2E (`dashboard/backend/tests/test_backend.py`, `test_e2e_pipeline.py`):** MQTT payload schema validation, malformed rejection, `(device_id, seq)` deduplication, REST pagination/time-range filters, and live `/ws/live` broadcast from C-serialized payloads.
+- **Frontend (`dashboard/frontend/src/App.test.tsx`):** Vitest + Testing Library verification of all 5 NOC views, live WebSocket updates, and disconnected/empty state handling.
+- **Wokwi Live E2E & Benchmarks:** Validated via `examples/baseline_sensors` + `Wokwi-GUEST` + HiveMQ + PostgreSQL + FastAPI + React NOC (see [Stage7_Telemetry_Benchmark_Report.md](file:///d:/Projects/College/USOS/docs/testing/Stage7_Telemetry_Benchmark_Report.md)); **Physical Hardware Validation Pending**.
