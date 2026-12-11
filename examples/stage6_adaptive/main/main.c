@@ -50,21 +50,6 @@ USOS_ADAPTER(
     }
 );
 
-extern int __real_DHT_Read(float *);
-extern int __real_BMP280_ReadPressure(float *);
-extern int __real_HCSR04_ReadDistance(float *);
-extern int __real_LDR_ReadRaw(float *);
-
-static int tramp_dht(float *v, void *c)  { (void)c; return __real_DHT_Read(v); }
-static int tramp_bmp(float *v, void *c)  { (void)c; return __real_BMP280_ReadPressure(v); }
-static int tramp_hc(float *v, void *c)   { (void)c; return __real_HCSR04_ReadDistance(v); }
-static int tramp_ldr(float *v, void *c)  { (void)c; return __real_LDR_ReadRaw(v); }
-
-int __wrap_DHT_Read(float *v)            { return usos_wrap_dispatch("DHT_Read", tramp_dht, NULL, v); }
-int __wrap_BMP280_ReadPressure(float *v) { return usos_wrap_dispatch("BMP280_ReadPressure", tramp_bmp, NULL, v); }
-int __wrap_HCSR04_ReadDistance(float *v) { return usos_wrap_dispatch("HCSR04_ReadDistance", tramp_hc, NULL, v); }
-int __wrap_LDR_ReadRaw(float *v)         { return usos_wrap_dispatch("LDR_ReadRaw", tramp_ldr, NULL, v); }
-
 static void print_stage6_status(uint32_t cycle, uint32_t calls)
 {
     uint32_t tx_d = 0, tx_b = 0, tx_h = 0, tx_l = 0;
