@@ -17,11 +17,4 @@ idf_component_register(
     REQUIRES USOS freertos esp_timer driver esp_adc
 )
 
-usos_register_adapter(
-    TARGET ${COMPONENT_LIB}
-    WRAP_SYMBOLS
-        DHT_Read
-        BMP280_ReadPressure
-        HCSR04_ReadDistance
-        LDR_ReadRaw
-)
+usos_register_adapter(TARGET ${COMPONENT_LIB})
