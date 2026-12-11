@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: usos
       POSTGRES_DB: usos_telemetry
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - usos_pgdata:/var/lib/postgresql/data
 
