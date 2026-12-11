@@ -127,16 +127,17 @@ flowchart LR
 - **Definition of Done:** End-to-end Phase 4-1 acceptance criteria (`SRS.md` Section 25) verified.
 - **Verification Status:** Implementation complete; **Host Unit Tested** (`test_stage7.c`, `test_backend.py`, `test_e2e_pipeline.py`, `App.test.tsx`); **ESP-IDF Build Verified** (`baseline_sensors` + `conventional_baseline`); **Wokwi Simulation Validated** (`138.8 s` live run via `Wokwi-GUEST` → `broker.hivemq.com` → FastAPI → PostgreSQL → React NOC); **Physical Hardware Validation Pending**.
 
-### Stage 8: Final Integration & Developer Experience Refactoring `[MANDATORY — NEXT]`
+### Stage 8: Final Integration & Developer Experience Refactoring `[COMPLETE]`
 - **Objective:** Eliminate manual `__wrap_*`, `__real_*`, and trampoline boilerplate from user applications so integration requires **only** `#include "usos.h"` and `USOS_ADAPTER(...)`.
 - **Tasks:**
   - Automate or internalize wrapper and trampoline generation inside USOS / CMake build helpers (`usos_register_adapter()`).
   - Preserve existing application-facing APIs and Stage 2–7 core reliability behavior.
   - Refactor reference examples to demonstrate pure two-element integration (`#include "usos.h"` + `USOS_ADAPTER(...)`).
-- **Expected Deliverables:** Updated `usos.h`, CMake codegen/macro helpers, and zero-boilerplate reference examples.
+- **Expected Deliverables:** Updated `cmake/usos_cmake_helpers.cmake`, zero-boilerplate reference examples, `tests/unit/test_stage8.c`, and `docs/testing/Stage8_Integration_Report.md`.
 - **Dependencies:** Phase 4-1 Stage 7.
 - **Validation Criteria:** Host unit tests (`Host Unit Tested`) and Wokwi simulations (`Wokwi Simulation Validated`) pass with zero manual wrapper/trampoline code in `main.c`.
 - **Definition of Done:** Application integration requires only `#include "usos.h"` and `USOS_ADAPTER(...)`; `Physical Hardware Validation Pending` until hardware bench testing.
+- **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage8.c`, `7/7` CTest suites pass); **ESP-IDF Build Verified** (`examples/baseline_sensors` builds `0xe5800` B `.bin` with `__wrap_*` symbols verified in ELF); **Wokwi Simulation Validated** (`60.6 s` run with zero-boilerplate `baseline_sensors`, live readings/faults/recovery/adaptive reflected on dashboard); **Physical Hardware Validation Pending**.
 
 ---
 

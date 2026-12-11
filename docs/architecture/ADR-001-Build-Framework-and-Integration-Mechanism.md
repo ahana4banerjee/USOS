@@ -75,7 +75,7 @@ USOS explicitly does **not** claim universal transparent interception of arbitra
 ### Supported Integration Patterns & Limitations
 - **Supported:** Standard C driver functions linked as object/archive symbols; explicit C/C++ wrapper bindings declared in `USOS_ADAPTER`; ESP-IDF peripheral drivers.
 - **Limitations:** `static inline` functions, LTO-inlined calls across same translation unit without `--wrap` visibility, and closed-source precompiled C++ virtual methods require Tier 2 explicit wrappers.
-- **Transitional vs. Final Developer Experience:** Current Stages 2–7 use manual `__wrap_*`, `__real_*`, and trampoline functions as internal integration scaffolding. In **Phase 4-1, Stage 8 (Final Integration & Developer Experience Refactoring)**, this boilerplate will be moved inside USOS / CMake automation so user applications require **only** `#include "usos.h"` and `USOS_ADAPTER(...)`.
+- **Stage 8 Implementation Status:** Implemented in `cmake/usos_cmake_helpers.cmake` (`usos_register_adapter()`). Application files now contain strictly `#include "usos.h"` and `USOS_ADAPTER(...)`, while CMake generates `usos_generated_wrappers.c` in the build directory and propagates `-Wl,--wrap=<symbol>` to the final ELF.
 
 ---
 

@@ -6,6 +6,20 @@
 
 ---
 
+## [Phase 4-1 — Stage 8: Final Integration & DX Refactoring] — 2026-12-11
+
+### What We Built
+- **CMake Automated Wrapper Generation (`cmake/usos_cmake_helpers.cmake`):** Upgraded `usos_register_adapter()` to validate C symbol identifiers, deduplicate repeated symbols, auto-discover `.wrapped_symbol = "..."` from `main.c` when `WRAP_SYMBOLS` is omitted, generate `${CMAKE_CURRENT_BINARY_DIR}/usos_gen/usos_generated_wrappers.c` in the build directory (only rewriting on content change for fast incremental builds), compile it into the target, and propagate `-Wl,--wrap=<symbol>` linker flags.
+- **Zero-Boilerplate Reference Examples:** Removed all manual `__wrap_*`, `__real_*`, and trampoline boilerplate from `examples/baseline_sensors/main/main.c`, `examples/stage2_wrap_proof/main/main.c`, `examples/stage4_fault_injection/main/main.c`, `examples/stage5_fault_injection/main/main.c`, and `examples/stage6_adaptive/main/main.c`.
+- **Stage 8 Host Unit Tests (`tests/unit/test_stage8.c`, `test_stage8_drivers.c`):** Added tests verifying CMake wrapper generation, duplicate symbol deduplication, multi-symbol linker interception, error propagation, and invalid adapter rejection.
+
+### Verification Results
+- **Host Unit Tests (`-std=c11 -Wall -Wextra -Werror`):** `7/7` CTest suites (`stage2_unit_tests` through `stage8_unit_tests`) passed in `1.37 s`.
+- **ESP-IDF `v5.5.6` Build & Symbol Verification:** `examples/baseline_sensors` built cleanly (`0xe5800` B `.bin`, identical size to Stage 7) with `xtensa-esp32-elf-nm` confirming `__wrap_app_main`, `__wrap_DHT_Read`, `__wrap_BMP280_ReadPressure`, `__wrap_HCSR04_ReadDistance`, and `__wrap_LDR_ReadRaw` in `usos_baseline_sensors.elf`.
+- **Wokwi & Hardware Status:** `Wokwi Simulation Validated` (`60.6 s` run of refactored zero-boilerplate `examples/baseline_sensors` with `DHT22` `24.0→50.3°C`, `HC-SR04` `45.5→229.0→319.6cm`, `LDR` `1001→3431`, `BMP280` `COMM_FAILURE` → `ISOLATED` at `9.78 s`, adaptive `2000→4882→2000 ms`, `ram=10,315 B`, `drops=0`, and changes reflected live in the NOC dashboard); **Physical Hardware Validation Pending**.
+
+---
+
 ## [Phase 4-1 — Stage 7: Basic Telemetry and Dashboard] — 2026-12-11
 
 ### What We Built

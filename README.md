@@ -160,7 +160,7 @@ See [Roadmap.md](file:///d:/Projects/College/USOS/Roadmap.md) for detailed stage
 | **Phase 4-1 Stage 5** | Recovery / Self-Healing Engine | Complete | `Host Unit Tested` (`test_stage5.c`) | `Wokwi Simulation Validated` (`stage5_fault_injection`) | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 6** | Adaptive Sampling Engine | Complete | `Host Unit Tested` (`test_stage6.c`) | `Wokwi Simulation Validated` (`stage6_adaptive`: `77.1%` DHT/LDR & `44.8%` BMP fault-run tx reduction, `80.2%` BMP baseline, `293,604 B` heap) | `Physical Hardware Validation Pending` |
 | **Phase 4-1 Stage 7** | Basic Telemetry & Dashboard | Complete | `Host Unit Tested` (`test_stage7.c`, `test_backend.py`, `test_e2e_pipeline.py`, `App.test.tsx`) | `Wokwi Simulation Validated` (`baseline_sensors` + HiveMQ + PostgreSQL + FastAPI + React NOC) | `Physical Hardware Validation Pending` |
-| **Phase 4-1 Stage 8** | Final Integration & DX Refactoring | `PLANNED — NEXT` | Pending | Pending | `Physical Hardware Validation Pending` |
+| **Phase 4-1 Stage 8** | Final Integration & DX Refactoring | Complete | `Host Unit Tested` (`test_stage8.c` + CMake gen) | `Wokwi Simulation Validated` (`60.6 s` zero-boilerplate `baseline_sensors` + live dashboard) | `Physical Hardware Validation Pending` |
 | **Phase 4-2 Stages 1–6** | Intelligent USOS & Evaluation | `PLANNED` | Pending | Pending | `Physical Hardware Validation Pending` |
 
 ### Table D: Stage 4 Fault Injection Coverage
@@ -212,11 +212,9 @@ ctest --test-dir tests/build --output-on-failure
 
 ---
 
-## Usage Example (Current Internal Integration vs. Final Target)
+## Usage Example (Zero-Boilerplate Stage 8 Integration)
 
-In the current development stages (Stages 2–7), integration uses `#include <usos.h>`, `USOS_ADAPTER(...)`, `usos_register_adapter()` in `main/CMakeLists.txt`, and internal `__wrap_*`/`__real_*`/trampoline scaffolding (see [examples/baseline_sensors](file:///d:/Projects/College/USOS/examples/baseline_sensors/main/main.c)).
-
-**Final Developer Experience Target (Phase 4-1, Stage 8):** Move wrapper and trampoline generation inside USOS / CMake automation so user code requires **only** `#include "usos.h"` and `USOS_ADAPTER(...)`:
+Application code requires **only** `#include "usos.h"` and `USOS_ADAPTER(...)` (with `usos_register_adapter(TARGET ${COMPONENT_LIB})` in `main/CMakeLists.txt`). CMake automatically generates `__wrap_*`, `__real_*`, and trampoline glue in the build directory and propagates `-Wl,--wrap=<symbol>` to the final executable (see [examples/baseline_sensors](file:///d:/Projects/College/USOS/examples/baseline_sensors/main/main.c)):
 
 ```c
 #include <usos.h>
@@ -261,6 +259,7 @@ void app_main(void) {
 - [Stage 5 Recovery Engine Report (docs/testing/Stage5_Recovery_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage5_Recovery_Report.md)
 - [Stage 6 Adaptive Benchmark Report (docs/testing/Stage6_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage6_Benchmark_Report.md)
 - [Stage 7 Telemetry & Dashboard Benchmark Report (docs/testing/Stage7_Telemetry_Benchmark_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage7_Telemetry_Benchmark_Report.md)
+- [Stage 8 Integration & DX Report (docs/testing/Stage8_Integration_Report.md)](file:///d:/Projects/College/USOS/docs/testing/Stage8_Integration_Report.md)
 - [Wokwi Real Drivers Manual Validation Guide (docs/testing/Wokwi_Real_Drivers_Validation_Guide.md)](file:///d:/Projects/College/USOS/docs/testing/Wokwi_Real_Drivers_Validation_Guide.md)
 - [Project Journal & Changelog (CHANGELOG.md)](file:///d:/Projects/College/USOS/CHANGELOG.md)
 - [Contributing Guidelines (CONTRIBUTING.md)](file:///d:/Projects/College/USOS/CONTRIBUTING.md)
