@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "author": "USOS",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "mpu1",
+      "top": -100,
+      "left": 180,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "mpu1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "mpu1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "mpu1:SDA",
+      "esp:D21",
+      "green",
+      []
+    ],
+    [
+      "mpu1:SCL",
+      "esp:D22",
+      "blue",
+      []
+    ]
+  ]
+}
