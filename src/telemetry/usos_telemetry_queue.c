@@ -1,27 +1,10 @@
 #include "usos_telemetry_internal.h"
+#include "usos_pal_rtos.h"
 #include <string.h>
 
-#if defined(ESP_PLATFORM) && !defined(USOS_HOST_BUILD)
-#include "freertos/FreeRTOS.h"
-#include "freertos/semphr.h"
-static StaticSemaphore_t s_q_mutex_buf;
-static SemaphoreHandle_t s_q_mutex = NULL;
-static void q_lock(void)
-{
-    if (s_q_mutex != NULL) {
-        (void)xSemaphoreTake(s_q_mutex, portMAX_DELAY);
-    }
-}
-static void q_unlock(void)
-{
-    if (s_q_mutex != NULL) {
-        (void)xSemaphoreGive(s_q_mutex);
-    }
-}
-#else
-static void q_lock(void) {}
-static void q_unlock(void) {}
-#endif
+static usos_pal_mutex_t s_q_mutex = USOS_PAL_MUTEX_INVALID;
+static void q_lock(void) { usos_pal_mutex_lock(s_q_mutex); }
+static void q_unlock(void) { usos_pal_mutex_unlock(s_q_mutex); }
 
 static usos_tel_event_t s_ring[USOS_TEL_QUEUE_LEN];
 static uint32_t s_head = 0U;
@@ -35,11 +18,9 @@ static uint32_t s_critical_dropped = 0U;
 
 void usos_tel_queue_init(void)
 {
-#if defined(ESP_PLATFORM) && !defined(USOS_HOST_BUILD)
-    if (s_q_mutex == NULL) {
-        s_q_mutex = xSemaphoreCreateMutexStatic(&s_q_mutex_buf);
+    if (s_q_mutex == USOS_PAL_MUTEX_INVALID) {
+        (void)usos_pal_mutex_create(&s_q_mutex);
     }
-#endif
     q_lock();
     memset(s_ring, 0, sizeof(s_ring));
     s_head = 0U;
@@ -205,9 +186,7 @@ uint32_t usos_tel_queue_static_ram(void)
     uint32_t bytes = (uint32_t)(sizeof(s_ring) + sizeof(s_head) + sizeof(s_count) +
                                 sizeof(s_seq_counter) + sizeof(s_high_water) +
                                 sizeof(s_enqueued) + sizeof(s_periodic_coalesced) +
-                                sizeof(s_periodic_dropped) + sizeof(s_critical_dropped));
-#if defined(ESP_PLATFORM) && !defined(USOS_HOST_BUILD)
-    bytes += (uint32_t)(sizeof(s_q_mutex_buf) + sizeof(s_q_mutex));
-#endif
+                                sizeof(s_periodic_dropped) + sizeof(s_critical_dropped) +
+                                sizeof(s_q_mutex));
     return bytes;
 }

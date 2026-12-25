@@ -6,17 +6,9 @@
 #include "usos_recovery.h"
 #include "usos_adaptive.h"
 #include "usos_pal_rtos.h"
+#include "usos_pal_telemetry.h"
 #include <stdio.h>
 #include <string.h>
-
-#if defined(ESP_PLATFORM) && !defined(USOS_HOST_BUILD) && USOS_ENABLE_TELEMETRY
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
-static StackType_t s_tel_stack[USOS_TEL_TASK_STACK_SIZE / sizeof(StackType_t)];
-static StaticTask_t s_tel_tcb;
-static TaskHandle_t s_tel_task_handle = NULL;
-static volatile uint32_t s_tel_stack_hwm = 0U;
-#endif
 
 static bool default_is_connected(void *ctx)
 {
@@ -91,35 +83,26 @@ void usos_telemetry_init(const usos_tel_transport_t *transport_override)
     s_initialized = true;
 }
 
-#if defined(ESP_PLATFORM) && !defined(USOS_HOST_BUILD) && USOS_ENABLE_TELEMETRY
+#if USOS_ENABLE_TELEMETRY
 static void usos_telemetry_task(void *arg)
 {
     (void)arg;
     for (;;) {
         (void)usos_telemetry_flush_step(8U);
-        s_tel_stack_hwm = (uint32_t)(uxTaskGetStackHighWaterMark(NULL) * sizeof(StackType_t));
-        vTaskDelay(pdMS_TO_TICKS(500));
+        usos_pal_delay_ms(500U);
     }
 }
 #endif
 
 void usos_telemetry_start(void)
 {
-#if defined(ESP_PLATFORM) && !defined(USOS_HOST_BUILD) && USOS_ENABLE_TELEMETRY
+#if USOS_ENABLE_TELEMETRY
     if (!s_initialized) {
         usos_telemetry_init(NULL);
     }
     usos_mqtt_client_start();
-    if (s_tel_task_handle == NULL) {
-        s_tel_task_handle = xTaskCreateStatic(
-            usos_telemetry_task,
-            "usos_tel_task",
-            (uint32_t)(USOS_TEL_TASK_STACK_SIZE / sizeof(StackType_t)),
-            NULL,
-            USOS_TEL_TASK_PRIORITY,
-            s_tel_stack,
-            &s_tel_tcb);
-    }
+    (void)usos_pal_tel_task_start(usos_telemetry_task, NULL,
+                                  USOS_TEL_TASK_STACK_SIZE, USOS_TEL_TASK_PRIORITY);
 #endif
 }
 
@@ -413,9 +396,7 @@ void usos_telemetry_get_stats(usos_tel_stats_t *out_stats)
     out_stats->mqtt_connected = (s_transport.is_connected != NULL)
                                 ? s_transport.is_connected(s_transport.ctx)
                                 : false;
-#if defined(ESP_PLATFORM) && !defined(USOS_HOST_BUILD) && USOS_ENABLE_TELEMETRY
-    out_stats->tel_task_stack_hwm_bytes = s_tel_stack_hwm;
-#endif
+    out_stats->tel_task_stack_hwm_bytes = usos_pal_tel_get_stack_hwm();
 }
 
 uint32_t usos_telemetry_static_ram(void)
@@ -425,10 +406,6 @@ uint32_t usos_telemetry_static_ram(void)
                                 sizeof(s_last_periodic_ms) + sizeof(s_last_sys_state) +
                                 sizeof(s_batches_published) + sizeof(s_publish_failures) +
                                 sizeof(s_json_buf) + sizeof(s_batch_buf));
-#if defined(ESP_PLATFORM) && !defined(USOS_HOST_BUILD) && USOS_ENABLE_TELEMETRY
-    bytes += (uint32_t)(sizeof(s_tel_stack) + sizeof(s_tel_tcb) +
-                        sizeof(s_tel_task_handle) + sizeof(s_tel_stack_hwm));
-#endif
     bytes += usos_tel_queue_static_ram() + usos_mqtt_client_static_ram();
     return bytes;
 }

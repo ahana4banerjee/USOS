@@ -5,6 +5,7 @@
 #include "usos_adaptive.h"
 #include "usos_telemetry.h"
 #include "usos_pal_rtos.h"
+#include "usos_pal_platform.h"
 #include <stdbool.h>
 #include <stddef.h>
 
@@ -66,6 +67,16 @@ void __wrap_app_main(void)
         s_usos_initialized = true;
         usos_pal_log("USOS", "Initialized (%u sensors registered)",
                      (unsigned)usos_registry_count());
+        usos_platform_info_t pinfo;
+        if (usos_pal_platform_get_info(&pinfo) == 0) {
+            usos_pal_log("USOS_PAL", "mcu=%s rev=%u cores=%u board=%s validated=%d caps=0x%04lx",
+                         usos_pal_platform_mcu_str(pinfo.mcu),
+                         (unsigned)pinfo.chip_revision,
+                         (unsigned)pinfo.cpu_cores,
+                         usos_pal_platform_board_str(pinfo.board),
+                         pinfo.board_validated ? 1 : 0,
+                         (unsigned long)pinfo.capabilities);
+        }
     }
 
     __real_app_main();
