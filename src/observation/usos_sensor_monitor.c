@@ -42,12 +42,39 @@ static void update_latency_stats(usos_sensor_stats_t *st, uint32_t latency_us)
     st->avg_latency_us = (uint32_t)(((uint64_t)st->avg_latency_us * 7ULL + latency_us) / 8ULL);
 }
 
+static void get_channel_bounds(const usos_sensor_config_t *cfg, uint8_t ch,
+                               float *out_min, float *out_max)
+{
+    if (cfg == NULL) {
+        *out_min = 0.0f;
+        *out_max = 0.0f;
+        return;
+    }
+    if (ch < cfg->channel_count && cfg->channels[ch].valid_max > cfg->channels[ch].valid_min) {
+        *out_min = cfg->channels[ch].valid_min;
+        *out_max = cfg->channels[ch].valid_max;
+    } else if (ch == 0U && cfg->valid_max > cfg->valid_min) {
+        *out_min = cfg->valid_min;
+        *out_max = cfg->valid_max;
+    } else {
+        *out_min = 0.0f;
+        *out_max = 0.0f;
+    }
+}
+
 static void update_value_metrics(usos_sensor_stats_t *st,
                                  const usos_sensor_config_t *cfg,
                                  const usos_obs_event_t *ev)
 {
+    uint8_t ch = (ev->channel_idx < USOS_MAX_CHANNELS) ? ev->channel_idx : 0U;
+    if ((uint8_t)(ch + 1U) > st->channel_count) {
+        st->channel_count = (uint8_t)(ch + 1U);
+    }
+
     if (usos_is_invalid_float(ev->value)) {
         st->nan_count++;
+        st->channels[ch].nan_count++;
+        st->channels[ch].valid = false;
         if (st->recent_nan_count < 255U) {
             st->recent_nan_count++;
         }
@@ -55,9 +82,14 @@ static void update_value_metrics(usos_sensor_stats_t *st,
     }
 
     bool in_range = true;
-    if (cfg != NULL && cfg->valid_max > cfg->valid_min) {
-        if (ev->value < cfg->valid_min || ev->value > cfg->valid_max) {
+    float vmin = 0.0f;
+    float vmax = 0.0f;
+    get_channel_bounds(cfg, ch, &vmin, &vmax);
+    if (vmax > vmin) {
+        if (ev->value < vmin || ev->value > vmax) {
             st->out_of_range_count++;
+            st->channels[ch].out_of_range_count++;
+            st->channels[ch].valid = false;
             if (st->recent_oor_count < 255U) {
                 st->recent_oor_count++;
             }
@@ -66,12 +98,21 @@ static void update_value_metrics(usos_sensor_stats_t *st,
     }
 
     if (in_range) {
+        st->channels[ch].valid = true;
         if (st->recent_nan_count > 0U) {
             st->recent_nan_count--;
         }
         if (st->recent_oor_count > 0U) {
             st->recent_oor_count--;
         }
+    }
+
+    st->channels[ch].last_value = ev->value;
+    st->channels[ch].has_reading = true;
+
+    /* Secondary channels update per-channel metrics without perturbing channel-0 RoC */
+    if (ch > 0U) {
+        return;
     }
 
     bool from_cache = (ev->flags & USOS_OBS_FLAG_FROM_CACHE) != 0U;
@@ -104,6 +145,15 @@ void usos_sensor_monitor_process(const usos_obs_event_t *ev)
     usos_sensor_stats_t *st = &s_sensor_stats[ev->component_id];
     const usos_sensor_entry_t *entry = usos_registry_get(ev->component_id);
     const usos_sensor_config_t *cfg = (entry != NULL) ? entry->config : NULL;
+
+    /* Secondary channels (ch > 0) share the same physical read transaction;
+     * avoid double-counting total_reads/success_reads/latency for the same sample. */
+    if (ev->channel_idx > 0U) {
+        if (ev->status_code == 0) {
+            update_value_metrics(st, cfg, ev);
+        }
+        return;
+    }
 
     st->total_reads++;
     if ((ev->flags & USOS_OBS_FLAG_FROM_CACHE) == 0U) {

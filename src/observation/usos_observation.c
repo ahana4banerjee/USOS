@@ -30,11 +30,11 @@ void usos_observation_process_event(const usos_obs_event_t *ev)
         case USOS_OBS_SENSOR: {
             usos_sensor_monitor_process(ev);
             /* Propagate non-cached sensor transaction status to its underlying bus */
-            if ((ev->flags & USOS_OBS_FLAG_FROM_CACHE) == 0U) {
+            if ((ev->flags & USOS_OBS_FLAG_FROM_CACHE) == 0U && ev->channel_idx == 0U) {
                 const usos_sensor_entry_t *entry = usos_registry_get(ev->component_id);
                 if (entry != NULL && entry->config != NULL) {
-                    usos_hw_monitor_record_tx(entry->config->bus, ev->status_code,
-                                              ev->timestamp_ms);
+                    usos_hw_monitor_record_bus_tx(entry->config->bus, entry->config->bus_port,
+                                                  ev->status_code, ev->timestamp_ms);
                 }
             }
             usos_reliability_on_sensor_event(ev->component_id, ev->timestamp_ms);
