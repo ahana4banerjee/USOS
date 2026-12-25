@@ -77,3 +77,10 @@ add_executable(test_stage9
 target_link_libraries(test_stage9 PRIVATE usos_core)
 target_compile_features(test_stage9 PRIVATE c_std_11)
 add_test(NAME stage9_unit_tests COMMAND test_stage9)
+
+add_executable(test_stage10
+    test_stage10.c
+)
+target_link_libraries(test_stage10 PRIVATE usos_core)
+target_compile_features(test_stage10 PRIVATE c_std_11)
+add_test(NAME stage10_unit_tests COMMAND test_stage10)
