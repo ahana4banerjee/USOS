@@ -2,7 +2,7 @@ menu "USOS (Universal Sensor Operating System)"
 
     config USOS_MAX_SENSORS
         int "Maximum number of statically registered sensors"
-        default 8
+        default 16
         range 1 32
         help
             Fixed compile-time size of the USOS static sensor registry.

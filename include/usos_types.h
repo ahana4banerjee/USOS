@@ -16,8 +16,12 @@ extern "C" {
 #ifdef CONFIG_USOS_MAX_SENSORS
 #define USOS_MAX_SENSORS CONFIG_USOS_MAX_SENSORS
 #else
-#define USOS_MAX_SENSORS 8
+#define USOS_MAX_SENSORS 16
 #endif
+#endif
+
+#ifndef USOS_MAX_CHANNELS
+#define USOS_MAX_CHANNELS 8
 #endif
 
 #ifndef USOS_OBS_QUEUE_LEN
@@ -164,12 +168,72 @@ extern "C" {
 #endif
 #endif
 
-#define USOS_ACTIVE_BUS_COUNT 5
+#define USOS_ACTIVE_BUS_COUNT 6
+#define USOS_MAX_BUS_INSTANCES 12
 
 typedef enum {
     USOS_BOARD_UNKNOWN = 0,
     USOS_BOARD_ESP32
 } usos_board_type_t;
+
+typedef enum {
+    USOS_CAT_CUSTOM = 0,
+    USOS_CAT_ENVIRONMENTAL,
+    USOS_CAT_MOTION_INERTIAL,
+    USOS_CAT_DISTANCE_PROXIMITY,
+    USOS_CAT_LIGHT_OPTICAL,
+    USOS_CAT_GAS_AIR_QUALITY,
+    USOS_CAT_LOAD_FORCE,
+    USOS_CAT_ID_COMM,
+    USOS_CAT_ANALOG_DIGITAL_IO
+} usos_sensor_category_t;
+
+typedef enum {
+    USOS_CAP_NONE        = 0U,
+    USOS_CAP_TEMPERATURE = (1U << 0),
+    USOS_CAP_HUMIDITY    = (1U << 1),
+    USOS_CAP_PRESSURE    = (1U << 2),
+    USOS_CAP_ACCEL       = (1U << 3),
+    USOS_CAP_GYRO        = (1U << 4),
+    USOS_CAP_DISTANCE    = (1U << 5),
+    USOS_CAP_ANALOG      = (1U << 6),
+    USOS_CAP_DIGITAL     = (1U << 7),
+    USOS_CAP_GAS         = (1U << 8),
+    USOS_CAP_LOAD        = (1U << 9),
+    USOS_CAP_RFID        = (1U << 10)
+} usos_sensor_caps_t;
+
+typedef enum {
+    USOS_VAL_FLOAT = 0,
+    USOS_VAL_INT32,
+    USOS_VAL_BOOL
+} usos_value_type_t;
+
+typedef struct {
+    usos_value_type_t type;
+    union {
+        float f;
+        int32_t i;
+        bool b;
+    } val;
+    bool valid;
+    const char *unit;
+} usos_channel_value_t;
+
+typedef struct {
+    const char *name;
+    const char *unit;
+    usos_value_type_t type;
+    float valid_min;
+    float valid_max;
+} usos_channel_desc_t;
+
+typedef struct {
+    uint32_t timestamp_ms;
+    int32_t status_code;
+    uint8_t channel_count;
+    usos_channel_value_t channels[USOS_MAX_CHANNELS];
+} usos_sensor_sample_t;
 
 typedef enum {
     USOS_SENSOR_NONE = 0,
@@ -187,7 +251,8 @@ typedef enum {
     USOS_BUS_I2C,
     USOS_BUS_SPI,
     USOS_BUS_UART,
-    USOS_BUS_ADC
+    USOS_BUS_ADC,
+    USOS_BUS_1WIRE
 } usos_bus_type_t;
 
 typedef enum {
@@ -210,11 +275,16 @@ typedef enum {
 typedef struct {
     const char *id;
     usos_sensor_type_t type;
+    usos_sensor_category_t category;
+    uint32_t capabilities;         /**< Bitmask of usos_sensor_caps_t */
     usos_bus_type_t bus;
     uint8_t bus_port;
     uint16_t address_or_pin;
+    uint16_t echo_or_aux_pin;      /**< Secondary pin (e.g. HC-SR04 ECHO, I2C SCL) */
     float valid_min;
     float valid_max;
+    uint8_t channel_count;         /**< 0/1 = single-channel, up to USOS_MAX_CHANNELS */
+    usos_channel_desc_t channels[USOS_MAX_CHANNELS];
     uint32_t min_rate_ms;          /**< Minimum interval (fastest sampling) */
     uint32_t max_rate_ms;          /**< Maximum interval (slowest sampling) */
     uint32_t required_rate_ms;     /**< Fixed interval when adaptive_allowed == false */
@@ -222,6 +292,9 @@ typedef struct {
     bool cache_enabled;            /**< Opt-in caching (default false = pass-through) */
     bool allow_stale_on_init_fail; /**< Permit cached return after failed init read (default false) */
     bool task_restart_safe;        /**< Opt-in for task-level recovery (default false) */
+    void *driver_ctx;              /**< Optional instance context for Tier-2 drivers */
+    int (*init_fn)(void *ctx);     /**< Optional driver init callback */
+    int (*read_fn)(void *ctx, usos_sensor_sample_t *out_sample); /**< Tier-2 multi-channel read */
     int (*reinit_fn)(void);        /**< Optional driver reinit callback */
     int (*hw_reset_fn)(void);      /**< Optional hardware reset callback */
     const char *wrapped_symbol;    /**< Tier 1 C symbol name for --wrap lookup */
@@ -249,7 +322,7 @@ typedef struct {
     uint8_t component_id;
     uint8_t domain;                /**< usos_obs_domain_t */
     uint8_t flags;                 /**< Bit 0: USOS_OBS_FLAG_FROM_CACHE */
-    uint8_t reserved;
+    uint8_t channel_idx;           /**< Channel index 0..USOS_MAX_CHANNELS-1 */
 } usos_obs_event_t;
 
 /**
@@ -272,8 +345,16 @@ typedef struct {
     bool is_stale;
 } usos_sensor_entry_t;
 
+typedef struct {
+    float last_value;
+    uint32_t out_of_range_count;
+    uint32_t nan_count;
+    bool valid;
+    bool has_reading;
+} usos_channel_stats_t;
+
 /**
- * @brief Per-sensor observation statistics (Stage 3).
+ * @brief Per-sensor observation statistics (Stage 3 + Stage 9 multi-channel).
  */
 typedef struct {
     uint32_t total_reads;
@@ -295,13 +376,16 @@ typedef struct {
     float rate_of_change;          /**< |dx/dt| in units per second */
     uint32_t last_read_ms;
     bool has_reading;
+    uint8_t channel_count;
+    usos_channel_stats_t channels[USOS_MAX_CHANNELS];
 } usos_sensor_stats_t;
 
 /**
- * @brief Per-bus hardware observation statistics (Stage 3).
+ * @brief Per-bus hardware observation statistics (Stage 3 + Stage 9 port-aware).
  */
 typedef struct {
     usos_bus_type_t bus;
+    uint8_t port;
     uint32_t tx_count;
     uint32_t error_count;
     uint32_t nack_or_timeout_count;
