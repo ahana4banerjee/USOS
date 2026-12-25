@@ -8,6 +8,7 @@
 #include "usos_registry.h"
 #include "usos_pal_rtos.h"
 #include <stddef.h>
+#include <stdio.h>
 
 static uint32_t s_last_tick_ms = 0U;
 
@@ -86,6 +87,40 @@ void usos_observation_tick(uint32_t now_ms)
                      (unsigned)USOS_OBS_QUEUE_LEN,
                      (unsigned long)res->obs_queue_drops,
                      (unsigned long)res->usos_task_stack_hwm_bytes);
+    }
+
+    uint8_t scount = usos_registry_count();
+    for (uint8_t si = 0U; si < scount; ++si) {
+        const usos_sensor_entry_t *se = usos_registry_get(si);
+        const usos_sensor_stats_t *ss = usos_sensor_monitor_get(si);
+        if (se == NULL || se->config == NULL || ss == NULL) {
+            continue;
+        }
+        uint8_t n_ch = (se->config->channel_count > 0U && se->config->channel_count <= USOS_MAX_CHANNELS)
+                           ? se->config->channel_count : 1U;
+        char ch_buf[160];
+        size_t pos = 0U;
+        ch_buf[0] = '\0';
+        for (uint8_t ch = 0U; ch < n_ch && pos + 24U < sizeof(ch_buf); ++ch) {
+            const char *cname = (se->config->channels[ch].name != NULL) ? se->config->channels[ch].name : "val";
+            const char *cunit = (se->config->channels[ch].unit != NULL) ? se->config->channels[ch].unit : "";
+            int n = snprintf(ch_buf + pos, sizeof(ch_buf) - pos, "%s%s=%.2f%s(%s)",
+                             (ch > 0U) ? " " : "",
+                             cname,
+                             (double)ss->channels[ch].last_value,
+                             cunit,
+                             ss->channels[ch].valid ? "ok" : "inv");
+            if (n > 0) {
+                pos += (size_t)n;
+            }
+        }
+        usos_pal_log("USOS_SENS", "%s[%s] state=%s reads=%lu err=%lu | %s",
+                     se->config->id != NULL ? se->config->id : "sensor",
+                     usos_registry_sensor_type_str(se->config->type),
+                     usos_health_state_str(se->state),
+                     (unsigned long)ss->total_reads,
+                     (unsigned long)ss->error_reads,
+                     ch_buf);
     }
 #endif
 }
