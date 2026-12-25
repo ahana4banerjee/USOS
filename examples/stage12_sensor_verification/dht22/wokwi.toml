@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "build/usos_stage12_dht22.bin"
+elf = "build/usos_stage12_dht22.elf"

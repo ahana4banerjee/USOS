@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "author": "USOS",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-bmp180",
+      "id": "bmp1",
+      "top": -100,
+      "left": 180,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "bmp1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "bmp1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bmp1:SDA",
+      "esp:D21",
+      "green",
+      []
+    ],
+    [
+      "bmp1:SCL",
+      "esp:D22",
+      "blue",
+      []
+    ]
+  ]
+}
