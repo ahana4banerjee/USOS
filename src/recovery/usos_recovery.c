@@ -140,7 +140,7 @@ static int execute_tier_action(uint8_t idx, usos_recovery_tier_t tier, uint32_t 
                         .component_id = idx,
                         .domain = (uint8_t)USOS_OBS_SENSOR,
                         .flags = 0U,
-                        .reserved = 0U
+                        .channel_idx = 0U
                     };
                     usos_sensor_monitor_process(&ev);
                 }
