@@ -1,6 +1,6 @@
 # ADR-004: Platform Identity and Platform Abstraction Architecture
 
-**Status:** Proposed / Approved for Stage 10 Implementation  
+**Status:** Accepted / Implemented (Stage 10)  
 **Date:** 2026-12-25  
 **Related Requirements:** `SW-001`–`SW-005`, `PLT-001`–`PLT-005`, `FR-004`, `TEL-002`
 

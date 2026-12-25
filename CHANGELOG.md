@@ -6,6 +6,20 @@
 
 ---
 
+## [Phase 4-1 — Stage 10: Platform Abstraction Layer and ESP32 Platform Identity] — 2026-12-26
+
+### What We Built
+- **Platform Identity & Capability Discovery (`include/usos_pal_platform.h`, `platform/common/usos_pal_common.c`, `platform/esp32/identity/usos_pal_identity_esp32.c`, `Kconfig`):** Added `usos_platform_info_t`, runtime MCU/flash/core/frequency discovery (`esp_chip_info()`, `esp_flash_get_size()`), explicit compile-time `CONFIG_USOS_BOARD_*` selection with MCU validation (no false board inference), capability bitmask (`usos_hw_cap_t`), and pin/bus validation (including classic ESP32 ADC2+Wi-Fi and SPI-flash pin guards).
+- **Separated ESP32 & Mock PAL Backends (`platform/esp32/*`, `platform/mock/usos_pal_mock.c`, `include/usos_pal_hw.h`, `include/usos_pal_rtos.h`):** Replaced legacy `platform/esp32_freertos/` with modular `gpio/`, `adc/`, `i2c/`, `spi/`, `uart/`, `onewire/`, `rtos/`, `reset/`, and `telemetry/` modules; implemented interface-aware `usos_pal_bus_recover()` (I2C/SPI/UART recovery; explicit `USOS_PAL_ERR_UNSUPPORTED` on GPIO/ADC/1-Wire), `usos_pal_wdt_init/feed/status()`, `usos_pal_hw_reset()`, and static PAL mutexes.
+- **Telemetry PAL & Strict Dependency Isolation (`include/usos_pal_telemetry.h`, `src/telemetry/`, `scripts/check_platform_isolation.ps1`):** Isolated all FreeRTOS task/semaphore and ESP-IDF Wi-Fi/MQTT dependencies behind `usos_pal_telemetry.h` and `usos_pal_rtos.h` so generic `src/` and `include/` contain **0** direct `freertos/*` or `esp_*` includes.
+
+### Verification Results
+- **Dependency Isolation (`scripts/check_platform_isolation.ps1`):** Passed (`0` forbidden includes in `src/` and `include/`).
+- **Host Unit Tests (`-std=c11 -Wall -Wextra -Werror`):** `9/9` CTest suites (`stage2_unit_tests` through `stage10_unit_tests`) passed in `1.02 s`.
+- **ESP-IDF `v5.5.6` Build (`examples/baseline_sensors`):** Built cleanly (`0xe6cc0` B `.bin`, `10%` partition free) with `platform/common/` and `platform/esp32/*/` compiled into `libUSOS.a` and zero application-side platform glue. **Physical Hardware Validation Pending**.
+
+---
+
 ## [Phase 4-1 — Stage 9: Scalable Sensor Abstraction and Multi-Channel Data Model] — 2026-12-26
 
 ### What We Built

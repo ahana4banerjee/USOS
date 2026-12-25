@@ -150,7 +150,7 @@ flowchart LR
 - **Validation Criteria:** Multiple instances of the same sensor and multi-channel sensors (`DHT22` T+H, `MPU6050`) register, initialize, sample, and fault-check independently with zero core engine model conditionals and zero driver files in application code.
 - **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage9.c`, `8/8` CTest suites pass under `-std=c11 -Wall -Wextra -Werror`); **ESP-IDF Build Verified** (`examples/baseline_sensors` builds `0xe6220` B `.bin` with USOS-owned `drivers/` compiled inside `libUSOS.a` and zero local driver files in `examples/baseline_sensors/main/`); **Physical Hardware Validation Pending**.
 
-### Stage 10: Platform Abstraction Layer and ESP32 Platform Identity `[PLANNED — NEXT]`
+### Stage 10: Platform Abstraction Layer and ESP32 Platform Identity `[COMPLETE]`
 - **Objective:** Establish complete internal platform driver ownership inside `platform/{common,esp32,mock}/`, ESP32 platform identification, and capability discovery so applications require zero platform-specific USOS code (`ADR-004`).
 - **Tasks:**
   - Implement `usos_pal_platform.h` (`usos_platform_info_t`, `CONFIG_USOS_BOARD_*`, runtime `esp_chip_info()`, capability bitmask).
@@ -158,8 +158,9 @@ flowchart LR
 - **Expected Deliverables:** `platform/common/`, `platform/esp32/`, `platform/mock/`, `include/usos_pal_platform.h`, `include/usos_pal_telemetry.h`, `ADR-004`, and Stage 10 host tests.
 - **Dependencies:** Phase 4-1 Stage 9.
 - **Validation Criteria:** `src/` compiles with zero direct FreeRTOS/ESP-IDF includes; ESP32 MCU & board capabilities are reported and validated; applications supply zero platform glue.
+- **Verification Status:** Implementation complete; **Dependency Isolation Verified** (`scripts/check_platform_isolation.ps1`: `0` forbidden includes in `src/` and `include/`); **Host Unit Tested** (`tests/unit/test_stage10.c`, `9/9` CTest suites pass under `-std=c11 -Wall -Wextra -Werror`); **ESP-IDF Build Verified** (`examples/baseline_sensors` builds `0xe6cc0` B `.bin` on ESP-IDF `v5.5.6`); **Physical Hardware Validation Pending**.
 
-### Stage 11: Sensor Driver and Adapter Expansion `[PLANNED]`
+### Stage 11: Sensor Driver and Adapter Expansion `[PLANNED — NEXT]`
 - **Objective:** Migrate existing drivers (`DHT22`, `BMP280`, `HC-SR04`, `LDR`) and implement prioritized Wokwi-supported drivers **inside the USOS library** (`drivers/esp32/` + `drivers/adapters/`), never inside `examples/*`.
 - **Tasks:** Implement and bind `DS18B20`, `BMP180` (separate from `BMP280`), `PIR HC-SR501`, `MQ-2`, `HX711`, `MFRC522`, `MPU6050`, `NTC Thermistor`, `Potentiometer`, `Analog Joystick`, and `Pushbutton` inside `drivers/`.
 - **Expected Deliverables:** Bundled drivers & adapters in `drivers/esp32/` and `drivers/adapters/` wired into root `CMakeLists.txt`.
