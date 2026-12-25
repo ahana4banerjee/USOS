@@ -1686,3 +1686,12 @@ The central engineering question is:
 
 That question provides the project with a clear implementation scope, measurable outcomes, and a defensible engineering/research direction.
 
+---
+
+## **Phase 1 Extension (Stages 9–14): Scalable Sensors & Platform Abstraction**
+
+Following completion of the core Stages 1–8 reliability and telemetry pipeline, Phase 1 is extended with Stages 9–14 (prior to Phase 2 physical hardware validation and ML/analytics extensions):
+- **Stage 9 (Scalable Sensor Abstraction — `ADR-003`):** Separates sensor functional category and capability bitmasks from bus type (`GPIO`, `I2C`, `SPI`, `UART`, `ADC`, `1WIRE`), introduces a statically bounded multi-channel sample model (`USOS_MAX_CHANNELS = 8`), and pairs Tier-1 `--wrap` with Tier-2 instance-based adapters (`usos_adapter_read`) for multi-instance and shared-bus scaling (`USOS_MAX_SENSORS = 16`).
+- **Stage 10 (Platform Identity & PAL Isolation — `ADR-004`):** Introduces `usos_platform_info_t` (explicit compile-time board identity + runtime MCU discovery + capability validation) and separates `platform/common/`, `platform/esp32/`, and `platform/mock/`—moving all FreeRTOS/Wi-Fi/MQTT headers out of `src/telemetry/`.
+- **Stages 11–14 (Sensor Ecosystem, Verification, Scalability & Freeze):** Expands Wokwi-verified sensors (`DS18B20`, `BMP180`, `PIR HC-SR501`, `MQ-2`, `HX711`, `MFRC522`, `MPU6050`, `NTC`, `Potentiometer`, `Joystick`, `Pushbutton`), verifies each individually and in 4/8/12/16-sensor configurations, and freezes Phase 1 documentation.
+

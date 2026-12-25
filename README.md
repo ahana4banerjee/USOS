@@ -1,7 +1,7 @@
 # USOS — Universal Sensor Operating System
 
 > **B.Tech Major Project (2-Semester Plan: Phase 4-1 & Phase 4-2)**  
-> **Current Status:** **Phase 4-1 (Stages 1–8) is COMPLETE** — verified through host unit tests, ESP-IDF firmware builds, backend/frontend tests, and live Wokwi virtual ESP32 simulations with the live web dashboard. **Physical Hardware Validation Pending** (bench testing on a physical ESP32 with wired sensors will be completed next).
+> **Current Status:** **Phase 4-1 Core (Stages 1–8) is COMPLETE & Wokwi Validated.** Phase 4-1 is now being extended with **Stages 9–14 (`PLANNED`)** for scalable multi-channel sensors, clean ESP32 platform abstraction, and 15+ Wokwi sensors. **Physical Hardware Validation Pending** (scheduled for Phase 2 / Phase 4-2).
 
 ---
 
@@ -52,7 +52,7 @@ flowchart LR
 
 | Feature | How It Works (Simple Explanation) | Detailed Documentation |
 |---|---|---|
-| **Zero-Boilerplate Integration** | Add `#include "usos.h"` and one `USOS_ADAPTER(...)` block. CMake automatically generates the wrapper code. | [Architecture.md](Architecture.md), [ADR-001](docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md), [API_Specification.md](docs/design/API_Specification.md) |
+| **Zero-Boilerplate Integration** | Add `#include "usos.h"` and one `USOS_ADAPTER(...)` block. CMake automatically generates the wrapper code. | [Architecture.md](Architecture.md), [ADR-001](docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md), [ADR-003](docs/architecture/ADR-003-Scalable-Sensor-Abstraction-and-Multi-Channel-Model.md), [ADR-004](docs/architecture/ADR-004-Platform-Identity-and-PAL-Architecture.md), [API_Specification.md](docs/design/API_Specification.md) |
 | **Continuous Observation** | Tracks every sensor read, latency, timeout, bus error, CPU %, free memory (heap), and FreeRTOS task stack space. | [SRS.md](SRS.md), [Stage3_Benchmark_Report.md](docs/testing/Stage3_Benchmark_Report.md) |
 | **Health Scoring (`0–100`) & Fault Detection** | Calculates an explainable health score using 6 factors (Communication, Validity, Latency, Freshness, Runtime, Memory) and flags faults like `COMM_FAILURE`, `TIMEOUT`, `OUT_OF_RANGE`, `STUCK_VALUE`, and `BUS_NACK`. | [ADR-002](docs/architecture/ADR-002-Core-Reliability-and-Telemetry-Design.md), [Stage4_Benchmark_Report.md](docs/testing/Stage4_Benchmark_Report.md) |
 | **Tiered Self-Healing Recovery** | Escalates safely step-by-step: `RETRY → REINIT_DRIVER → RESET_HW → ISOLATED`, then verifies that the sensor actually recovered before marking it healthy. | [Stage5_Recovery_Report.md](docs/testing/Stage5_Recovery_Report.md) |
@@ -74,6 +74,11 @@ flowchart LR
 | **Stage 6** | Adaptive Sampling Engine | **77.1%** DHT/LDR & **44.8%–80.2%** BMP transaction reduction; fixed `1000 ms` enforced | Host Tested (`test_stage6`) + Wokwi Validated |
 | **Stage 7** | MQTT Telemetry, FastAPI, PostgreSQL & React UI | `10,315 B` core RAM (`42.2 KB` w/ telemetry), `0.5%` tel task CPU, `0` drops (`138.8 s` live run) | Host (`5/5` backend, `2/2` UI) + Live Wokwi Validated |
 | **Stage 8** | Zero-Boilerplate CMake Wrapper Generation | **0 B** binary size overhead (`0xe5800` B); `7/7` CTest suites pass; `60.6 s` Wokwi + live UI | Host Tested (`test_stage8`) + Wokwi Validated |
+| **Stages 9–14** *(Phase 1 Ext.)* | Scalable Multi-Channel Model, PAL Isolation, 11+ New Sensors & 16-Sensor Scaling | Architecture finalized in `ADR-003` & `ADR-004` | **Planned (Design Complete, Not Yet Implemented)** |
+
+**Supported & Planned Sensor Catalogue:**
+- **Implemented (`Stages 2–8`):** `DHT22` *(Wokwi Validated)*, `HC-SR04` *(Wokwi Validated)*, `LDR` *(Wokwi Validated)*, `BMP280` *(ESP-IDF driver implemented; no native Wokwi part — triggers fault/isolation in Wokwi, physical HW pending)*.
+- **Planned (`Stages 11–13`, Native Wokwi Support Verified):** `DS18B20` (1-Wire), `BMP180` (I2C, separate from BMP280), `MPU6050` (I2C 6-axis + temp), `PIR HC-SR501` (GPIO), `MQ-2` (ADC), `HX711 + Load Cell` (GPIO), `MFRC522` (SPI), `NTC Thermistor` (ADC), `Potentiometer` (ADC), `Analog Joystick` (ADC/GPIO), `Pushbutton` (GPIO).
 
 > **Hardware Note:** All runtime validations above were performed using **Wokwi's virtual ESP32 and virtual sensors** (`Physical Hardware Validation Pending`).
 

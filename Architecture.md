@@ -178,23 +178,33 @@ sequenceDiagram
 
 ---
 
-## 7. Sensor Plugin Architecture
+## 7. Sensor Plugin Architecture (Evolved for Stage 9 — Planned)
 
-Each supported sensor type (DHT22, BMP280, HC-SR04, LDR, MPU6050) is described in the registry via a **Sensor Descriptor** (`usos_sensor_desc_t`) containing:
-- Static identity (`id`, `name`, `type`, `bus_type`)
-- Valid physical range (`min_val`, `max_val`, `max_roc` rate-of-change)
-- Sampling constraints (`min_rate_ms`, `max_rate_ms`, `required_rate_ms`, `adaptive_allowed`)
-- Optional lifecycle hooks (`reinit_fn`, `hw_reset_fn`, `gpio_power_pin`)
+Each registered sensor instance is described in the static registry (`s_registry[USOS_MAX_SENSORS]`, default `16`, configurable `1..32`) via an extended **Sensor Descriptor** (`usos_sensor_config_t`) separating functional category from communication interface (see [ADR-003](docs/architecture/ADR-003-Scalable-Sensor-Abstraction-and-Multi-Channel-Model.md)):
+- **Static Instance Identity:** Unique string `id`, model `type`, functional `category` (`ENVIRONMENTAL`, `MOTION_INERTIAL`, `DISTANCE_PROXIMITY`, `LIGHT_OPTICAL`, `GAS_AIR_QUALITY`, `LOAD_FORCE`, `ID_COMM`, `ANALOG_DIGITAL_IO`), and `capabilities` bitmask (`TEMPERATURE`, `HUMIDITY`, `PRESSURE`, `ACCEL`, `GYRO`, `DISTANCE`, `ANALOG`, `DIGITAL`, `GAS`, `LOAD`, `RFID`).
+- **Bus & Addressing:** `bus` (`GPIO`, `I2C`, `SPI`, `UART`, `ADC`, `1WIRE`), `bus_port`, and `address_or_pin` (plus driver context for multi-instance disambiguation).
+- **Generic Multi-Channel Sample (`usos_sensor_sample_t`):** Supports `1..USOS_MAX_CHANNELS` (`8`) typed channels (`FLOAT`, `INT32`, `BOOL`) with per-channel units, validity flags, and `(valid_min, valid_max)` bounds. Tier-1 `--wrap` continues as a zero-boilerplate fast path for unique single-symbol C drivers, while Tier-2 `usos_adapter_read(sensor_id, &sample)` supports multi-channel and multi-instance drivers cleanly.
+- **Reusable Driver Layout:** Separates `drivers/interfaces/` (contracts), `drivers/esp32/` (HAL implementations), `drivers/adapters/` (`USOS_SENSOR_*` bindings), and `src/` core engines.
 
-New sensors can be added as declarative descriptors without modifying the Health, Fault, Adaptive, or Recovery engines.
+New sensors can be added as declarative descriptors without modifying the Health, Fault, Adaptive, Recovery, or Telemetry engines.
 
 ---
 
-## 8. Hardware Abstraction (PAL)
+## 8. Hardware Abstraction (PAL) & Platform Identity (Stage 10 — Planned)
 
-The Platform Abstraction Layer (`platform/`) exposes two narrow interfaces:
-- **`usos_pal_rtos.h`**: `get_tick_ms()`, `get_free_heap()`, `get_min_free_heap()`, `get_task_stats()`, `get_cpu_usage()`, `queue_send/recv()`, `mutex_lock/unlock()`.
-- **`usos_pal_hw.h`**: `bus_reinit(bus_id)`, `gpio_pulse_reset(pin, ms)`, `adc_health_check()`, `watchdog_feed()`.
+To eliminate direct FreeRTOS/ESP-IDF includes from `src/telemetry/` and enable future board portability, the Platform Abstraction Layer (`platform/common/`, `platform/esp32/`, `platform/mock/`) is partitioned into four focused interfaces (see [ADR-004](docs/architecture/ADR-004-Platform-Identity-and-PAL-Architecture.md)):
+- **`usos_pal_platform.h`**: Compile-time board identity (`CONFIG_USOS_BOARD_*`), runtime MCU/revision discovery (`usos_platform_info_t`), and hardware capability bitmask (`GPIO`, `ADC`, `I2C`, `SPI`, `UART`, `1WIRE`, `TIMER`, `WIFI`, `RUNTIME_STATS`, `HEAP_INFO`).
+- **`usos_pal_rtos.h`**: Static tasks (`usos_task`, `usos_tel_task`), static queues, static mutexes (`usos_pal_mutex_*`), monotonic `tick_ms`/`tick_us`, heap free/min, and FreeRTOS runtime stats.
+- **`usos_pal_hw.h`**: Peripheral/bus operations, real I2C `usos_pal_bus_recover()`, `usos_pal_gpio_reset()`, `usos_pal_wdt_status()`, and `usos_pal_task_restart_safe()`.
+- **`usos_pal_telemetry.h`**: Asynchronous Wi-Fi/MQTT transport boundary so `src/telemetry/` contains zero `freertos/*` or `esp_*` headers.
+
+```mermaid
+flowchart TB
+    CORE["USOS Core Engines + Telemetry Core (src/)<br/>(Zero FreeRTOS / ESP-IDF headers)"] --> PAL["PAL Interfaces (include/usos_pal_*.h)"]
+    PAL --> COM["platform/common/<br/>(Capability & Pin Validators)"]
+    PAL --> ESP["platform/esp32/<br/>(ESP-IDF HAL, FreeRTOS, Wi-Fi/MQTT)"]
+    PAL --> MOCK["platform/mock/<br/>(Host Unit Test Backend)"]
+```
 
 ---
 
@@ -397,3 +407,10 @@ All Stage 1 architectural decisions are **frozen** in [ADR-001](file:///d:/Proje
 1. **Startup Mechanism (`-Wl,--wrap=app_main`) [Conditionally Approved]:** Must be proven in a minimal ESP-IDF build at the start of Stage 2 (ensuring queues/structures init before `usos_task`, no premature peripheral assumptions, single `__real_app_main()` call, and clear failure if unconfigured).
 2. **Adaptive Wrapper Caching [Approved]:** **Pass-through by default** (`cache_enabled == false`); opt-in caching per compatible sensor, retaining original timestamp, marking cached/stale internally, and never returning cached data after a failed initial read unless explicitly permitted.
 3. **CMake Symbol Registration (`usos_register_adapter(WRAP_SYMBOLS ...)`) [Concept Approved]:** Must propagate linker options to the final ESP-IDF executable and be validated in Stage 2 with one wrapped C function and one unwrapped function.
+
+---
+
+## 27. Phase 1 Extension Decisions (Stages 9–14 — Architecture Approved, Implementation Pending)
+
+- **[ADR-003](docs/architecture/ADR-003-Scalable-Sensor-Abstraction-and-Multi-Channel-Model.md):** Establishes two-axis sensor categorization, capability bitmasks, static `USOS_MAX_CHANNELS = 8` multi-channel samples, Tier-2 instance-based dispatch for multi-instance/shared-bus sensors, and source-level compatibility.
+- **[ADR-004](docs/architecture/ADR-004-Platform-Identity-and-PAL-Architecture.md):** Establishes `usos_platform_info_t` (explicit compile-time board + runtime MCU discovery), capability validation, and strict separation of RTOS, HW, Platform, and Telemetry Transport PALs under `platform/common/`, `platform/esp32/`, and `platform/mock/`.

@@ -279,6 +279,23 @@ USOS addresses this by centralizing observation, health assessment, fault detect
 
 ---
 
+## 22A. Phase 1 Extension Requirements — Scalability, Multi-Channel & Platform Identity (Stages 9–13)
+
+> **Status:** Architecture approved via `ADR-003` and `ADR-004`; implementation planned for Phase 1 Stages 9–13.
+
+| ID | Requirement | Tag |
+|---|---|---|
+| `SCL-001` | USOS shall classify sensors by functional category independently of communication interface (`GPIO`, `I2C`, `SPI`, `UART`, `ADC`, `1WIRE`) and expose a capability bitmask. | `[PHASE 1 EXT / PLANNED]` |
+| `SCL-002` | USOS shall support a statically bounded multi-channel sample model (`USOS_MAX_CHANNELS = 8`, `FLOAT`/`INT32`/`BOOL`) with per-channel validity and range checks while preserving single-scalar source compatibility. | `[PHASE 1 EXT / PLANNED]` |
+| `SCL-003` | The static registry shall support configurable capacity (`USOS_MAX_SENSORS`, default `16`, up to `32`), multiple instances of the same sensor model via unique `id` + Tier-2 adapter dispatch, and shared-bus `(bus_type, bus_port)` monitoring. | `[PHASE 1 EXT / PLANNED]` |
+| `SCL-004` | Adding a new sensor model shall not require modifications to the Health, Fault, Recovery, Adaptive, or Telemetry core engines. | `[PHASE 1 EXT / PLANNED]` |
+| `SCL-005` | USOS shall verify individual sensors (Stage 12) and multi-sensor coexistence/fault-isolation across 4, 8, 12, and 16 registered sensors (Stage 13) in Wokwi simulation. | `[PHASE 1 EXT / PLANNED]` |
+| `PLT-001` | USOS shall maintain a `usos_platform_info_t` structure distinguishing platform family, MCU model, explicit compile-time board identity, RTOS, build framework, and hardware capabilities. | `[PHASE 1 EXT / PLANNED]` |
+| `PLT-002` | USOS shall validate sensor pin, bus, and peripheral configurations against the selected board's declared capabilities (e.g., ADC1-safe pins when Wi-Fi is active). | `[PHASE 1 EXT / PLANNED]` |
+| `PLT-003` | Core modules in `src/` (including `src/telemetry/`) shall not directly include FreeRTOS or ESP-IDF headers; all OS, timing, memory, hardware, and network transport operations shall pass through separated PAL interfaces. | `[PHASE 1 EXT / PLANNED]` |
+
+---
+
 ## 23. Limitations
 
 1. **Driver Interception Scope:** Transparent interception is guaranteed only for supported driver/build patterns (e.g., ESP-IDF linker `--wrap` or registered driver wrappers). Arbitrary closed-source binaries or inlined header-only functions cannot be intercepted without an explicit wrapper in `USOS_ADAPTER`.
