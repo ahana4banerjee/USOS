@@ -65,7 +65,14 @@ const char *usos_registry_device_id(void);
 usos_board_type_t usos_registry_board(void);
 const char *usos_registry_board_str(usos_board_type_t board);
 const char *usos_registry_sensor_type_str(usos_sensor_type_t type);
+const char *usos_registry_category_str(usos_sensor_category_t cat);
 const char *usos_registry_bus_str(usos_bus_type_t bus);
+
+/**
+ * @brief Invoke init_fn(driver_ctx) for all registered sensors that define one.
+ * @return Number of sensor init failures (0 if all succeeded).
+ */
+int usos_registry_init_sensors(void);
 
 #ifdef __cplusplus
 }

@@ -35,6 +35,12 @@ int usos_registry_init(const usos_adapter_config_t *config)
         if (cfg->max_rate_ms > 0U && cfg->min_rate_ms > cfg->max_rate_ms) {
             return -2; /* Invalid interval bounds: min_rate_ms > max_rate_ms */
         }
+        if (usos_registry_find_by_id(cfg->id) >= 0) {
+            return -3; /* Duplicate sensor instance ID */
+        }
+        if (cfg->channel_count > USOS_MAX_CHANNELS) {
+            return -4; /* Exceeds USOS_MAX_CHANNELS */
+        }
 
         usos_sensor_entry_t *entry = &s_registry[s_sensor_count++];
         entry->config = cfg;
@@ -205,14 +211,44 @@ const char *usos_registry_sensor_type_str(usos_sensor_type_t type)
     }
 }
 
+const char *usos_registry_category_str(usos_sensor_category_t cat)
+{
+    switch (cat) {
+        case USOS_CAT_ENVIRONMENTAL:      return "ENVIRONMENTAL";
+        case USOS_CAT_MOTION_INERTIAL:    return "MOTION_INERTIAL";
+        case USOS_CAT_DISTANCE_PROXIMITY: return "DISTANCE_PROXIMITY";
+        case USOS_CAT_LIGHT_OPTICAL:      return "LIGHT_OPTICAL";
+        case USOS_CAT_GAS_AIR_QUALITY:    return "GAS_AIR_QUALITY";
+        case USOS_CAT_LOAD_FORCE:         return "LOAD_FORCE";
+        case USOS_CAT_ID_COMM:            return "ID_COMM";
+        case USOS_CAT_ANALOG_DIGITAL_IO:  return "ANALOG_DIGITAL_IO";
+        default:                          return "CUSTOM";
+    }
+}
+
 const char *usos_registry_bus_str(usos_bus_type_t bus)
 {
     switch (bus) {
-        case USOS_BUS_GPIO: return "GPIO";
-        case USOS_BUS_I2C:  return "I2C";
-        case USOS_BUS_SPI:  return "SPI";
-        case USOS_BUS_UART: return "UART";
-        case USOS_BUS_ADC:  return "ADC";
-        default:            return "NONE";
+        case USOS_BUS_GPIO:  return "GPIO";
+        case USOS_BUS_I2C:   return "I2C";
+        case USOS_BUS_SPI:   return "SPI";
+        case USOS_BUS_UART:  return "UART";
+        case USOS_BUS_ADC:   return "ADC";
+        case USOS_BUS_1WIRE: return "1WIRE";
+        default:             return "NONE";
     }
+}
+
+int usos_registry_init_sensors(void)
+{
+    int failures = 0;
+    for (uint8_t i = 0U; i < s_sensor_count; ++i) {
+        const usos_sensor_config_t *cfg = s_registry[i].config;
+        if (cfg != NULL && cfg->init_fn != NULL) {
+            if (cfg->init_fn(cfg->driver_ctx) != 0) {
+                failures++;
+            }
+        }
+    }
+    return failures;
 }
