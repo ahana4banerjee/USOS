@@ -10,6 +10,7 @@
 
 extern const usos_adapter_config_t __usos_adapter_config;
 extern void __real_app_main(void);
+extern void usos_adapter_poll_due(uint32_t now_ms);
 
 static bool s_usos_initialized = false;
 
@@ -23,13 +24,16 @@ static void usos_supervisor_task(void *arg)
     (void)arg;
     usos_obs_event_t ev;
 
-    /* Event-driven: waits on observation queue; never touches peripherals at boot */
+    /* Event-driven: waits on observation queue; polls bundled read_fn sensors if due */
     for (;;) {
+        uint32_t now_ms = usos_pal_tick_ms();
+        usos_adapter_poll_due(now_ms);
         if (usos_pal_obs_queue_recv(&ev, 200U)) {
             usos_observation_process_event(&ev);
         }
-        usos_observation_tick(usos_pal_tick_ms());
-        usos_telemetry_tick(usos_pal_tick_ms());
+        now_ms = usos_pal_tick_ms();
+        usos_observation_tick(now_ms);
+        usos_telemetry_tick(now_ms);
     }
 }
 
@@ -58,6 +62,7 @@ void __wrap_app_main(void)
             return;
         }
         usos_telemetry_start();
+        (void)usos_registry_init_sensors();
         s_usos_initialized = true;
         usos_pal_log("USOS", "Initialized (%u sensors registered)",
                      (unsigned)usos_registry_count());

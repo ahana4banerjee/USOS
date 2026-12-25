@@ -37,7 +37,15 @@ function(usos_register_adapter)
     endif()
 
     if(NOT _raw_symbols)
-        message(FATAL_ERROR "usos_register_adapter(): No WRAP_SYMBOLS provided and no .wrapped_symbol entries discovered.")
+        message(STATUS "USOS: No WRAP_SYMBOLS specified; using --wrap=app_main + bundled Tier-2 adapters.")
+        if(DEFINED ESP_PLATFORM AND ESP_PLATFORM)
+            idf_build_set_property(LINK_OPTIONS "-Wl,--wrap=app_main" APPEND)
+            idf_build_set_property(COMPILE_DEFINITIONS "USOS_CMAKE_ADAPTER_REGISTERED=1" APPEND)
+        else()
+            target_link_options(${USOS_ARG_TARGET} PUBLIC "-Wl,--wrap=app_main")
+            target_compile_definitions(${USOS_ARG_TARGET} PUBLIC USOS_CMAKE_ADAPTER_REGISTERED=1)
+        endif()
+        return()
     endif()
 
     # Validate C identifiers and deduplicate
