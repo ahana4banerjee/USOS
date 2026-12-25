@@ -293,6 +293,7 @@ USOS addresses this by centralizing observation, health assessment, fault detect
 | `PLT-001` | USOS shall maintain a `usos_platform_info_t` structure distinguishing platform family, MCU model, explicit compile-time board identity, RTOS, build framework, and hardware capabilities. | `[PHASE 1 EXT / PLANNED]` |
 | `PLT-002` | USOS shall validate sensor pin, bus, and peripheral configurations against the selected board's declared capabilities (e.g., ADC1-safe pins when Wi-Fi is active). | `[PHASE 1 EXT / PLANNED]` |
 | `PLT-003` | Core modules in `src/` (including `src/telemetry/`) shall not directly include FreeRTOS or ESP-IDF headers; all OS, timing, memory, hardware, and network transport operations shall pass through separated PAL interfaces. | `[PHASE 1 EXT / PLANNED]` |
+| `SCL-006` | All bundled sensor drivers, adapters, and platform peripheral implementations shall reside inside the USOS component (`drivers/`, `platform/`), enabling zero-code application integration (`#include "usos.h"` + `USOS_ADAPTER(...)` with no copied driver files, manual init, or manual sensor-read calls required for USOS monitoring). | `[PHASE 1 EXT / PLANNED]` |
 
 ---
 

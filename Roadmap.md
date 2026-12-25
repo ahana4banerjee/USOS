@@ -140,50 +140,49 @@ flowchart LR
 - **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage8.c`, `7/7` CTest suites pass); **ESP-IDF Build Verified** (`examples/baseline_sensors` builds `0xe5800` B `.bin` with `__wrap_*` symbols verified in ELF); **Wokwi Simulation Validated** (`60.6 s` run with zero-boilerplate `baseline_sensors`, live readings/faults/recovery/adaptive reflected on dashboard); **Physical Hardware Validation Pending**.
 
 ### Stage 9: Scalable Sensor Abstraction and Multi-Channel Data Model `[PLANNED — NEXT]`
-- **Objective:** Evolve sensor descriptors, generic multi-channel observations, and the static registry so USOS scales to diverse sensor families and multiple instances without modifying core reliability engines (`ADR-003`).
+- **Objective:** Establish the generic sensor architecture and **USOS-owned driver/adapter model** (`drivers/interfaces/`, `drivers/adapters/`, `drivers/esp32/`) so multiple sensor instances and multi-channel observations work with zero driver files in `examples/*` (`ADR-003`).
 - **Tasks:**
   - Add functional categories, capability bitmasks, `USOS_BUS_1WIRE`, and `USOS_MAX_CHANNELS = 8` (`usos_sensor_sample_t`).
-  - Add Tier-2 instance-based dispatch (`usos_adapter_read`) alongside Tier-1 `--wrap`, and expand `USOS_MAX_SENSORS` default to `16` + per-`(bus_type, bus_port)` bus stats.
-  - Organize reusable drivers under `drivers/interfaces/`, `drivers/esp32/`, `drivers/adapters/`.
-- **Expected Deliverables:** Updated `include/usos_types.h`, `src/registry/`, `src/integration/`, `src/observation/`, `ADR-003`, and Stage 9 host unit tests.
+  - Add Tier-2 instance-based dispatch (`usos_adapter_read`) and internal driver auto-binding (`init_fn`, `read_fn`, `reinit_fn`, `hw_reset_fn` inside `USOS_SENSOR_*` macros) alongside Tier-1 `--wrap`; expand `USOS_MAX_SENSORS` default to `16` + per-`(bus_type, bus_port)` bus stats.
+  - Establish `drivers/` inside the USOS component so applications never own or copy sensor drivers.
+- **Expected Deliverables:** Updated `include/usos_types.h`, `src/registry/`, `src/integration/`, `src/observation/`, `drivers/` scaffold, `ADR-003`, and Stage 9 host unit tests.
 - **Dependencies:** Phase 4-1 Stage 8.
-- **Validation Criteria:** Multiple instances of the same sensor and multi-channel sensors (`DHT22` T+H, `MPU6050`) register, observe, and fault-check independently with zero core engine model conditionals.
+- **Validation Criteria:** Multiple instances of the same sensor and multi-channel sensors (`DHT22` T+H, `MPU6050`) register, initialize, sample, and fault-check independently with zero core engine model conditionals and zero driver files in application code.
 
 ### Stage 10: Platform Abstraction Layer and ESP32 Platform Identity `[PLANNED]`
-- **Objective:** Formalize platform/board identity, capability validation, and complete PAL isolation across `platform/common/`, `platform/esp32/`, and `platform/mock/` (`ADR-004`).
+- **Objective:** Establish complete internal platform driver ownership inside `platform/{common,esp32,mock}/`, ESP32 platform identification, and capability discovery so applications require zero platform-specific USOS code (`ADR-004`).
 - **Tasks:**
   - Implement `usos_pal_platform.h` (`usos_platform_info_t`, `CONFIG_USOS_BOARD_*`, runtime `esp_chip_info()`, capability bitmask).
-  - Separate `usos_pal_telemetry.h` and `usos_pal_mutex_*` so `src/telemetry/` contains zero `freertos/*` or `esp_*` headers.
-  - Implement real `usos_pal_bus_recover()` (I2C SCL recovery) and `usos_pal_wdt_status()` in `platform/esp32/`.
+  - Implement ESP32 GPIO, ADC, I2C, SPI, UART, 1-Wire, timing, memory, RTOS, reset/WDT (`usos_pal_bus_recover()`, `usos_pal_wdt_status()`), and `usos_pal_telemetry.h` inside `platform/esp32/`, removing all `freertos/*` and `esp_*` headers from `src/telemetry/`.
 - **Expected Deliverables:** `platform/common/`, `platform/esp32/`, `platform/mock/`, `include/usos_pal_platform.h`, `include/usos_pal_telemetry.h`, `ADR-004`, and Stage 10 host tests.
 - **Dependencies:** Phase 4-1 Stage 9.
-- **Validation Criteria:** `src/` compiles with zero direct FreeRTOS/ESP-IDF includes; ESP32 MCU & board capabilities are reported and validated.
+- **Validation Criteria:** `src/` compiles with zero direct FreeRTOS/ESP-IDF includes; ESP32 MCU & board capabilities are reported and validated; applications supply zero platform glue.
 
 ### Stage 11: Sensor Driver and Adapter Expansion `[PLANNED]`
-- **Objective:** Implement and integrate prioritized Wokwi-supported sensors across I2C, SPI, GPIO, ADC, 1-Wire, and pulse interfaces.
-- **Tasks:** Implement drivers & adapters for `DS18B20`, `BMP180` (separate from `BMP280`), `PIR HC-SR501`, `MQ-2`, `HX711`, `MFRC522`, `MPU6050`, `NTC Thermistor`, `Potentiometer`, `Analog Joystick`, and `Pushbutton`.
-- **Expected Deliverables:** Modular drivers & adapters in `drivers/esp32/` and `drivers/adapters/`.
+- **Objective:** Migrate existing drivers (`DHT22`, `BMP280`, `HC-SR04`, `LDR`) and implement prioritized Wokwi-supported drivers **inside the USOS library** (`drivers/esp32/` + `drivers/adapters/`), never inside `examples/*`.
+- **Tasks:** Implement and bind `DS18B20`, `BMP180` (separate from `BMP280`), `PIR HC-SR501`, `MQ-2`, `HX711`, `MFRC522`, `MPU6050`, `NTC Thermistor`, `Potentiometer`, `Analog Joystick`, and `Pushbutton` inside `drivers/`.
+- **Expected Deliverables:** Bundled drivers & adapters in `drivers/esp32/` and `drivers/adapters/` wired into root `CMakeLists.txt`.
 - **Dependencies:** Phase 4-1 Stages 9 and 10.
-- **Validation Criteria:** Every driver compiles cleanly on ESP-IDF `v5.5.6` and integrates declaratively without core engine changes.
+- **Validation Criteria:** Every bundled driver compiles cleanly inside the `USOS` component on ESP-IDF `v5.5.6` and integrates declaratively via `USOS_ADAPTER(...)` without core engine changes.
 
 ### Stage 12: Individual Sensor Verification `[PLANNED]`
-- **Objective:** Verify each sensor individually in Wokwi (normal reads, variation, invalid/OOR, comm/timeout where applicable, reinit/reset, adaptive bounds, health, telemetry).
+- **Objective:** Verify each bundled USOS driver individually in Wokwi via thin zero-code demonstration apps that only configure and consume USOS.
 - **Expected Deliverables:** Per-sensor Wokwi verification logs and `Stage12_Sensor_Verification_Report.md`.
 - **Dependencies:** Phase 4-1 Stage 11.
-- **Validation Criteria:** All Wokwi-supported sensors pass interface-appropriate reliability tests (`BMP280` documented as requiring custom chip / physical hardware).
+- **Validation Criteria:** All Wokwi-supported bundled sensors pass interface-appropriate reliability tests with zero driver code in `examples/` (`BMP280` documented as requiring custom chip / physical hardware).
 
 ### Stage 13: Multi-Sensor Integration and Scalability Testing `[PLANNED]`
-- **Objective:** Validate coexistence, shared-bus operation, fault isolation, and scaling across 4, 8, 12, and 16 sensors in Wokwi.
+- **Objective:** Validate coexistence of multiple bundled drivers and sensor instances, shared-bus operation, fault isolation, and scaling across 4, 8, 12, and 16 sensors in Wokwi with zero manual USOS driver/integration code in `main.c`.
 - **Tasks:** Run Configurations A–F (Environmental, I2C shared-bus, Analog, Digital/Pulse, Mixed Interface, and 4→8→12→16 scalability) and measure CPU, RAM, Flash, heap, queue peak, and latencies.
-- **Expected Deliverables:** Multi-sensor Wokwi configs and `Stage13_Scalability_Benchmark_Report.md`.
+- **Expected Deliverables:** Zero-code multi-sensor Wokwi configs and `Stage13_Scalability_Benchmark_Report.md`.
 - **Dependencies:** Phase 4-1 Stage 12.
-- **Validation Criteria:** Shared-bus and 16-sensor configurations run stably; single-sensor faults isolate without crashing unrelated sensors.
+- **Validation Criteria:** Shared-bus and 16-sensor configurations run stably; single-sensor faults isolate without crashing unrelated sensors; `main.c` contains only `#include "usos.h"` + `USOS_ADAPTER(...)` + app logic.
 
 ### Stage 14: Documentation, Packaging and Phase 1 Freeze `[PLANNED]`
-- **Objective:** Consolidate all Phase 1 (Stages 1–14) architecture, requirements, benchmarks, and user docs before transitioning to Phase 2 (Physical Hardware & Intelligent USOS).
-- **Expected Deliverables:** Synchronized `Architecture.md`, `SRS.md`, `Roadmap.md`, `README.md`, `CHANGELOG.md`, and `Test_Strategy.md`.
+- **Objective:** Package USOS as a self-contained reusable ESP-IDF component (consumable by external projects without copying internal driver files), verify a concrete **Zero-Code Acceptance Test** (`#include "usos.h"` + `USOS_ADAPTER(...)` with empty/business-only `app_main()`), and freeze Phase 1 (Stages 1–14) documentation.
+- **Expected Deliverables:** Reusable `USOS` component packaging, external-app zero-code acceptance test, and synchronized `Architecture.md`, `SRS.md`, `Roadmap.md`, `README.md`, `CHANGELOG.md`, and `Test_Strategy.md`.
 - **Dependencies:** Phase 4-1 Stage 13.
-- **Validation Criteria:** Zero contradictions across specs, code, and test reports; `Physical Hardware Validation Pending` clearly tracked for Phase 2.
+- **Validation Criteria:** External ESP-IDF app consumes `USOS` with zero copied driver/platform files and zero manual sensor-reading calls; `Physical Hardware Validation Pending` clearly tracked for Phase 2.
 
 ---
 

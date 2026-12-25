@@ -50,11 +50,23 @@ The Phase 1 Stages 2–8 implementation proved zero-boilerplate `--wrap` integra
 - **Source-Level Compatibility (Guaranteed):** Existing `USOS_ADAPTER(...)` initializers and `DHT_Read(&t)` call sites compile unchanged (`0`/NULL defaults map to `channel_count = 1` using `valid_min`/`valid_max`).
 - **Binary ABI Compatibility (Not Claimed):** Because `usos_obs_event_t`, `usos_sensor_config_t`, and `usos_sensor_stats_t` evolve to support `channel_idx` and multi-channel stats, USOS guarantees **source-level** and **telemetry JSON** compatibility (`"val"` retained for channel `0` alongside optional `"channels"` array), not cross-version binary ABI compatibility.
 
-### 3.5 Reusable Driver Separation
-Organize drivers outside individual example `main/` folders into a reusable structure:
-- `drivers/interfaces/` — Platform-independent sensor driver contracts.
-- `drivers/esp32/` — ESP-IDF peripheral driver implementations (`dht22`, `bmp280`, `bmp180`, `ds18b20`, `hcsr04`, `ldr`, `mpu6050`, `pir`, `mq2`, `hx711`, `mfrc522`, `ntc`, `analog_io`).
-- `drivers/adapters/` — Standard `USOS_SENSOR_*` adapter bindings and multi-channel wrappers.
+### 3.5 USOS Driver Ownership & Zero-Code Binding (Critical Principle)
+All sensor hardware drivers, sensor adapters, and driver interfaces **belong to the USOS library/component itself**—never inside `examples/*` or user application directories:
+```text
+drivers/
+├── interfaces/          # Platform-independent sensor driver contracts
+├── adapters/            # USOS_SENSOR_* bindings (auto-bind init/read/reinit/reset)
+└── esp32/
+    ├── environmental/   # dht22, bmp280, bmp180, ds18b20, ntc
+    ├── motion/          # mpu6050, pir_hcsr501
+    ├── distance/        # hcsr04
+    ├── optical/         # ldr
+    ├── gas/             # mq2
+    ├── load/            # hx711
+    ├── identification/  # mfrc522
+    └── general_io/      # potentiometer, joystick, pushbutton
+```
+- **Zero-Code Application Contract:** Application `main.c` requires **only** `#include "usos.h"` and `USOS_ADAPTER(...)`. USOS internally selects, initializes, and samples bundled drivers via `USOS_SENSOR_*` macro bindings (`init_fn`, `read_fn`, `reinit_fn`, `hw_reset_fn`), so USOS monitoring works even when `app_main()` contains zero sensor-driver includes or manual polling calls. Tier-1 `--wrap` remains available when an application also calls C driver APIs directly.
 
 ---
 

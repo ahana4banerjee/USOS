@@ -54,6 +54,7 @@ platform/
 └── mock/      # Host unit-test PAL & mock telemetry transport
 ```
 - Core modules in `src/` (including `src/telemetry/`) **never** include `freertos/*` or `esp_*` headers directly.
+- **Complete Platform Driver Ownership:** All ESP32 peripheral drivers (GPIO, ADC, I2C, SPI, UART, 1-Wire), timing/memory, RTOS, reset/WDT, and Wi-Fi/MQTT transport implementations reside inside USOS (`platform/esp32/` and `drivers/esp32/`). Applications only select the target board via Kconfig (`CONFIG_USOS_BOARD_*`) and never implement or copy platform glue.
 - Root `CMakeLists.txt` selects `platform/esp32/` for ESP-IDF builds and `platform/mock/` for host builds, failing with a clear `FATAL_ERROR` for unsupported platform targets.
 - Existing `--wrap=app_main` startup and `usos_register_adapter()` CMake codegen remain preserved.
 

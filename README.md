@@ -77,8 +77,8 @@ flowchart LR
 | **Stages 9–14** *(Phase 1 Ext.)* | Scalable Multi-Channel Model, PAL Isolation, 11+ New Sensors & 16-Sensor Scaling | Architecture finalized in `ADR-003` & `ADR-004` | **Planned (Design Complete, Not Yet Implemented)** |
 
 **Supported & Planned Sensor Catalogue:**
-- **Implemented (`Stages 2–8`):** `DHT22` *(Wokwi Validated)*, `HC-SR04` *(Wokwi Validated)*, `LDR` *(Wokwi Validated)*, `BMP280` *(ESP-IDF driver implemented; no native Wokwi part — triggers fault/isolation in Wokwi, physical HW pending)*.
-- **Planned (`Stages 11–13`, Native Wokwi Support Verified):** `DS18B20` (1-Wire), `BMP180` (I2C, separate from BMP280), `MPU6050` (I2C 6-axis + temp), `PIR HC-SR501` (GPIO), `MQ-2` (ADC), `HX711 + Load Cell` (GPIO), `MFRC522` (SPI), `NTC Thermistor` (ADC), `Potentiometer` (ADC), `Analog Joystick` (ADC/GPIO), `Pushbutton` (GPIO).
+- **Implemented (`Stages 2–8`):** `DHT22` *(Wokwi Validated)*, `HC-SR04` *(Wokwi Validated)*, `LDR` *(Wokwi Validated)*, `BMP280` *(ESP-IDF driver implemented; no native Wokwi part — triggers fault/isolation in Wokwi, physical HW pending)*. *(Note: In Stages 9–11, these drivers will migrate from `examples/baseline_sensors/main/drivers/` into USOS's own `drivers/` library so external apps need zero copied driver files or manual sensor-read calls.)*
+- **Planned (`Stages 11–14`, Native Wokwi Support Verified):** `DS18B20` (1-Wire), `BMP180` (I2C, separate from BMP280), `MPU6050` (I2C 6-axis + temp), `PIR HC-SR501` (GPIO), `MQ-2` (ADC), `HX711 + Load Cell` (GPIO), `MFRC522` (SPI), `NTC Thermistor` (ADC), `Potentiometer` (ADC), `Analog Joystick` (ADC/GPIO), `Pushbutton` (GPIO).
 
 > **Hardware Note:** All runtime validations above were performed using **Wokwi's virtual ESP32 and virtual sensors** (`Physical Hardware Validation Pending`).
 
