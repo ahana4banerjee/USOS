@@ -25,12 +25,23 @@ if(DEFINED ESP_PLATFORM AND ESP_PLATFORM)
             "src/telemetry/usos_telemetry_serializer.c"
             "src/telemetry/usos_mqtt_client.c"
             "platform/esp32_freertos/usos_pal_esp32.c"
+            "drivers/adapters/usos_builtin_adapters.c"
+            "drivers/esp32/environmental/dht22_driver.c"
+            "drivers/esp32/environmental/bmp280_driver.c"
+            "drivers/esp32/distance/hcsr04_driver.c"
+            "drivers/esp32/optical/ldr_driver.c"
         INCLUDE_DIRS
             "include"
+            "drivers/interfaces"
+            "drivers/adapters"
+            "drivers/esp32/environmental"
+            "drivers/esp32/distance"
+            "drivers/esp32/optical"
         REQUIRES
             freertos
             esp_timer
             driver
+            esp_adc
         PRIV_REQUIRES
             mqtt
             esp_wifi
