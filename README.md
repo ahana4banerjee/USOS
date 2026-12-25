@@ -76,11 +76,11 @@ flowchart LR
 | **Stage 8** | Zero-Boilerplate CMake Wrapper Generation | **0 B** binary size overhead (`0xe5800` B); `7/7` CTest suites pass; `60.6 s` Wokwi + live UI | Host Tested (`test_stage8`) + Wokwi Validated |
 | **Stage 9** | Scalable Multi-Channel Model & USOS-Owned Drivers | `USOS_MAX_SENSORS=16`, `USOS_MAX_CHANNELS=8`, Tier-2 dispatch, `drivers/` inside USOS; `8/8` CTest suites (`0.28 s`), `0xe6220` B `.bin` | Host Tested (`test_stage9`) + ESP-IDF Build Verified |
 | **Stage 10** | Platform Abstraction Layer & ESP32 Identity | `usos_pal_platform.h`, `usos_pal_telemetry.h`, `platform/esp32/*`, `0` platform includes in `src/`; `9/9` CTest (`1.02 s`), `0xe6cc0` B `.bin` | Host Tested (`test_stage10`) + ESP-IDF Build Verified |
-| **Stages 11–14** *(Phase 1 Ext.)* | 11+ New Sensors, Verification & 16-Sensor Scaling | Architecture finalized in `ADR-003` & `ADR-004` | **Planned (Stage 11 Next)** |
+| **Stage 11** | 15-Sensor USOS Driver & Adapter Library | `15/15` drivers in `drivers/esp32/` + `drivers/adapters/`, `10/10` CTest (`1.17 s`), `0xe6e10` B `.bin` | Host Tested (`test_stage11`) + ESP-IDF Build Verified |
+| **Stages 12–14** *(Phase 1 Ext.)* | Individual Verification, 16-Sensor Scaling & Packaging | Architecture finalized in `ADR-003` & `ADR-004` | **Planned (Stage 12 Next)** |
 
 **Supported & Planned Sensor Catalogue:**
-- **Implemented (`Stages 2–9`):** `DHT22` *(Wokwi Validated, 2-ch T+H)*, `HC-SR04` *(Wokwi Validated)*, `LDR` *(Wokwi Validated)*, `BMP280` *(ESP-IDF driver implemented; no native Wokwi part — triggers fault/isolation in Wokwi, physical HW pending)*. All 4 drivers now live inside USOS's own `drivers/` library (`drivers/esp32/` + `drivers/adapters/`) with zero driver files in `examples/baseline_sensors/`.
-- **Planned (`Stages 11–14`, Native Wokwi Support Verified):** `DS18B20` (1-Wire), `BMP180` (I2C, separate from BMP280), `MPU6050` (I2C 6-axis + temp), `PIR HC-SR501` (GPIO), `MQ-2` (ADC), `HX711 + Load Cell` (GPIO), `MFRC522` (SPI), `NTC Thermistor` (ADC), `Potentiometer` (ADC), `Analog Joystick` (ADC/GPIO), `Pushbutton` (GPIO).
+- **Bundled in `drivers/` (`15/15` Implemented & ESP-IDF Built):** `DHT22` *(Wokwi Validated)*, `HC-SR04` *(Wokwi Validated)*, `LDR` *(Wokwi Validated)*, `BMP280` *(ESP-IDF built; physical HW pending)*, plus Stage 11 additions (`DS18B20`, `BMP180`, `NTC Thermistor`, `MPU6050`, `PIR HC-SR501`, `MQ-2`, `HX711`, `MFRC522`, `Potentiometer`, `Analog Joystick`, `Pushbutton` — *Stage 12 Wokwi verification next*).
 
 > **Hardware Note:** All runtime validations above were performed using **Wokwi's virtual ESP32 and virtual sensors** (`Physical Hardware Validation Pending`).
 

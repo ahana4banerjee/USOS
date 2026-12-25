@@ -160,14 +160,15 @@ flowchart LR
 - **Validation Criteria:** `src/` compiles with zero direct FreeRTOS/ESP-IDF includes; ESP32 MCU & board capabilities are reported and validated; applications supply zero platform glue.
 - **Verification Status:** Implementation complete; **Dependency Isolation Verified** (`scripts/check_platform_isolation.ps1`: `0` forbidden includes in `src/` and `include/`); **Host Unit Tested** (`tests/unit/test_stage10.c`, `9/9` CTest suites pass under `-std=c11 -Wall -Wextra -Werror`); **ESP-IDF Build Verified** (`examples/baseline_sensors` builds `0xe6cc0` B `.bin` on ESP-IDF `v5.5.6`); **Physical Hardware Validation Pending**.
 
-### Stage 11: Sensor Driver and Adapter Expansion `[PLANNED — NEXT]`
+### Stage 11: Sensor Driver and Adapter Expansion `[COMPLETE]`
 - **Objective:** Migrate existing drivers (`DHT22`, `BMP280`, `HC-SR04`, `LDR`) and implement prioritized Wokwi-supported drivers **inside the USOS library** (`drivers/esp32/` + `drivers/adapters/`), never inside `examples/*`.
 - **Tasks:** Implement and bind `DS18B20`, `BMP180` (separate from `BMP280`), `PIR HC-SR501`, `MQ-2`, `HX711`, `MFRC522`, `MPU6050`, `NTC Thermistor`, `Potentiometer`, `Analog Joystick`, and `Pushbutton` inside `drivers/`.
 - **Expected Deliverables:** Bundled drivers & adapters in `drivers/esp32/` and `drivers/adapters/` wired into root `CMakeLists.txt`.
 - **Dependencies:** Phase 4-1 Stages 9 and 10.
 - **Validation Criteria:** Every bundled driver compiles cleanly inside the `USOS` component on ESP-IDF `v5.5.6` and integrates declaratively via `USOS_ADAPTER(...)` without core engine changes.
+- **Verification Status:** Implementation complete (`15/15` drivers + adapters); **Host Unit Tested** (`tests/unit/test_stage11.c`, `10/10` CTest suites pass under `-std=c11 -Wall -Wextra -Werror`); **ESP-IDF Build Verified** (`examples/baseline_sensors` builds `0xe6e10` B `.bin` with all 15 drivers in `libUSOS.a`); **Stage 12 Wokwi Verification & Physical Hardware Validation Pending**.
 
-### Stage 12: Individual Sensor Verification `[PLANNED]`
+### Stage 12: Individual Sensor Verification `[PLANNED — NEXT]`
 - **Objective:** Verify each bundled USOS driver individually in Wokwi via thin zero-code demonstration apps that only configure and consume USOS.
 - **Expected Deliverables:** Per-sensor Wokwi verification logs and `Stage12_Sensor_Verification_Report.md`.
 - **Dependencies:** Phase 4-1 Stage 11.

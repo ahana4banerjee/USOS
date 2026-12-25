@@ -6,6 +6,19 @@
 
 ---
 
+## [Phase 4-1 — Stage 11: Sensor Driver and Adapter Expansion] — 2026-12-26
+
+### What We Built
+- **11 New PAL-Compliant ESP32 Drivers (`drivers/esp32/`):** Implemented per-instance drivers (`*_dev_t`, zero mutable global state) using Stage 10 PAL (`usos_pal_hw.h`, `usos_pal_platform.h`, `usos_pal_rtos.h`): `DS18B20` (1-Wire + CRC-8), `BMP180` (I2C, separate from `BMP280`), `NTC Thermistor` (ADC Beta equation), `MPU6050` (I2C 7-ch accel/gyro/temp), `PIR HC-SR501` (GPIO + warmup), `Potentiometer` (ADC raw/%), `Analog Joystick` (2x ADC + GPIO), `Pushbutton` (GPIO + debounce), `MQ-2` (ADC raw/volts), `HX711` (24-bit signed GPIO), and `MFRC522` (SPI + HW reset).
+- **Repeated-START I2C PAL Extension:** Added `usos_pal_i2c_tx_rx()` in `include/usos_pal_hw.h`, `platform/esp32/i2c/`, and `platform/mock/` for atomic register reads.
+- **Full 15-Sensor Adapter & Macro Binding (`drivers/adapters/usos_builtin_adapters.c`, `include/usos.h`, `CMakeLists.txt`):** Registered all 15 drivers in `libUSOS.a` with per-instance adapter slot allocation and declarative `USOS_SENSOR_*` macros.
+
+### Verification Results
+- **Dependency Isolation & Host Unit Tests (`-std=c11 -Wall -Wextra -Werror`):** `check_platform_isolation.ps1` passed (`0` violations) and `10/10` CTest suites (`stage2_unit_tests` through `stage11_unit_tests`) passed in `1.17 s`.
+- **ESP-IDF `v5.5.6` Build (`examples/baseline_sensors`):** Built cleanly (`0xe6e10` B `.bin`, `10%` partition free) with all 15 drivers compiled inside `libUSOS.a`. **Stage 12 Wokwi Verification & Physical Hardware Validation Pending**.
+
+---
+
 ## [Phase 4-1 — Stage 10: Platform Abstraction Layer and ESP32 Platform Identity] — 2026-12-26
 
 ### What We Built
