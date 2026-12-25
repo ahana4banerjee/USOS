@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "author": "USOS",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-analog-joystick",
+      "id": "joy1",
+      "top": -100,
+      "left": -220,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "joy1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "joy1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "joy1:VERT",
+      "esp:D32",
+      "green",
+      []
+    ],
+    [
+      "joy1:HORZ",
+      "esp:D33",
+      "blue",
+      []
+    ],
+    [
+      "joy1:SEL",
+      "esp:D25",
+      "yellow",
+      []
+    ]
+  ]
+}
