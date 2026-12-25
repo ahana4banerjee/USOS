@@ -34,7 +34,7 @@ static void push_sensor_ev(uint8_t idx, uint32_t ts_ms, int32_t status,
         .component_id = idx,
         .domain = (uint8_t)USOS_OBS_SENSOR,
         .flags = 0U,
-        .reserved = 0U
+        .channel_idx = 0U
     };
     usos_observation_process_event(&ev);
 }

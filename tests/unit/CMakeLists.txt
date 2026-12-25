@@ -70,3 +70,10 @@ add_test(NAME stage5_unit_tests COMMAND test_stage5)
 add_test(NAME stage6_unit_tests COMMAND test_stage6)
 add_test(NAME stage7_unit_tests COMMAND test_stage7)
 add_test(NAME stage8_unit_tests COMMAND test_stage8)
+
+add_executable(test_stage9
+    test_stage9.c
+)
+target_link_libraries(test_stage9 PRIVATE usos_core)
+target_compile_features(test_stage9 PRIVATE c_std_11)
+add_test(NAME stage9_unit_tests COMMAND test_stage9)
