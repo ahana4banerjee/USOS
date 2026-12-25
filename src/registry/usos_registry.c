@@ -205,8 +205,18 @@ const char *usos_registry_sensor_type_str(usos_sensor_type_t type)
         case USOS_SENSOR_BMP280:  return "BMP280";
         case USOS_SENSOR_HCSR04:  return "HCSR04";
         case USOS_SENSOR_LDR:     return "LDR";
-        case USOS_SENSOR_MPU6050: return "MPU6050";
-        case USOS_SENSOR_CUSTOM:  return "CUSTOM";
+        case USOS_SENSOR_MPU6050:        return "MPU6050";
+        case USOS_SENSOR_DS18B20:        return "DS18B20";
+        case USOS_SENSOR_BMP180:         return "BMP180";
+        case USOS_SENSOR_PIR_HCSR501:    return "PIR_HCSR501";
+        case USOS_SENSOR_MQ2:            return "MQ2";
+        case USOS_SENSOR_HX711:          return "HX711";
+        case USOS_SENSOR_MFRC522:        return "MFRC522";
+        case USOS_SENSOR_NTC_THERMISTOR: return "NTC_THERMISTOR";
+        case USOS_SENSOR_POTENTIOMETER:  return "POTENTIOMETER";
+        case USOS_SENSOR_JOYSTICK:       return "JOYSTICK";
+        case USOS_SENSOR_PUSHBUTTON:     return "PUSHBUTTON";
+        case USOS_SENSOR_CUSTOM:         return "CUSTOM";
         default:                  return "NONE";
     }
 }
@@ -245,7 +255,8 @@ int usos_registry_init_sensors(void)
     for (uint8_t i = 0U; i < s_sensor_count; ++i) {
         const usos_sensor_config_t *cfg = s_registry[i].config;
         if (cfg != NULL && cfg->init_fn != NULL) {
-            if (cfg->init_fn(cfg->driver_ctx) != 0) {
+            void *ctx = (cfg->driver_ctx != NULL) ? cfg->driver_ctx : (void *)cfg;
+            if (cfg->init_fn(ctx) != 0) {
                 failures++;
             }
         }

@@ -166,7 +166,8 @@ int usos_adapter_read(const char *sensor_id, usos_sensor_sample_t *out_sample)
 
     memset(out_sample, 0, sizeof(*out_sample));
     uint32_t t0_us = usos_pal_tick_us();
-    int rc = entry->config->read_fn(entry->config->driver_ctx, out_sample);
+    void *ctx = (entry->config->driver_ctx != NULL) ? entry->config->driver_ctx : (void *)entry->config;
+    int rc = entry->config->read_fn(ctx, out_sample);
     uint32_t latency_us = usos_pal_tick_us() - t0_us;
     uint32_t done_ms = usos_pal_tick_ms();
 
