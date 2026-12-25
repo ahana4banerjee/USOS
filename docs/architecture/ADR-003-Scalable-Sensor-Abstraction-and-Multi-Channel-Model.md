@@ -1,6 +1,6 @@
 # ADR-003: Scalable Sensor Abstraction and Multi-Channel Data Model
 
-**Status:** Proposed / Approved for Stage 9 Implementation  
+**Status:** Accepted / Implemented (Stage 9)  
 **Date:** 2026-12-25  
 **Related Requirements:** `INT-001`–`INT-005`, `HLT-001`–`HLT-004`, `FLT-001`–`FLT-005`, `ADP-001`–`ADP-006`, `SCL-001`–`SCL-005`
 

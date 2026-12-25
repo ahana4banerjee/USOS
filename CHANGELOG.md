@@ -6,6 +6,19 @@
 
 ---
 
+## [Phase 4-1 — Stage 9: Scalable Sensor Abstraction and Multi-Channel Data Model] — 2026-12-26
+
+### What We Built
+- **Generic Classification & Multi-Channel Model (`include/usos_types.h`, `Kconfig`):** Added `usos_sensor_category_t`, `usos_sensor_caps_t`, `USOS_BUS_1WIRE`, `USOS_MAX_CHANNELS = 8`, `usos_sensor_sample_t` (`FLOAT`/`INT32`/`BOOL`, per-channel validity and units), `channel_idx` in `usos_obs_event_t`, and expanded `USOS_MAX_SENSORS` default from `8` to `16`.
+- **Scalable Registry & Port-Aware Bus Stats (`src/registry/usos_registry.c`, `src/observation/usos_hw_monitor.c`, `src/observation/usos_sensor_monitor.c`):** Added duplicate sensor ID rejection (`-3`), invalid `channel_count` rejection (`-4`), `usos_registry_init_sensors()`, per-`(bus_type, bus_port)` hardware bus tracking (`USOS_MAX_BUS_INSTANCES = 12`), and per-channel range/NaN validation without double-counting `total_reads` on secondary channels.
+- **Tier-2 Instance Dispatch & USOS-Owned Drivers (`src/integration/usos_wrappers.c`, `src/integration/usos_startup.c`, `drivers/`):** Implemented `usos_adapter_read()` and `usos_adapter_poll_due()` for automatic Tier-2 multi-channel polling in `usos_supervisor_task`, migrated all 4 ESP32 drivers (`dht22`, `bmp280`, `hcsr04`, `ldr`) out of `examples/baseline_sensors/main/drivers/` into `drivers/{interfaces,adapters,esp32/...}/` inside the `USOS` component, and updated `examples/baseline_sensors/main/main.c` to strict zero-code integration (`#include "usos.h"` + `USOS_ADAPTER(...)`).
+
+### Verification Results
+- **Host Unit Tests (`-std=c11 -Wall -Wextra -Werror`):** `8/8` CTest suites (`stage2_unit_tests` through `stage9_unit_tests`, including multi-channel `DHT22`, multi-instance isolation, 7-channel mock `MPU6050`, shared-bus port separation, and capacity `16` bounds) passed in `0.28 s`.
+- **ESP-IDF `v5.5.6` Build (`examples/baseline_sensors`):** Built cleanly (`0xe6220` B `.bin`, `10%` partition free) with all 4 drivers and `usos_builtin_adapters.c` compiled inside `libUSOS.a` and zero local driver files in `examples/baseline_sensors/main/`. **Physical Hardware Validation Pending**.
+
+---
+
 ## [Phase 1 Extension Architecture — Stages 9–14 Design & ADRs] — 2026-12-25
 
 ### Architectural Refinement & Documentation (No Code Changes)

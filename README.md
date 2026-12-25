@@ -74,10 +74,11 @@ flowchart LR
 | **Stage 6** | Adaptive Sampling Engine | **77.1%** DHT/LDR & **44.8%–80.2%** BMP transaction reduction; fixed `1000 ms` enforced | Host Tested (`test_stage6`) + Wokwi Validated |
 | **Stage 7** | MQTT Telemetry, FastAPI, PostgreSQL & React UI | `10,315 B` core RAM (`42.2 KB` w/ telemetry), `0.5%` tel task CPU, `0` drops (`138.8 s` live run) | Host (`5/5` backend, `2/2` UI) + Live Wokwi Validated |
 | **Stage 8** | Zero-Boilerplate CMake Wrapper Generation | **0 B** binary size overhead (`0xe5800` B); `7/7` CTest suites pass; `60.6 s` Wokwi + live UI | Host Tested (`test_stage8`) + Wokwi Validated |
-| **Stages 9–14** *(Phase 1 Ext.)* | Scalable Multi-Channel Model, PAL Isolation, 11+ New Sensors & 16-Sensor Scaling | Architecture finalized in `ADR-003` & `ADR-004` | **Planned (Design Complete, Not Yet Implemented)** |
+| **Stage 9** | Scalable Multi-Channel Model & USOS-Owned Drivers | `USOS_MAX_SENSORS=16`, `USOS_MAX_CHANNELS=8`, Tier-2 dispatch, `drivers/` inside USOS; `8/8` CTest suites (`0.28 s`), `0xe6220` B `.bin` | Host Tested (`test_stage9`) + ESP-IDF Build Verified |
+| **Stages 10–14** *(Phase 1 Ext.)* | PAL Isolation, 11+ New Sensors & 16-Sensor Scaling | Architecture finalized in `ADR-003` & `ADR-004` | **Planned (Stage 10 Next)** |
 
 **Supported & Planned Sensor Catalogue:**
-- **Implemented (`Stages 2–8`):** `DHT22` *(Wokwi Validated)*, `HC-SR04` *(Wokwi Validated)*, `LDR` *(Wokwi Validated)*, `BMP280` *(ESP-IDF driver implemented; no native Wokwi part — triggers fault/isolation in Wokwi, physical HW pending)*. *(Note: In Stages 9–11, these drivers will migrate from `examples/baseline_sensors/main/drivers/` into USOS's own `drivers/` library so external apps need zero copied driver files or manual sensor-read calls.)*
+- **Implemented (`Stages 2–9`):** `DHT22` *(Wokwi Validated, 2-ch T+H)*, `HC-SR04` *(Wokwi Validated)*, `LDR` *(Wokwi Validated)*, `BMP280` *(ESP-IDF driver implemented; no native Wokwi part — triggers fault/isolation in Wokwi, physical HW pending)*. All 4 drivers now live inside USOS's own `drivers/` library (`drivers/esp32/` + `drivers/adapters/`) with zero driver files in `examples/baseline_sensors/`.
 - **Planned (`Stages 11–14`, Native Wokwi Support Verified):** `DS18B20` (1-Wire), `BMP180` (I2C, separate from BMP280), `MPU6050` (I2C 6-axis + temp), `PIR HC-SR501` (GPIO), `MQ-2` (ADC), `HX711 + Load Cell` (GPIO), `MFRC522` (SPI), `NTC Thermistor` (ADC), `Potentiometer` (ADC), `Analog Joystick` (ADC/GPIO), `Pushbutton` (GPIO).
 
 > **Hardware Note:** All runtime validations above were performed using **Wokwi's virtual ESP32 and virtual sensors** (`Physical Hardware Validation Pending`).
@@ -86,37 +87,30 @@ flowchart LR
 
 ## 6. Example of `main.c` (Adding Just Two Elements)
 
-With Stage 8 complete, integrating USOS into an existing ESP-IDF sensor application requires only **`#include "usos.h"`** and **`USOS_ADAPTER(...)`**—your existing `app_main()` loop does not change at all:
+With Stage 9 complete, integrating USOS into an ESP-IDF sensor application requires **only `#include "usos.h"` and `USOS_ADAPTER(...)`**—USOS owns the drivers, auto-initializes, auto-polls, monitors health, recovers faults, and streams telemetry with zero driver or wrapper code in `main.c`:
 
 ```c
-#include <stdio.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "usos.h"        /* 1. Include USOS */
-#include "drivers.h"
 
-/* 2. Declare your sensors once (CMake auto-generates all wrappers) */
+/* 2. Declare your sensors once (USOS owns drivers & auto-polls via Tier-2) */
 USOS_ADAPTER(
     .board = USOS_BOARD_ESP32,
     .device_id = "esp32-baseline-01",
     .sensors = {
         USOS_SENSOR_DHT22("dht_main", .address_or_pin = 4,
                           .min_rate_ms = 2000, .max_rate_ms = 10000,
-                          .adaptive_allowed = true, .reinit_fn = DHT_Reinit,
-                          .wrapped_symbol = "DHT_Read"),
-        USOS_SENSOR_BMP280("bmp_env", .bus_port = 0, .address_or_pin = 0x76,
+                          .adaptive_allowed = true),
+        USOS_SENSOR_BMP280("bmp_env", .address_or_pin = 0x76,
                            .min_rate_ms = 500, .max_rate_ms = 5000,
-                           .adaptive_allowed = true, .reinit_fn = BMP280_Reinit,
-                           .wrapped_symbol = "BMP280_ReadPressure"),
+                           .adaptive_allowed = true),
         USOS_SENSOR_HCSR04("ultrasonic", .address_or_pin = 5,
-                           .min_rate_ms = 200, .max_rate_ms = 2000,
-                           .adaptive_allowed = false, .required_rate_ms = 500,
-                           .reinit_fn = HCSR04_Reinit,
-                           .wrapped_symbol = "HCSR04_ReadDistance"),
+                           .echo_or_aux_pin = 18,
+                           .required_rate_ms = 500, .adaptive_allowed = false),
         USOS_SENSOR_LDR("ldr_light", .address_or_pin = 34,
                         .min_rate_ms = 1000, .max_rate_ms = 10000,
-                        .adaptive_allowed = true, .reinit_fn = LDR_Reinit,
-                        .wrapped_symbol = "LDR_ReadRaw")
+                        .adaptive_allowed = true)
     }
 );
 

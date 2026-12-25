@@ -139,7 +139,7 @@ flowchart LR
 - **Definition of Done:** Application integration requires only `#include "usos.h"` and `USOS_ADAPTER(...)`; `Physical Hardware Validation Pending` until hardware bench testing.
 - **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage8.c`, `7/7` CTest suites pass); **ESP-IDF Build Verified** (`examples/baseline_sensors` builds `0xe5800` B `.bin` with `__wrap_*` symbols verified in ELF); **Wokwi Simulation Validated** (`60.6 s` run with zero-boilerplate `baseline_sensors`, live readings/faults/recovery/adaptive reflected on dashboard); **Physical Hardware Validation Pending**.
 
-### Stage 9: Scalable Sensor Abstraction and Multi-Channel Data Model `[PLANNED — NEXT]`
+### Stage 9: Scalable Sensor Abstraction and Multi-Channel Data Model `[COMPLETE]`
 - **Objective:** Establish the generic sensor architecture and **USOS-owned driver/adapter model** (`drivers/interfaces/`, `drivers/adapters/`, `drivers/esp32/`) so multiple sensor instances and multi-channel observations work with zero driver files in `examples/*` (`ADR-003`).
 - **Tasks:**
   - Add functional categories, capability bitmasks, `USOS_BUS_1WIRE`, and `USOS_MAX_CHANNELS = 8` (`usos_sensor_sample_t`).
@@ -148,8 +148,9 @@ flowchart LR
 - **Expected Deliverables:** Updated `include/usos_types.h`, `src/registry/`, `src/integration/`, `src/observation/`, `drivers/` scaffold, `ADR-003`, and Stage 9 host unit tests.
 - **Dependencies:** Phase 4-1 Stage 8.
 - **Validation Criteria:** Multiple instances of the same sensor and multi-channel sensors (`DHT22` T+H, `MPU6050`) register, initialize, sample, and fault-check independently with zero core engine model conditionals and zero driver files in application code.
+- **Verification Status:** Implementation complete; **Host Unit Tested** (`tests/unit/test_stage9.c`, `8/8` CTest suites pass under `-std=c11 -Wall -Wextra -Werror`); **ESP-IDF Build Verified** (`examples/baseline_sensors` builds `0xe6220` B `.bin` with USOS-owned `drivers/` compiled inside `libUSOS.a` and zero local driver files in `examples/baseline_sensors/main/`); **Physical Hardware Validation Pending**.
 
-### Stage 10: Platform Abstraction Layer and ESP32 Platform Identity `[PLANNED]`
+### Stage 10: Platform Abstraction Layer and ESP32 Platform Identity `[PLANNED — NEXT]`
 - **Objective:** Establish complete internal platform driver ownership inside `platform/{common,esp32,mock}/`, ESP32 platform identification, and capability discovery so applications require zero platform-specific USOS code (`ADR-004`).
 - **Tasks:**
   - Implement `usos_pal_platform.h` (`usos_platform_info_t`, `CONFIG_USOS_BOARD_*`, runtime `esp_chip_info()`, capability bitmask).
