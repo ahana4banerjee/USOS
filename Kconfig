@@ -183,4 +183,25 @@ menu "USOS (Universal Sensor Operating System)"
 
     endmenu
 
+    menu "Platform & Board Identity"
+        choice USOS_BOARD_TARGET
+            prompt "Target Development Board"
+            default USOS_BOARD_ESP32_DEVKIT_V1
+            help
+                Explicitly select the physical board identity. ESP32 silicon
+                cannot reliably detect commercial board PCBs at runtime.
+
+            config USOS_BOARD_UNSPECIFIED
+                bool "Unspecified / Unknown Board"
+            config USOS_BOARD_GENERIC
+                bool "Generic ESP32 Module"
+            config USOS_BOARD_ESP32_DEVKIT_V1
+                bool "ESP32 DevKit v1 (WROOM-32)"
+            config USOS_BOARD_ESP32_S3_DEVKITC
+                bool "ESP32-S3 DevKitC"
+            config USOS_BOARD_ESP32_C3_DEVKITM
+                bool "ESP32-C3 DevKitM"
+        endchoice
+    endmenu
+
 endmenu

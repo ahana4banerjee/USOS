@@ -10,6 +10,22 @@ extern "C" {
 #endif
 
 typedef void (*usos_task_fn_t)(void *arg);
+typedef int32_t usos_pal_mutex_t;
+
+#define USOS_PAL_MUTEX_INVALID (-1)
+
+/**
+ * @brief Create a statically allocated mutex from the PAL pool.
+ * @return 0 on success, negative if pool exhausted.
+ */
+int usos_pal_mutex_create(usos_pal_mutex_t *out_mutex);
+void usos_pal_mutex_lock(usos_pal_mutex_t mutex);
+void usos_pal_mutex_unlock(usos_pal_mutex_t mutex);
+
+/**
+ * @brief Delay the calling task for ms milliseconds.
+ */
+void usos_pal_delay_ms(uint32_t ms);
 
 /**
  * @brief Initialize static RTOS primitives (observation queue, locks).
