@@ -77,7 +77,8 @@ flowchart LR
 | **Stage 9** | Scalable Multi-Channel Model & USOS-Owned Drivers | `USOS_MAX_SENSORS=16`, `USOS_MAX_CHANNELS=8`, Tier-2 dispatch, `drivers/` inside USOS; `8/8` CTest suites (`0.28 s`), `0xe6220` B `.bin` | Host Tested (`test_stage9`) + ESP-IDF Build Verified |
 | **Stage 10** | Platform Abstraction Layer & ESP32 Identity | `usos_pal_platform.h`, `usos_pal_telemetry.h`, `platform/esp32/*`, `0` platform includes in `src/`; `9/9` CTest (`1.02 s`), `0xe6cc0` B `.bin` | Host Tested (`test_stage10`) + ESP-IDF Build Verified |
 | **Stage 11** | 15-Sensor USOS Driver & Adapter Library | `15/15` drivers in `drivers/esp32/` + `drivers/adapters/`, `10/10` CTest (`1.17 s`), `0xe6e10` B `.bin` | Host Tested (`test_stage11`) + ESP-IDF Build Verified |
-| **Stages 12–14** *(Phase 1 Ext.)* | Individual Verification, 16-Sensor Scaling & Packaging | Architecture finalized in `ADR-003` & `ADR-004` | **Planned (Stage 12 Next)** |
+| **Stage 12** | Individual Sensor Wokwi Verification | `14` zero-code Wokwi examples + [Manual Verification Guide](docs/testing/Stage12_Manual_Wokwi_Verification_Guide.md) (`BMP280` HW/custom-chip) | Implemented (`6/14` Built, Manual Wokwi Pending) |
+| **Stages 13–14** *(Phase 1 Ext.)* | 16-Sensor Scalability & Component Packaging | Architecture finalized in `ADR-003` & `ADR-004` | **Planned (Stage 13 Next)** |
 
 **Supported & Planned Sensor Catalogue:**
 - **Bundled in `drivers/` (`15/15` Implemented & ESP-IDF Built):** `DHT22` *(Wokwi Validated)*, `HC-SR04` *(Wokwi Validated)*, `LDR` *(Wokwi Validated)*, `BMP280` *(ESP-IDF built; physical HW pending)*, plus Stage 11 additions (`DS18B20`, `BMP180`, `NTC Thermistor`, `MPU6050`, `PIR HC-SR501`, `MQ-2`, `HX711`, `MFRC522`, `Potentiometer`, `Analog Joystick`, `Pushbutton` — *Stage 12 Wokwi verification next*).
