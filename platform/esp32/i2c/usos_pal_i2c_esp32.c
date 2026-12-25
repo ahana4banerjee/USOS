@@ -97,6 +97,27 @@ int usos_pal_i2c_rx(uint8_t port, uint8_t addr, uint8_t *data, size_t len, uint3
     return map_esp_err(err);
 }
 
+int usos_pal_i2c_tx_rx(uint8_t port, uint8_t addr, const uint8_t *tx, size_t tx_len,
+                       uint8_t *rx, size_t rx_len, uint32_t timeout_ms)
+{
+    if (port >= USOS_PAL_I2C_PORTS || tx == NULL || tx_len == 0U ||
+        rx == NULL || rx_len == 0U || !s_i2c[port].initialized) {
+        return USOS_PAL_ERR_INVALID;
+    }
+    i2c_device_config_t dcfg = {
+        .dev_addr_length = I2C_ADDR_BIT_LEN_7,
+        .device_address = addr,
+        .scl_speed_hz = s_i2c[port].freq_hz
+    };
+    i2c_master_dev_handle_t dev = NULL;
+    if (i2c_master_bus_add_device(s_i2c[port].bus, &dcfg, &dev) != ESP_OK) {
+        return USOS_PAL_ERR_COMM;
+    }
+    esp_err_t err = i2c_master_transmit_receive(dev, tx, tx_len, rx, rx_len, (int)timeout_ms);
+    (void)i2c_master_bus_rm_device(dev);
+    return map_esp_err(err);
+}
+
 int usos_pal_i2c_probe(uint8_t port, uint8_t addr)
 {
     if (port >= USOS_PAL_I2C_PORTS || !s_i2c[port].initialized || s_i2c[port].bus == NULL) {

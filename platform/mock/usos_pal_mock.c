@@ -332,6 +332,17 @@ int usos_pal_i2c_rx(uint8_t port, uint8_t addr, uint8_t *data, size_t len, uint3
     return USOS_PAL_OK;
 }
 
+int usos_pal_i2c_tx_rx(uint8_t port, uint8_t addr, const uint8_t *tx, size_t tx_len,
+                       uint8_t *rx, size_t rx_len, uint32_t timeout_ms)
+{
+    (void)addr; (void)timeout_ms;
+    if (port >= 2U || tx == NULL || tx_len == 0U || rx == NULL || rx_len == 0U || !s_mock_i2c_init[port]) {
+        return USOS_PAL_ERR_INVALID;
+    }
+    memset(rx, 0, rx_len);
+    return USOS_PAL_OK;
+}
+
 int usos_pal_i2c_probe(uint8_t port, uint8_t addr)
 {
     (void)addr;

@@ -37,6 +37,8 @@ int usos_pal_adc_read_raw(uint8_t unit, uint8_t channel, int *out_raw);
 int usos_pal_i2c_init(uint8_t port, uint16_t sda_pin, uint16_t scl_pin, uint32_t freq_hz);
 int usos_pal_i2c_tx(uint8_t port, uint8_t addr, const uint8_t *data, size_t len, uint32_t timeout_ms);
 int usos_pal_i2c_rx(uint8_t port, uint8_t addr, uint8_t *data, size_t len, uint32_t timeout_ms);
+int usos_pal_i2c_tx_rx(uint8_t port, uint8_t addr, const uint8_t *tx, size_t tx_len,
+                       uint8_t *rx, size_t rx_len, uint32_t timeout_ms);
 int usos_pal_i2c_probe(uint8_t port, uint8_t addr);
 
 /* --- SPI --- */
