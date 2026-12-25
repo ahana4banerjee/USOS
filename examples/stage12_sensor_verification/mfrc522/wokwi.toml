@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "build/usos_stage12_mfrc522.bin"
+elf = "build/usos_stage12_mfrc522.elf"

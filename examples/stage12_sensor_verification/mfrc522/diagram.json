@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "author": "USOS",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid1",
+      "top": -100,
+      "left": 180,
+      "attrs": {
+        "uid": "DE:AD:BE:EF"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "rfid1:3.3V",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "rfid1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rfid1:SDA",
+      "esp:D5",
+      "orange",
+      []
+    ],
+    [
+      "rfid1:SCK",
+      "esp:D18",
+      "blue",
+      []
+    ],
+    [
+      "rfid1:MISO",
+      "esp:D19",
+      "green",
+      []
+    ],
+    [
+      "rfid1:MOSI",
+      "esp:D23",
+      "yellow",
+      []
+    ],
+    [
+      "rfid1:RST",
+      "esp:D22",
+      "purple",
+      []
+    ]
+  ]
+}
