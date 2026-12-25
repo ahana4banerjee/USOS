@@ -24,7 +24,17 @@ if(DEFINED ESP_PLATFORM AND ESP_PLATFORM)
             "src/telemetry/usos_telemetry_queue.c"
             "src/telemetry/usos_telemetry_serializer.c"
             "src/telemetry/usos_mqtt_client.c"
-            "platform/esp32_freertos/usos_pal_esp32.c"
+            "platform/common/usos_pal_common.c"
+            "platform/esp32/identity/usos_pal_identity_esp32.c"
+            "platform/esp32/rtos/usos_pal_rtos_esp32.c"
+            "platform/esp32/gpio/usos_pal_gpio_esp32.c"
+            "platform/esp32/adc/usos_pal_adc_esp32.c"
+            "platform/esp32/i2c/usos_pal_i2c_esp32.c"
+            "platform/esp32/spi/usos_pal_spi_esp32.c"
+            "platform/esp32/uart/usos_pal_uart_esp32.c"
+            "platform/esp32/onewire/usos_pal_onewire_esp32.c"
+            "platform/esp32/reset/usos_pal_reset_wdt_esp32.c"
+            "platform/esp32/telemetry/usos_pal_telemetry_esp32.c"
             "drivers/adapters/usos_builtin_adapters.c"
             "drivers/esp32/environmental/dht22_driver.c"
             "drivers/esp32/environmental/bmp280_driver.c"
@@ -37,6 +47,8 @@ if(DEFINED ESP_PLATFORM AND ESP_PLATFORM)
             "drivers/esp32/environmental"
             "drivers/esp32/distance"
             "drivers/esp32/optical"
+        PRIV_INCLUDE_DIRS
+            "src/telemetry"
         REQUIRES
             freertos
             esp_timer
@@ -48,6 +60,7 @@ if(DEFINED ESP_PLATFORM AND ESP_PLATFORM)
             esp_netif
             nvs_flash
             esp_event
+            spi_flash
     )
 
     # Always wrap app_main so USOS initializes deterministically before user code
@@ -77,6 +90,7 @@ else()
         src/telemetry/usos_telemetry_queue.c
         src/telemetry/usos_telemetry_serializer.c
         src/telemetry/usos_mqtt_client.c
+        platform/common/usos_pal_common.c
         platform/mock/usos_pal_mock.c
     )
     target_include_directories(usos_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")

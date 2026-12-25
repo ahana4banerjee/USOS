@@ -1,13 +1,11 @@
 #include "usos_pal_rtos.h"
-#include "usos_pal_hw.h"
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/queue.h"
-#include "esp_log.h"
+#include "freertos/semphr.h"
 #include "esp_system.h"
 #include "esp_timer.h"
-#include "driver/gpio.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -22,6 +20,7 @@
 #endif
 
 #define USOS_STACK_WORDS (CONFIG_USOS_TASK_STACK_SIZE / sizeof(StackType_t))
+#define USOS_PAL_MAX_MUTEXES 8U
 
 static StaticQueue_t s_obs_queue_cb;
 static uint8_t s_obs_queue_storage[USOS_OBS_QUEUE_LEN * sizeof(usos_obs_event_t)];
@@ -33,6 +32,10 @@ static TaskHandle_t s_usos_task_handle = NULL;
 
 static portMUX_TYPE s_obs_mux = portMUX_INITIALIZER_UNLOCKED;
 static uint32_t s_obs_queue_peak_interval = 0U;
+
+static StaticSemaphore_t s_mutex_bufs[USOS_PAL_MAX_MUTEXES];
+static SemaphoreHandle_t s_mutex_handles[USOS_PAL_MAX_MUTEXES];
+static uint32_t s_mutex_count = 0U;
 
 #if configUSE_TRACE_FACILITY
 static TaskStatus_t s_task_status_buf[USOS_MAX_TRACKED_TASKS];
@@ -72,6 +75,41 @@ int usos_pal_task_start(usos_task_fn_t fn, void *arg)
         &s_usos_task_tcb
     );
     return (s_usos_task_handle != NULL) ? 0 : -1;
+}
+
+int usos_pal_mutex_create(usos_pal_mutex_t *out_mutex)
+{
+    if (out_mutex == NULL || s_mutex_count >= USOS_PAL_MAX_MUTEXES) {
+        return -1;
+    }
+    uint32_t idx = s_mutex_count;
+    SemaphoreHandle_t h = xSemaphoreCreateMutexStatic(&s_mutex_bufs[idx]);
+    if (h == NULL) {
+        return -1;
+    }
+    s_mutex_handles[idx] = h;
+    s_mutex_count++;
+    *out_mutex = (usos_pal_mutex_t)idx;
+    return 0;
+}
+
+void usos_pal_mutex_lock(usos_pal_mutex_t mutex)
+{
+    if (mutex >= 0 && (uint32_t)mutex < s_mutex_count && s_mutex_handles[mutex] != NULL) {
+        (void)xSemaphoreTake(s_mutex_handles[mutex], portMAX_DELAY);
+    }
+}
+
+void usos_pal_mutex_unlock(usos_pal_mutex_t mutex)
+{
+    if (mutex >= 0 && (uint32_t)mutex < s_mutex_count && s_mutex_handles[mutex] != NULL) {
+        (void)xSemaphoreGive(s_mutex_handles[mutex]);
+    }
+}
+
+void usos_pal_delay_ms(uint32_t ms)
+{
+    vTaskDelay(pdMS_TO_TICKS(ms));
 }
 
 bool usos_pal_obs_queue_send(const usos_obs_event_t *event)
@@ -239,7 +277,10 @@ uint32_t usos_pal_static_ram_bytes(void)
         sizeof(s_usos_task_stack) +
         sizeof(s_usos_task_handle) +
         sizeof(s_obs_mux) +
-        sizeof(s_obs_queue_peak_interval)
+        sizeof(s_obs_queue_peak_interval) +
+        sizeof(s_mutex_bufs) +
+        sizeof(s_mutex_handles) +
+        sizeof(s_mutex_count)
     );
 #if configUSE_TRACE_FACILITY
     total += (uint32_t)sizeof(s_task_status_buf);
@@ -259,30 +300,4 @@ void usos_pal_log(const char *tag, const char *fmt, ...)
     vprintf(fmt, args);
     va_end(args);
     printf("\n");
-}
-
-int usos_pal_bus_recover(usos_bus_type_t bus, uint8_t port)
-{
-    (void)bus;
-    (void)port;
-    return 0;
-}
-
-int usos_pal_gpio_reset(uint16_t pin, uint32_t pulse_ms)
-{
-    gpio_set_level((gpio_num_t)pin, 0);
-    vTaskDelay(pdMS_TO_TICKS(pulse_ms));
-    gpio_set_level((gpio_num_t)pin, 1);
-    return 0;
-}
-
-int usos_pal_wdt_status(void)
-{
-    return 0;
-}
-
-int usos_pal_task_restart_safe(uint8_t sensor_index)
-{
-    (void)sensor_index;
-    return -1;
 }
