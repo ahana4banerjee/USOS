@@ -6,6 +6,20 @@
 
 ---
 
+## [Phase 4-1 — Stage 13: Multi-Sensor Integration & Scalability Testing] — 2026-12-26
+
+### What We Built
+- **Stage 13 Host Scalability Unit Tests (`tests/unit/test_stage13.c`):** Added progressive scaling tests (`4 → 8 → 12 → 16` sensors), shared `I2C0`/`ADC1` and multi-instance coexistence checks, and 16-sensor single-fault isolation verification (`s1_bmp180` → `USOS_REC_STATE_ISOLATED` while 15 sensors remain `HEALTHY` with `0` queue drops).
+- **6 Zero-Code Multi-Sensor Wokwi Examples (`examples/stage13_scalability/`):** Created Configurations A–F (`config_a_environmental`, `config_b_shared_i2c`, `config_c_analog`, `config_d_digital_pulse`, `config_e_mixed_fault_isolation`, `config_f_scale_16`) using only `#include "usos.h"` + `USOS_ADAPTER(...)`.
+- **Stage 13 Benchmark Report:** Created `docs/testing/Stage13_Scalability_Benchmark_Report.md`.
+
+### Verification Results
+- **Host & Isolation:** `scripts/check_platform_isolation.ps1` passed (`0` violations); `11/11` CTest suites (`stage2`–`stage13`) passed in `0.39 s`.
+- **ESP-IDF `v5.5.6` Build Status:** **6/6** Stage 13 configurations built cleanly (`224,160 B`–`246,656 B`; `16`-sensor `config_f_scale_16` uses `246,656 B` with `76%` partition free).
+- **Wokwi & Hardware Status:** `Manual Wokwi Execution Pending`; `Physical Hardware Validation Pending`.
+
+---
+
 ## [Phase 4-1 — Stage 12: Individual Sensor Verification (Complete — 12/12 Wokwi Verified)] — 2026-12-26
 
 ### What We Built & Fixed

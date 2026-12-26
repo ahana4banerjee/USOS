@@ -175,14 +175,15 @@ flowchart LR
 - **Validation Criteria:** All Wokwi-supported bundled sensors pass interface-appropriate reliability tests with zero driver code in `examples/` (`BMP280` documented as requiring custom chip / physical hardware; `DS18B20` & `HX711` deferred/removed from Stage 12).
 - **Verification Status:** `12/12` active zero-code Wokwi examples verified with `err=0` and live input tracking (`docs/testing/stage12/*_log.txt`); `10/10` CTest suites pass; `BMP280` `UNSUPPORTED IN WOKWI`; `DS18B20` & `HX711` removed/deferred. **Physical Hardware Validation Pending.**
 
-### Stage 13: Multi-Sensor Integration and Scalability Testing `[PLANNED — NEXT]`
+### Stage 13: Multi-Sensor Integration and Scalability Testing `[HOST TESTED & BUILD VERIFIED — MANUAL WOKWI PENDING]`
 - **Objective:** Validate coexistence of multiple bundled drivers and sensor instances, shared-bus operation, fault isolation, and scaling across 4, 8, 12, and 16 sensors in Wokwi with zero manual USOS driver/integration code in `main.c`.
 - **Tasks:** Run Configurations A–F (Environmental, I2C shared-bus, Analog, Digital/Pulse, Mixed Interface, and 4→8→12→16 scalability) and measure CPU, RAM, Flash, heap, queue peak, and latencies.
-- **Expected Deliverables:** Zero-code multi-sensor Wokwi configs and `Stage13_Scalability_Benchmark_Report.md`.
+- **Expected Deliverables:** Zero-code multi-sensor Wokwi configs (`examples/stage13_scalability/*`) and [Stage13_Scalability_Benchmark_Report.md](file:///d:/Projects/College/USOS/docs/testing/Stage13_Scalability_Benchmark_Report.md).
 - **Dependencies:** Phase 4-1 Stage 12.
 - **Validation Criteria:** Shared-bus and 16-sensor configurations run stably; single-sensor faults isolate without crashing unrelated sensors; `main.c` contains only `#include "usos.h"` + `USOS_ADAPTER(...)` + app logic.
+- **Verification Status:** `tests/unit/test_stage13.c` (`4/8/12/16` scaling + 16-sensor fault isolation, `11/11` CTest suites) passed; `6/6` zero-code ESP-IDF `v5.5.6` Wokwi configurations (`224,160 B`–`246,656 B`) built cleanly. **Manual Wokwi Execution & Physical Hardware Validation Pending.**
 
-### Stage 14: Documentation, Packaging and Phase 1 Freeze `[PLANNED]`
+### Stage 14: Documentation, Packaging and Phase 1 Freeze `[PLANNED — NEXT]`
 - **Objective:** Package USOS as a self-contained reusable ESP-IDF component (consumable by external projects without copying internal driver files), verify a concrete **Zero-Code Acceptance Test** (`#include "usos.h"` + `USOS_ADAPTER(...)` with empty/business-only `app_main()`), and freeze Phase 1 (Stages 1–14) documentation.
 - **Expected Deliverables:** Reusable `USOS` component packaging, external-app zero-code acceptance test, and synchronized `Architecture.md`, `SRS.md`, `Roadmap.md`, `README.md`, `CHANGELOG.md`, and `Test_Strategy.md`.
 - **Dependencies:** Phase 4-1 Stage 13.
