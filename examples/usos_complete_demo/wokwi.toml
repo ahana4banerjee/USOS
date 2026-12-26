@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "build/usos_complete_demo.bin"
+elf = "build/usos_complete_demo.elf"
