@@ -1,0 +1,7 @@
+version: "1.0.0"
+description: "USOS (Universal Sensor Operating System) — Intelligent Reliability, Observation, Self-Healing, Adaptive Sampling, and Telemetry Middleware for Embedded Systems"
+url: "https://github.com/ahana4banerjee/USOS"
+targets:
+  - esp32
+dependencies:
+  idf: ">=5.5.0"
