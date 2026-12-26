@@ -1,0 +1,217 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+I (362) cpu_start: Multicore app
+I (183) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (183) cpu_start: Pro cpu start user code
+I (184) cpu_start: cpu freq: 160000000 Hz
+I (185) app_init: Application information:
+I (189) app_init: Project name:     usos_stage12_joystick
+I (194) app_init: App version:      388aba9-dirty
+I (198) app_init: Compile time:     Dec 26 2026 02:39:03
+I (203) app_init: ELF file SHA256:  801cc708b...
+I (207) app_init: ESP-IDF:          v5.5.6
+I (211) efuse_init: Min chip rev:     v0.0
+I (215) efuse_init: Max chip rev:     v3.99 
+I (219) efuse_init: Chip rev:         v3.0
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (229) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (235) heap_init: At 3FFBFF30 len 000200D0 (128 KiB): DRAM
+I (240) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (245) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (251) heap_init: At 4008D3AC len 00012C54 (75 KiB): IRAM
+I (257) spi_flash: detected chip: gd
+I (259) spi_flash: flash io: dio
+I (264) main_task: Started on CPU0
+I (264) main_task: Calling app_main()
+I (466) USOS_FLT: comp=255 fault=WATCHDOG sev=3 ctx=4294967294
+I (469) USOS_OBS: health=97(FAULT) faults=1 | tasks=6 cpu=255.0% heap=250872B | ram=16164B q=3/3/16 drops=0 hwm=2196B
+I (479) USOS_SENS: joy_main[JOYSTICK] state=HEALTHY reads=1 err=0 | x_axis=339.00ADC(ok) y_axis=0.00ADC(inv) button=0.00bool(inv)
+I (490) USOS_TEL: Wi-Fi SSID empty; telemetry running in offline queue mode
+I (497) USOS: Initialized (1 sensors registered)
+I (500) USOS_PAL: mcu=ESP32 rev=300 cores=2 board=ESP32_DEVKIT_V1 validated=1 caps=0x5fff
+I (1489) USOS_OBS: health=92(FAULT) faults=1 | tasks=7 cpu=2.4% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (1492) USOS_SENS: joy_main[JOYSTICK] state=HEALTHY reads=5 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (1501) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (2499) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=1.2% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (2502) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=9 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (3509) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (3512) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=13 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (4519) USOS_OBS: health=97(FAULT) faults=2 | tasks=7 cpu=0.9% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (4522) USOS_SENS: joy_main[JOYSTICK] state=HEALTHY reads=17 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (5327) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (5529) USOS_OBS: health=87(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (5532) USOS_SENS: joy_main[JOYSTICK] state=HEALTHY reads=21 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (6539) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.9% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (6542) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=25 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (7549) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (7552) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=29 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (8559) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (8562) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=33 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (9569) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (9572) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=37 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (10579) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (10583) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=41 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (11589) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (11593) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=45 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (12599) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (12603) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=49 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (13609) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (13613) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=53 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (14619) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (14623) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=57 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (15629) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (15633) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=61 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (16639) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (16643) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=65 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=1.00bool(ok)
+I (17649) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (17653) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=69 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=1.00bool(ok)
+I (18659) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (18663) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=73 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (19669) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (19673) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=77 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=1.00bool(ok)
+I (20679) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (20683) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=81 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=1.00bool(ok)
+I (21689) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (21693) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=85 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=1.00bool(ok)
+I (22699) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (22703) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=89 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=1.00bool(ok)
+I (23709) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (23713) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=93 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=1.00bool(ok)
+I (24719) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (24723) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=97 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (25729) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (25733) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=101 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (26739) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (26743) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=105 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (27749) USOS_OBS: health=97(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (27753) USOS_SENS: joy_main[JOYSTICK] state=HEALTHY reads=109 err=0 | x_axis=4095.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (28557) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (28759) USOS_OBS: health=87(FAULT) faults=4 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (28763) USOS_SENS: joy_main[JOYSTICK] state=HEALTHY reads=113 err=0 | x_axis=4095.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (29769) USOS_OBS: health=92(FAULT) faults=4 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (29773) USOS_SENS: joy_main[JOYSTICK] state=HEALTHY reads=117 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (29782) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (30789) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=1.2% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (30793) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=122 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (31799) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (31803) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=126 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (32809) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (32813) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=130 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (33819) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (33823) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=134 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (34829) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (34833) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=138 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (35839) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (35843) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=142 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (36849) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (36853) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=146 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (37859) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (37862) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=150 err=0 | x_axis=2048.00ADC(ok) y_axis=0.00ADC(ok) button=0.00bool(ok)
+I (38869) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (38873) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=154 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (39879) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (39883) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=158 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (40889) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (40893) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=162 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (41899) USOS_OBS: health=97(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (41902) USOS_SENS: joy_main[JOYSTICK] state=HEALTHY reads=166 err=0 | x_axis=0.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (42307) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (42909) USOS_OBS: health=97(FAULT) faults=6 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (42913) USOS_SENS: joy_main[JOYSTICK] state=HEALTHY reads=170 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (43517) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (43919) USOS_OBS: health=82(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (43923) USOS_SENS: joy_main[JOYSTICK] state=HEALTHY reads=174 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (44929) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (44933) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=178 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (45939) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (45943) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=182 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (46949) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (46953) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=186 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (47959) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (47963) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=190 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (48969) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (48973) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=194 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (49979) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (49983) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=198 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (50989) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (50992) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=202 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (51999) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (52003) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=206 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (53009) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (53013) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=210 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (54019) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (54023) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=214 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (55029) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (55033) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=218 err=0 | x_axis=2048.00ADC(ok) y_axis=4095.00ADC(ok) button=0.00bool(ok)
+I (56039) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (56043) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=222 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (57049) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (57053) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=226 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (58059) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (58063) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=230 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (59069) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (59073) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=234 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (60079) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (60083) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=238 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (61089) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (61093) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=242 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (62099) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (62103) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=246 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (63109) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (63113) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=250 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (64119) USOS_OBS: health=97(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (64122) USOS_SENS: joy_main[JOYSTICK] state=HEALTHY reads=254 err=0 | x_axis=0.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (65129) USOS_OBS: health=97(FAULT) faults=7 | tasks=7 cpu=0.9% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (65133) USOS_SENS: joy_main[JOYSTICK] state=HEALTHY reads=258 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (65537) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (66139) USOS_OBS: health=77(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (66143) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=262 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (67149) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (67153) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=266 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (68159) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (68163) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=270 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (69169) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (69173) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=274 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (70179) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (70183) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=278 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=1.00bool(ok)
+I (71189) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (71193) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=282 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=1.00bool(ok)
+I (72199) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (72203) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=286 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (73209) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (73213) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=290 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (74219) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (74223) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=294 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (75229) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (75233) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=298 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (76239) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (76243) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=302 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (77249) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (77253) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=306 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (78259) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (78263) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=310 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (79269) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (79273) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=314 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (80279) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (80283) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=318 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (81289) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (81293) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=322 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (82299) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (82303) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=326 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (83309) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (83313) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=330 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (84319) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (84323) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=334 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (85329) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (85333) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=338 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)
+I (86339) USOS_OBS: health=72(FAULT) faults=8 | tasks=7 cpu=1.0% heap=250648B | ram=16164B q=3/3/16 drops=0 hwm=1668B
+I (86343) USOS_SENS: joy_main[JOYSTICK] state=DEGRADED reads=342 err=0 | x_axis=2048.00ADC(ok) y_axis=2048.00ADC(ok) button=0.00bool(ok)

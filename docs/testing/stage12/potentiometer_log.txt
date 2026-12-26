@@ -1,0 +1,204 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+I (359) cpu_start: Multicore app
+I (181) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (182) cpu_start: Pro cpu start user code
+I (182) cpu_start: cpu freq: 160000000 Hz
+I (183) app_init: Application information:
+I (187) app_init: Project name:     usos_stage12_pot
+I (192) app_init: App version:      99a298f-dirty
+I (196) app_init: Compile time:     Dec 26 2026 12:26:58
+I (201) app_init: ELF file SHA256:  36ec4b115...
+I (205) app_init: ESP-IDF:          v5.5.6
+I (209) efuse_init: Min chip rev:     v0.0
+I (213) efuse_init: Max chip rev:     v3.99 
+I (217) efuse_init: Chip rev:         v3.0
+I (222) heap_init: Initializing. RAM available for dynamic allocation:
+I (227) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (233) heap_init: At 3FFBFEC0 len 00020140 (128 KiB): DRAM
+I (238) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (243) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (249) heap_init: At 4008D3AC len 00012C54 (75 KiB): IRAM
+I (255) spi_flash: detected chip: gd
+I (257) spi_flash: flash io: dio
+I (261) main_task: Started on CPU0
+I (261) main_task: Calling app_main()
+I (461) USOS_FLT: comp=255 fault=WATCHDOG sev=3 ctx=4294967294
+I (466) USOS_OBS: health=97(FAULT) faults=1 | tasks=6 cpu=255.0% heap=250984B | ram=16164B q=2/2/16 drops=0 hwm=2196B
+I (475) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=1 err=0 | adc_raw=2836.00ADC(ok) percent=0.00%(inv)
+I (485) USOS_TEL: Wi-Fi SSID empty; telemetry running in offline queue mode
+I (491) USOS: Initialized (1 sensors registered)
+I (495) USOS_PAL: mcu=ESP32 rev=300 cores=2 board=ESP32_DEVKIT_V1 validated=1 caps=0x5fff
+I (1485) USOS_OBS: health=92(FAULT) faults=1 | tasks=7 cpu=2.4% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1668B
+I (1488) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=5 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (1496) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (2094) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=DIAGNOSTIC reason=DEGRADED_HEALTH
+I (2495) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=1.1% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (2498) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=9 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (3505) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (3508) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=13 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (4515) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (4518) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=17 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (5525) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (5528) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=21 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (6535) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (6538) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=25 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (7545) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (7548) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=29 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (8555) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (8558) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=33 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (9565) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (9568) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=37 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (10575) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (10578) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=41 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (11585) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (11588) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=45 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (12595) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (12598) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=49 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (13605) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (13608) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=53 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (14615) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (14618) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=57 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (15625) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (15628) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=61 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (16635) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (16638) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=65 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (17645) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (17648) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=69 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (18655) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (18658) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=73 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (19665) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (19668) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=77 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (20675) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (20678) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=81 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (21685) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (21688) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=85 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (22695) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (22698) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=89 err=0 | adc_raw=0.00ADC(ok) percent=0.00%(ok)
+I (23504) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=HIGH_ACTIVITY reason=DEGRADED_HEALTH
+I (23705) USOS_OBS: health=97(FAULT) faults=2 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (23708) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=93 err=0 | adc_raw=1501.00ADC(ok) percent=36.65%(ok)
+I (24514) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (24714) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=NORMAL reason=STABLE_SIGNAL
+I (24717) USOS_OBS: health=87(FAULT) faults=3 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (24723) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=97 err=0 | adc_raw=1501.00ADC(ok) percent=36.65%(ok)
+I (24934) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=DIAGNOSTIC reason=DEGRADED_HEALTH
+I (25735) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=1.3% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (25738) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=102 err=0 | adc_raw=1501.00ADC(ok) percent=36.65%(ok)
+I (26745) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (26748) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=106 err=0 | adc_raw=1501.00ADC(ok) percent=36.65%(ok)
+I (27755) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (27758) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=110 err=0 | adc_raw=1501.00ADC(ok) percent=36.65%(ok)
+I (28765) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (28768) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=114 err=0 | adc_raw=1501.00ADC(ok) percent=36.65%(ok)
+I (29775) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (29778) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=118 err=0 | adc_raw=1501.00ADC(ok) percent=36.65%(ok)
+I (30785) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (30788) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=122 err=0 | adc_raw=1501.00ADC(ok) percent=36.65%(ok)
+I (31795) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (31798) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=126 err=0 | adc_raw=1501.00ADC(ok) percent=36.65%(ok)
+I (32805) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (32808) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=130 err=0 | adc_raw=1501.00ADC(ok) percent=36.65%(ok)
+I (33815) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (33818) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=134 err=0 | adc_raw=1501.00ADC(ok) percent=36.65%(ok)
+I (34224) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=HIGH_ACTIVITY reason=DEGRADED_HEALTH
+I (34825) USOS_OBS: health=97(FAULT) faults=3 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (34828) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=138 err=0 | adc_raw=2078.00ADC(ok) percent=50.74%(ok)
+I (35834) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=NORMAL reason=STABLE_SIGNAL
+I (35837) USOS_OBS: health=97(FAULT) faults=3 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (35843) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=142 err=0 | adc_raw=3731.00ADC(ok) percent=91.11%(ok)
+I (36254) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (36654) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=DIAGNOSTIC reason=DEGRADED_HEALTH
+I (36855) USOS_OBS: health=77(FAULT) faults=4 | tasks=7 cpu=1.3% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (36858) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=147 err=0 | adc_raw=3731.00ADC(ok) percent=91.11%(ok)
+I (37865) USOS_OBS: health=72(FAULT) faults=4 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (37868) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=151 err=0 | adc_raw=3731.00ADC(ok) percent=91.11%(ok)
+I (38875) USOS_OBS: health=72(FAULT) faults=4 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (38878) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=155 err=0 | adc_raw=3731.00ADC(ok) percent=91.11%(ok)
+I (39885) USOS_OBS: health=72(FAULT) faults=4 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (39888) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=159 err=0 | adc_raw=3731.00ADC(ok) percent=91.11%(ok)
+I (40895) USOS_OBS: health=72(FAULT) faults=4 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (40898) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=163 err=0 | adc_raw=3731.00ADC(ok) percent=91.11%(ok)
+I (41905) USOS_OBS: health=72(FAULT) faults=4 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (41908) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=167 err=0 | adc_raw=3731.00ADC(ok) percent=91.11%(ok)
+I (42514) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=HIGH_ACTIVITY reason=DEGRADED_HEALTH
+I (42915) USOS_OBS: health=97(FAULT) faults=4 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (42918) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=171 err=0 | adc_raw=3138.00ADC(ok) percent=76.63%(ok)
+I (43924) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=NORMAL reason=STABLE_SIGNAL
+I (43927) USOS_OBS: health=97(FAULT) faults=4 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (43933) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=175 err=0 | adc_raw=2578.00ADC(ok) percent=62.95%(ok)
+I (44144) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (44544) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=DIAGNOSTIC reason=DEGRADED_HEALTH
+I (44945) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=1.3% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (44948) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=180 err=0 | adc_raw=2578.00ADC(ok) percent=62.95%(ok)
+I (45354) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=HIGH_ACTIVITY reason=DEGRADED_HEALTH
+I (45955) USOS_OBS: health=97(FAULT) faults=5 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (45958) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=184 err=0 | adc_raw=2062.00ADC(ok) percent=50.35%(ok)
+I (46964) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=DIAGNOSTIC reason=RECENT_FAULTS
+I (46967) USOS_OBS: health=92(FAULT) faults=5 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (46974) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=188 err=0 | adc_raw=1909.00ADC(ok) percent=46.62%(ok)
+I (46984) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (47985) USOS_OBS: health=72(FAULT) faults=6 | tasks=7 cpu=1.4% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (47988) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=192 err=0 | adc_raw=1909.00ADC(ok) percent=46.62%(ok)
+I (48995) USOS_OBS: health=72(FAULT) faults=6 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (48998) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=196 err=0 | adc_raw=1909.00ADC(ok) percent=46.62%(ok)
+I (50005) USOS_OBS: health=72(FAULT) faults=6 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (50008) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=200 err=0 | adc_raw=1909.00ADC(ok) percent=46.62%(ok)
+I (51015) USOS_OBS: health=72(FAULT) faults=6 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (51018) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=204 err=0 | adc_raw=1909.00ADC(ok) percent=46.62%(ok)
+I (52025) USOS_OBS: health=72(FAULT) faults=6 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (52028) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=208 err=0 | adc_raw=1909.00ADC(ok) percent=46.62%(ok)
+I (53035) USOS_OBS: health=72(FAULT) faults=6 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (53038) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=212 err=0 | adc_raw=1909.00ADC(ok) percent=46.62%(ok)
+I (53444) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=HIGH_ACTIVITY reason=DEGRADED_HEALTH
+I (54045) USOS_OBS: health=97(FAULT) faults=6 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (54048) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=216 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (54454) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (54854) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=DIAGNOSTIC reason=DEGRADED_HEALTH
+I (55055) USOS_OBS: health=77(FAULT) faults=7 | tasks=7 cpu=1.0% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (55058) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=220 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (56065) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (56068) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=224 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (57075) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (57078) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=228 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (58085) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (58088) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=232 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (59095) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (59098) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=236 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (60105) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (60108) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=240 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (61115) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (61118) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=244 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (62125) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (62128) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=248 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (63135) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (63138) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=252 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (64145) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (64148) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=256 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (65155) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (65158) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=260 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (66165) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (66168) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=264 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (67175) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (67178) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=268 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (68185) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (68188) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=272 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (69195) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (69198) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=276 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (70205) USOS_OBS: health=72(FAULT) faults=7 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (70208) USOS_SENS: pot_main[POTENTIOMETER] state=DEGRADED reads=280 err=0 | adc_raw=773.00ADC(ok) percent=18.88%(ok)
+I (71014) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=HIGH_ACTIVITY reason=DEGRADED_HEALTH
+I (71215) USOS_OBS: health=97(FAULT) faults=7 | tasks=7 cpu=0.9% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (71218) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=284 err=0 | adc_raw=1153.00ADC(ok) percent=28.16%(ok)
+I (72224) USOS_ADAPT: sensor=pot_main old=200ms new=200ms mode=NORMAL reason=STABLE_SIGNAL
+I (72227) USOS_OBS: health=92(FAULT) faults=7 | tasks=7 cpu=0.8% heap=250760B | ram=16164B q=2/2/16 drops=0 hwm=1652B
+I (72233) USOS_SENS: pot_main[POTENTIOMETER] state=HEALTHY reads=288 err=0 | adc_raw=1441.00ADC(ok) percent=35.19%(ok)
