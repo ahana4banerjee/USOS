@@ -139,7 +139,7 @@ menu "USOS (Universal Sensor Operating System)"
 
         config USOS_TEL_JSON_BUF_SIZE
             int "Static JSON serialization buffer size (bytes)"
-            default 1536
+            default 4096
             range 512 4096
 
         config USOS_TEL_PUBLISH_PERIOD_MS
