@@ -80,8 +80,25 @@ flowchart LR
 | **Stage 12** | Individual Sensor Wokwi Verification | `12` zero-code Wokwi examples + [Manual Verification Guide](docs/testing/Stage12_Manual_Wokwi_Verification_Guide.md) (`BMP280` HW/custom-chip; `DS18B20` & `HX711` deferred) | **Wokwi Verified (`12/12`)** |
 | **Stages 13–14** *(Phase 1 Ext.)* | 16-Sensor Scalability & Component Packaging | Architecture finalized in `ADR-003` & `ADR-004` | **Planned (Stage 13 Next)** |
 
-**Supported & Planned Sensor Catalogue:**
-- **Bundled in `drivers/` (`15/15` Implemented & ESP-IDF Built):** `DHT22`, `HC-SR04`, `LDR`, `BMP180`, `NTC Thermistor`, `MPU6050`, `PIR HC-SR501`, `MQ-2`, `MFRC522`, `Potentiometer`, `Analog Joystick`, `Pushbutton` *(12/12 Wokwi Verified)*; `BMP280` *(ESP-IDF built; physical HW / custom-chip pending)*; `DS18B20`, `HX711` *(ESP-IDF built; Stage 12 Wokwi verification deferred)*.
+### Supported Sensors & Properties (`drivers/`, `15/15` Bundled)
+
+| # | Sensor | Category / Type | Interface / Bus | Channels & Quantities | Default Pins / Address & Properties | Verification Status |
+|---|---|---|---|---|---|---|
+| 1 | **DHT22** | Environmental (Temp & Humidity) | GPIO (Single-Wire) | `2` (`temperature` °C, `humidity` %) | `GPIO 4` (`SDA`), internal pull-up; `min_rate ≥ 2000 ms`, Adaptive, range `-40..80 °C` | **Wokwi Verified** |
+| 2 | **BMP180** | Environmental (Pressure & Temp) | I2C | `2` (`pressure` hPa, `temperature` °C) | `I2C0` (`SDA=21, SCL=22`), addr `0x77`, `400 kHz`; Adaptive, range `300..1100 hPa` | **Wokwi Verified** |
+| 3 | **BMP280** | Environmental (Pressure) | I2C | `1` (`pressure` hPa) | `I2C0` (`SDA=21, SCL=22`), addr `0x76`; Adaptive, range `300..1100 hPa` | **ESP-IDF Built** *(No native Wokwi part; HW pending)* |
+| 4 | **NTC Thermistor** | Environmental (Temperature) | ADC | `1` (`temperature` °C) | `GPIO 35` (`ADC1_CH7`), Beta `3950 K`, 10k divider; Adaptive, range `-55..150 °C` | **Wokwi Verified** |
+| 5 | **DS18B20** | Environmental (Temperature) | 1-Wire | `1` (`temperature` °C) | `1-Wire` GPIO + `4.7 kΩ` pull-up, CRC-8; Adaptive, range `-55..125 °C` | **ESP-IDF Built** *(Stage 12 Wokwi deferred)* |
+| 6 | **HC-SR04** | Distance / Proximity | GPIO (Pulse/Echo) | `1` (`distance` cm) | `TRIG=GPIO 5`, `ECHO=GPIO 18`; `10 µs` trigger, Fixed `500 ms`, range `2..400 cm` | **Wokwi Verified** |
+| 7 | **PIR HC-SR501** | Distance / Proximity (Motion) | GPIO (Digital) | `1` (`motion` bool) | `GPIO 13` (`OUT`); `2000 ms` warmup, Fixed `500 ms`, range `0..1` | **Wokwi Verified** |
+| 8 | **LDR** | Light / Optical | ADC | `1` (`adc_raw` ADC) | `GPIO 34` (`ADC1_CH6`, `12-bit`); Adaptive, range `0..4095` | **Wokwi Verified** |
+| 9 | **MPU6050** | Motion / Inertial (IMU) | I2C | `7` (`accel_x/y/z` m/s², `gyro_x/y/z` °/s, `temp` °C) | `I2C0` (`SDA=21, SCL=22`), addr `0x68`; Fixed `200 ms`, range `±160` | **Wokwi Verified** |
+| 10 | **MQ-2** | Gas / Air Quality | ADC | `2` (`adc_raw` ADC, `voltage` V) | `GPIO 33` (`ADC1_CH5`, `12-bit`); Adaptive, range `0..4095` | **Wokwi Verified** |
+| 11 | **HX711** | Load / Force | GPIO (2-Wire Bitbang) | `1` (`raw_counts` 24-bit) | `DT` + `SCK` GPIO (`24-bit` signed); range `-8388608..8388607` | **ESP-IDF Built** *(Stage 12 Wokwi deferred)* |
+| 12 | **MFRC522** | Identification (RFID) | SPI | `2` (`card_present` bool, `uid` int32) | `SPI2` (`CS=5, SCK=18, MISO=19, MOSI=23, RST=22`); Fixed `500 ms` | **Wokwi Verified** |
+| 13 | **Potentiometer** | General I/O (Analog) | ADC | `2` (`adc_raw` ADC, `percent` %) | `GPIO 32` (`ADC1_CH4`, `12-bit`); Adaptive, range `0..4095` | **Wokwi Verified** |
+| 14 | **Analog Joystick** | General I/O (2-Axis + Button) | ADC + GPIO | `3` (`x_axis` ADC, `y_axis` ADC, `button` bool) | `VERT=GPIO 32`, `HORZ=GPIO 33`, `SEL=GPIO 25` (pull-up); Fixed `200 ms` | **Wokwi Verified** |
+| 15 | **Pushbutton** | General I/O (Digital) | GPIO (Digital) | `1` (`pressed` bool) | `GPIO 26` (active-low internal pull-up, `20 ms` debounce); Fixed `100 ms` | **Wokwi Verified** |
 
 > **Hardware Note:** All runtime validations above were performed using **Wokwi's virtual ESP32 and virtual sensors** (`Physical Hardware Validation Pending`).
 
