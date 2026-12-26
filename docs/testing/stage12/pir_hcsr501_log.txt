@@ -1,0 +1,111 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+I (355) cpu_start: Multicore app
+I (179) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (180) cpu_start: Pro cpu start user code
+I (180) cpu_start: cpu freq: 160000000 Hz
+I (181) app_init: Application information:
+I (185) app_init: Project name:     usos_stage12_pir
+I (190) app_init: App version:      99a298f-dirty
+I (194) app_init: Compile time:     Dec 26 2026 12:12:44
+I (199) app_init: ELF file SHA256:  ce1c5eb25...
+I (204) app_init: ESP-IDF:          v5.5.6
+I (207) efuse_init: Min chip rev:     v0.0
+I (211) efuse_init: Max chip rev:     v3.99 
+I (215) efuse_init: Chip rev:         v3.0
+I (220) heap_init: Initializing. RAM available for dynamic allocation:
+I (225) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (231) heap_init: At 3FFBFF68 len 00020098 (128 KiB): DRAM
+I (236) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (241) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (247) heap_init: At 4008D3AC len 00012C54 (75 KiB): IRAM
+I (253) spi_flash: detected chip: gd
+I (255) spi_flash: flash io: dio
+I (260) main_task: Started on CPU0
+I (260) main_task: Calling app_main()
+I (458) USOS_FLT: comp=255 fault=WATCHDOG sev=3 ctx=4294967294
+I (462) USOS_OBS: health=97(FAULT) faults=1 | tasks=6 cpu=255.0% heap=251132B | ram=16164B q=1/1/16 drops=0 hwm=2196B
+I (471) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=1 err=0 | motion=1.00bool(ok)
+I (479) USOS_TEL: Wi-Fi SSID empty; telemetry running in offline queue mode
+I (486) USOS: Initialized (1 sensors registered)
+I (490) USOS_PAL: mcu=ESP32 rev=300 cores=2 board=ESP32_DEVKIT_V1 validated=1 caps=0x5fff
+I (1472) USOS_OBS: health=97(FAULT) faults=1 | tasks=7 cpu=2.2% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (1474) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=2 err=0 | motion=0.00bool(ok)
+I (2481) USOS_OBS: health=97(FAULT) faults=1 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (2484) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=4 err=0 | motion=0.00bool(ok)
+I (3492) USOS_OBS: health=92(FAULT) faults=1 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (3494) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=5 err=0 | motion=0.00bool(ok)
+I (3501) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (4502) USOS_OBS: health=82(FAULT) faults=2 | tasks=7 cpu=0.9% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (4504) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=7 err=0 | motion=0.00bool(ok)
+I (5512) USOS_OBS: health=97(FAULT) faults=2 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (5514) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=9 err=0 | motion=1.00bool(ok)
+I (6522) USOS_OBS: health=97(FAULT) faults=2 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (6524) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=10 err=0 | motion=1.00bool(ok)
+I (7532) USOS_OBS: health=92(FAULT) faults=2 | tasks=7 cpu=0.7% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (7534) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=12 err=0 | motion=1.00bool(ok)
+I (7740) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (8542) USOS_OBS: health=82(FAULT) faults=3 | tasks=7 cpu=0.7% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (8544) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=14 err=0 | motion=1.00bool(ok)
+I (9552) USOS_OBS: health=77(FAULT) faults=3 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (9554) USOS_SENS: pir_main[PIR_HCSR501] state=DEGRADED reads=15 err=0 | motion=1.00bool(ok)
+I (10562) USOS_OBS: health=97(FAULT) faults=3 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (10564) USOS_SENS: pir_main[PIR_HCSR501] state=DEGRADED reads=17 err=0 | motion=0.00bool(ok)
+I (11572) USOS_OBS: health=97(FAULT) faults=3 | tasks=7 cpu=0.7% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (11574) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=19 err=0 | motion=0.00bool(ok)
+I (12582) USOS_OBS: health=92(FAULT) faults=3 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (12584) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=20 err=0 | motion=0.00bool(ok)
+I (12591) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (13592) USOS_OBS: health=82(FAULT) faults=4 | tasks=7 cpu=0.9% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (13594) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=22 err=0 | motion=0.00bool(ok)
+I (14602) USOS_OBS: health=97(FAULT) faults=4 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (14604) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=24 err=0 | motion=1.00bool(ok)
+I (15612) USOS_OBS: health=97(FAULT) faults=4 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (15614) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=25 err=0 | motion=1.00bool(ok)
+I (16220) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (16622) USOS_OBS: health=87(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (16624) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=27 err=0 | motion=1.00bool(ok)
+I (17632) USOS_OBS: health=77(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (17634) USOS_SENS: pir_main[PIR_HCSR501] state=DEGRADED reads=29 err=0 | motion=1.00bool(ok)
+I (18642) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (18644) USOS_SENS: pir_main[PIR_HCSR501] state=DEGRADED reads=30 err=0 | motion=1.00bool(ok)
+I (19652) USOS_OBS: health=97(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (19654) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=32 err=0 | motion=0.00bool(ok)
+I (20662) USOS_OBS: health=92(FAULT) faults=5 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (20664) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=34 err=0 | motion=0.00bool(ok)
+I (21672) USOS_OBS: health=97(FAULT) faults=5 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (21674) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=35 err=0 | motion=1.00bool(ok)
+I (22682) USOS_OBS: health=97(FAULT) faults=5 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (22684) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=37 err=0 | motion=1.00bool(ok)
+I (23490) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (23692) USOS_OBS: health=87(FAULT) faults=6 | tasks=7 cpu=0.7% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (23694) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=39 err=0 | motion=1.00bool(ok)
+I (24702) USOS_OBS: health=82(FAULT) faults=6 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (24704) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=40 err=0 | motion=1.00bool(ok)
+I (25712) USOS_OBS: health=72(FAULT) faults=6 | tasks=7 cpu=0.7% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (25714) USOS_SENS: pir_main[PIR_HCSR501] state=DEGRADED reads=42 err=0 | motion=1.00bool(ok)
+I (26722) USOS_OBS: health=97(FAULT) faults=6 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (26724) USOS_SENS: pir_main[PIR_HCSR501] state=DEGRADED reads=44 err=0 | motion=0.00bool(ok)
+I (27732) USOS_OBS: health=97(FAULT) faults=6 | tasks=7 cpu=0.7% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (27734) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=45 err=0 | motion=0.00bool(ok)
+I (28742) USOS_OBS: health=92(FAULT) faults=6 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (28744) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=47 err=0 | motion=0.00bool(ok)
+I (28950) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (29752) USOS_OBS: health=82(FAULT) faults=7 | tasks=7 cpu=0.7% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (29754) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=49 err=0 | motion=0.00bool(ok)
+I (30762) USOS_OBS: health=97(FAULT) faults=7 | tasks=7 cpu=0.6% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (30764) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=50 err=0 | motion=1.00bool(ok)
+I (31772) USOS_OBS: health=97(FAULT) faults=7 | tasks=7 cpu=0.7% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (31774) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=52 err=0 | motion=1.00bool(ok)
+I (32580) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (32782) USOS_OBS: health=87(FAULT) faults=8 | tasks=7 cpu=0.7% heap=250904B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (32784) USOS_SENS: pir_main[PIR_HCSR501] state=HEALTHY reads=54 err=0 | motion=1.00bool(ok)
