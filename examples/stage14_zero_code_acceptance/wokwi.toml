@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "build/usos_stage14_zero_code_acceptance.bin"
+elf = "build/usos_stage14_zero_code_acceptance.elf"
