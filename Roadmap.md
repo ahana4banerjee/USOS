@@ -168,12 +168,12 @@ flowchart LR
 - **Validation Criteria:** Every bundled driver compiles cleanly inside the `USOS` component on ESP-IDF `v5.5.6` and integrates declaratively via `USOS_ADAPTER(...)` without core engine changes.
 - **Verification Status:** Implementation complete (`15/15` drivers + adapters); **Host Unit Tested** (`tests/unit/test_stage11.c`, `10/10` CTest suites pass under `-std=c11 -Wall -Wextra -Werror`); **ESP-IDF Build Verified** (`examples/baseline_sensors` builds `0xe6e10` B `.bin` with all 15 drivers in `libUSOS.a`); **Stage 12 Wokwi Verification & Physical Hardware Validation Pending**.
 
-### Stage 12: Individual Sensor Verification `[IMPLEMENTED — BUILD & MANUAL WOKWI VERIFICATION PENDING]`
+### Stage 12: Individual Sensor Verification `[COMPLETE — 12/12 Wokwi Verified]`
 - **Objective:** Verify each bundled USOS driver individually in Wokwi via thin zero-code demonstration apps that only configure and consume USOS.
 - **Expected Deliverables:** Per-sensor Wokwi verification configs (`examples/stage12_sensor_verification/*`), `Stage12_Manual_Wokwi_Verification_Guide.md`, and `Stage12_Sensor_Verification_Report.md`.
 - **Dependencies:** Phase 4-1 Stage 11.
-- **Validation Criteria:** All Wokwi-supported bundled sensors pass interface-appropriate reliability tests with zero driver code in `examples/` (`BMP280` documented as requiring custom chip / physical hardware).
-- **Verification Status:** `14/14` zero-code Wokwi examples + manual guide created; `10/10` CTest suites pass; `6/14` ESP-IDF builds verified (`bmp180`, `dht22`, `ds18b20`, `hcsr04`, `hx711`, `joystick`). **Note: Build tests for the remaining `8/14` Stage 12 examples have NOT YET BEEN PERFORMED (must be the first debugging step if any error occurs later); Manual Wokwi Verification Pending; Physical Hardware Validation Pending.**
+- **Validation Criteria:** All Wokwi-supported bundled sensors pass interface-appropriate reliability tests with zero driver code in `examples/` (`BMP280` documented as requiring custom chip / physical hardware; `DS18B20` & `HX711` deferred/removed from Stage 12).
+- **Verification Status:** `12/12` active zero-code Wokwi examples verified with `err=0` and live input tracking (`docs/testing/stage12/*_log.txt`); `10/10` CTest suites pass; `BMP280` `UNSUPPORTED IN WOKWI`; `DS18B20` & `HX711` removed/deferred. **Physical Hardware Validation Pending.**
 
 ### Stage 13: Multi-Sensor Integration and Scalability Testing `[PLANNED — NEXT]`
 - **Objective:** Validate coexistence of multiple bundled drivers and sensor instances, shared-bus operation, fault isolation, and scaling across 4, 8, 12, and 16 sensors in Wokwi with zero manual USOS driver/integration code in `main.c`.

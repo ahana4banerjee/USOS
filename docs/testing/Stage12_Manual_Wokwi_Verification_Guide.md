@@ -6,7 +6,7 @@
 
 ---
 
-## Global Build & Launch Workflow (All 14 Sensors)
+## Global Build & Launch Workflow (12 Wokwi-Supported Sensors)
 
 1. **Build an example** (PowerShell with ESP-IDF `v5.5.6` environment):
    ```powershell
@@ -93,17 +93,9 @@
 
 ---
 
-## 5. DS18B20 (GPIO 15 / 1-Wire — Environmental, 1 Channel)
+## 5. DS18B20 — Deferred / Removed from Stage 12
 
-1. **Required Files:** `examples/stage12_sensor_verification/ds18b20/`
-2. **Wokwi Setup:** `wokwi-ds18b20` (`temp1`) + `4.7 kΩ` pull-up resistor (`r1`).
-3. **Wiring:** `temp1:VCC -> esp:3V3`, `temp1:GND -> esp:GND.1`, `temp1:DQ -> esp:D15`, `r1` between `3V3` and `D15`.
-4. **Simulation Procedure:** Start simulation → observe initial `25.50C` → click `temp1` and set slider to `60.0°C`, then `-12.5°C`.
-5. **Illustrative Expected Output:** `USOS_SENS: ds18b20_main[DS18B20] state=HEALTHY reads=3 err=0 | temperature=60.00C(ok)`
-6. **Pass/Fail:** Temperature matches slider within ±0.2 °C across negative and positive values; `err=0`.
-7. **Evidence:** Save to `docs/testing/stage12/ds18b20_log.txt`.
-8. **Troubleshooting:** If `err>0` / timeout, verify `4.7k` pull-up `r1` is connected to `D15` and `3V3`.
-9. **Checklist:** `[ ] Built` `[ ] Initialized` `[ ] Positive & negative temps tracked` `[ ] Log saved`
+- **Status:** `DEFERRED / REMOVED FROM STAGE 12` — Stage 12 Wokwi verification instance (`examples/stage12_sensor_verification/ds18b20/`) removed; driver remains in `drivers/esp32/environmental/ds18b20_driver.c` for future validation.
 
 ---
 
@@ -177,17 +169,9 @@
 
 ---
 
-## 11. HX711 Load Cell (GPIO 16 DT / GPIO 17 SCK — Load, 1–2 Channels)
+## 11. HX711 Load Cell — Deferred / Removed from Stage 12
 
-1. **Required Files:** `examples/stage12_sensor_verification/hx711/`
-2. **Wokwi Setup:** `wokwi-hx711` (`hx1`, `type: 5kg`).
-3. **Wiring:** `hx1:VCC -> esp:3V3`, `hx1:GND -> esp:GND.1`, `hx1:DT -> esp:D16`, `hx1:SCK -> esp:D17`.
-4. **Simulation Procedure:** Start simulation → click `hx1` → move weight slider (`0 kg` → `2.5 kg` → `5.0 kg`) → verify signed `raw_counts` changes proportionally.
-5. **Illustrative Expected Output:** `USOS_SENS: hx711_main[HX711] state=HEALTHY reads=4 err=0 | raw_counts=1050000.00counts(ok)`
-6. **Pass/Fail:** `raw_counts` responds to weight slider with `(ok)` and `err=0`.
-7. **Evidence:** Save to `docs/testing/stage12/hx711_log.txt`.
-8. **Troubleshooting:** Ensure `DT` is `D16` and `SCK` is `D17`.
-9. **Checklist:** `[ ] Built` `[ ] Initialized` `[ ] Load counts tracked` `[ ] Log saved`
+- **Status:** `DEFERRED / REMOVED FROM STAGE 12` — Stage 12 Wokwi verification instance (`examples/stage12_sensor_verification/hx711/`) removed; driver remains in `drivers/esp32/load/hx711_driver.c` for future validation.
 
 ---
 

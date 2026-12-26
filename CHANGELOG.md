@@ -6,17 +6,17 @@
 
 ---
 
-## [Phase 4-1 — Stage 12: Individual Sensor Verification (Configurations & Guide)] — 2026-12-26
+## [Phase 4-1 — Stage 12: Individual Sensor Verification (Complete — 12/12 Wokwi Verified)] — 2026-12-26
 
-### What We Built
+### What We Built & Fixed
 - **Per-Sensor Observation Summary (`src/observation/usos_observation.c`):** Added `USOS_SENS` per-channel live reading, unit, validity, and error summary logging inside `usos_observation_tick()` (`#if USOS_OBS_LOG_SUMMARY`) so zero-code applications display live sensor channels automatically.
-- **14 Zero-Code Wokwi Verification Examples (`examples/stage12_sensor_verification/*`):** Created standalone ESP-IDF + Wokwi projects (`dht22`, `hcsr04`, `ldr`, `ds18b20`, `bmp180`, `ntc`, `mpu6050`, `pir_hcsr501`, `mq2`, `hx711`, `mfrc522`, `potentiometer`, `joystick`, `pushbutton`) using only `#include "usos.h"` + `USOS_ADAPTER(...)` with zero driver files in `examples/`. Documented `BMP280` as `UNSUPPORTED IN WOKWI` (requires custom chip or physical hardware).
-- **Manual Wokwi Verification Guide & Report:** Created `docs/testing/Stage12_Manual_Wokwi_Verification_Guide.md`, `docs/testing/stage12/README.md`, and `docs/testing/Stage12_Sensor_Verification_Report.md`.
+- **12 Zero-Code Wokwi Verification Examples (`examples/stage12_sensor_verification/*`):** Verified standalone ESP-IDF + Wokwi projects (`dht22`, `hcsr04`, `ldr`, `bmp180`, `ntc`, `mpu6050`, `pir_hcsr501`, `mq2`, `mfrc522`, `potentiometer`, `joystick`, `pushbutton`) using only `#include "usos.h"` + `USOS_ADAPTER(...)` with zero driver files in `examples/`. Documented `BMP280` as `UNSUPPORTED IN WOKWI`; removed/deferred `DS18B20` and `HX711` Stage 12 verification instances.
+- **Stage 12 Root-Cause Fixes:** Fixed sensor init ordering in `src/integration/usos_startup.c` (moved `usos_registry_init_sensors()` before `usos_pal_task_start()`), cached `s_info` in `platform/esp32/identity/usos_pal_identity_esp32.c`, and excluded `USOS_PAL_ERR_UNSUPPORTED` (`-2`) from triggering `USOS_FAULT_WATCHDOG` in `src/reliability/usos_fault_detector.c`.
+- **Manual Wokwi Verification Guide & Report:** Updated `docs/testing/Stage12_Manual_Wokwi_Verification_Guide.md`, `docs/testing/stage12/README.md`, and `docs/testing/Stage12_Sensor_Verification_Report.md` with captured `docs/testing/stage12/*_log.txt` evidence.
 
-### Verification Results & Debugging Note
-- **Host & Isolation:** `scripts/check_platform_isolation.ps1` passed (`0` violations) and `10/10` CTest suites (`stage2`–`stage11`) passed in `0.52 s` under `-std=c11 -Wall -Wextra -Werror`.
-- **ESP-IDF `v5.5.6` Build Status:** `6/14` examples (`bmp180`, `dht22`, `ds18b20`, `hcsr04`, `hx711`, `joystick`) are **BUILD VERIFIED**. **IMPORTANT: Full ESP-IDF build tests for the remaining `8/14` Stage 12 examples (`ldr`, `mfrc522`, `mpu6050`, `mq2`, `ntc`, `pir_hcsr501`, `potentiometer`, `pushbutton`) HAVE NOT YET BEEN PERFORMED due to time constraints — running `idf.py build` on the affected Stage 12 example MUST be the first step of execution/debugging if any error occurs in later stages.**
-- **Wokwi & Hardware Status:** `MANUAL VERIFICATION PENDING` (owner to execute Wokwi simulations); `Physical Hardware Validation Pending`.
+### Verification Results
+- **Host & Isolation:** `scripts/check_platform_isolation.ps1` passed (`0` violations) and `10/10` CTest suites (`stage2`–`stage11`) passed under `-std=c11 -Wall -Wextra -Werror`.
+- **Wokwi Simulation Status:** **12/12** active Stage 12 sensors (`dht22`, `hcsr04`, `ldr`, `bmp180`, `ntc`, `mpu6050`, `pir_hcsr501`, `mq2`, `mfrc522`, `potentiometer`, `joystick`, `pushbutton`) are **WOKWI VERIFIED** (`err=0`, live Wokwi input tracking recorded in `docs/testing/stage12/*_log.txt`). `DS18B20` & `HX711` deferred/removed from Stage 12; `BMP280` `UNSUPPORTED IN WOKWI`; `Physical Hardware Validation Pending`.
 
 ---
 

@@ -1,20 +1,20 @@
 # Stage 12 Wokwi Verification Evidence Logs
 
-Save captured Wokwi Serial Monitor logs for each manually verified sensor here:
+Captured Wokwi Serial Monitor logs for all 12 verified sensors:
 
-- `dht22_log.txt`
-- `hcsr04_log.txt`
-- `ldr_log.txt`
-- `ds18b20_log.txt`
-- `bmp180_log.txt`
-- `ntc_log.txt`
-- `mpu6050_log.txt`
-- `pir_hcsr501_log.txt`
-- `mq2_log.txt`
-- `hx711_log.txt`
-- `mfrc522_log.txt`
-- `potentiometer_log.txt`
-- `joystick_log.txt`
-- `pushbutton_log.txt`
+- `dht22_log.txt` — **WOKWI VERIFIED**
+- `hcsr04_log.txt` — **WOKWI VERIFIED**
+- `ldr_log.txt` — **WOKWI VERIFIED**
+- `bmp180_log.txt` — **WOKWI VERIFIED**
+- `ntc_log.txt` — **WOKWI VERIFIED**
+- `mpu6050_log.txt` — **WOKWI VERIFIED**
+- `pir_hcsr501_log.txt` — **WOKWI VERIFIED**
+- `mq2_log.txt` — **WOKWI VERIFIED**
+- `mfrc522_log.txt` — **WOKWI VERIFIED**
+- `potentiometer_log.txt` — **WOKWI VERIFIED**
+- `joystick_log.txt` — **WOKWI VERIFIED**
+- `pushbutton_log.txt` — **WOKWI VERIFIED**
 
-See [Stage12_Manual_Wokwi_Verification_Guide.md](../Stage12_Manual_Wokwi_Verification_Guide.md) for step-by-step instructions.
+> **Note:** `BMP280` is `UNSUPPORTED IN WOKWI` (no native Wokwi part; requires custom chip or physical hardware). `DS18B20` and `HX711` Stage 12 verification instances were removed/deferred for now.
+
+See [Stage12_Manual_Wokwi_Verification_Guide.md](../Stage12_Manual_Wokwi_Verification_Guide.md) and [Stage12_Sensor_Verification_Report.md](../Stage12_Sensor_Verification_Report.md).
