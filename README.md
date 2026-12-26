@@ -78,7 +78,7 @@ flowchart LR
 | **Stage 10** | Platform Abstraction Layer & ESP32 Identity | `usos_pal_platform.h`, `usos_pal_telemetry.h`, `platform/esp32/*`, `0` platform includes in `src/`; `9/9` CTest (`1.02 s`), `0xe6cc0` B `.bin` | Host Tested (`test_stage10`) + ESP-IDF Build Verified |
 | **Stage 11** | 15-Sensor USOS Driver & Adapter Library | `15/15` drivers in `drivers/esp32/` + `drivers/adapters/`, `10/10` CTest (`1.17 s`), `0xe6e10` B `.bin` | Host Tested (`test_stage11`) + ESP-IDF Build Verified |
 | **Stage 12** | Individual Sensor Wokwi Verification | `12` zero-code Wokwi examples + [Manual Verification Guide](docs/testing/Stage12_Manual_Wokwi_Verification_Guide.md) (`BMP280` HW/custom-chip; `DS18B20` & `HX711` deferred) | **Wokwi Verified (`12/12`)** |
-| **Stage 13** | Multi-Sensor & 16-Sensor Scalability | `6` zero-code Wokwi configs (`A–F`) + [Benchmark Report](docs/testing/Stage13_Scalability_Benchmark_Report.md) (`224–247 KB` `.bin`, `11/11` CTest) | **Host Tested & Build Verified (`6/6`)** *(Manual Wokwi Pending)* |
+| **Stage 13** | Multi-Sensor & 16-Sensor Scalability | `6` zero-code Wokwi configs (`A–F`) + [Benchmark Report](docs/testing/Stage13_Scalability_Benchmark_Report.md) (`11/11` CTest, `6/6` ESP-IDF + Wokwi) | **Complete (`6/6` Validated)** |
 | **Stage 14** *(Phase 1 Ext.)* | Component Packaging & Phase 1 Freeze | External-app zero-code acceptance test & final doc freeze | **Planned (Next)** |
 
 ### Supported Sensors & Properties (`drivers/`, `15/15` Bundled)

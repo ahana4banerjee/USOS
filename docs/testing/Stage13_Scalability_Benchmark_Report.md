@@ -3,7 +3,7 @@
 **Stage:** Phase 4-1, Stage 13  
 **Date:** 2026-12-26  
 **Dependency:** Stage 12 (`12/12` Active Wokwi Sensors Verified)  
-**Status:** **HOST TESTED & ESP-IDF BUILD VERIFIED (`6/6` Configs)** · *Manual Wokwi Execution & Physical Hardware Validation Pending*
+**Status:** **COMPLETE (`6/6` Configs Host Tested, ESP-IDF Build Verified & Wokwi Validated)** · *Physical Hardware Validation Pending*
 
 ---
 
@@ -57,6 +57,6 @@ To capture Wokwi runtime logs for any configuration:
 
 ## 5. Known Limitations & Status
 
-- **Wokwi Runtime:** `Manual Wokwi Execution Pending` for Configurations A–F (all 6 `.bin`/`.elf` images built cleanly on ESP-IDF `v5.5.6`).
+- **Wokwi Runtime:** **VERIFIED (`6/6` Configurations A–F)** — ordered `[STAGE13-*]` snapshot logs, shared `I2C0`/`ADC1` coexistence, Config E fault isolation (`BMP280` → `ISOLATED`), and Config F `16`-sensor scaling verified.
 - **Physical Hardware:** `Physical Hardware Validation Pending` (deferred to Phase 2).
-- **Stage 13 Status:** **Host Tested (`11/11` CTest) & ESP-IDF Build Verified (`6/6` Configs)** — ready for **Stage 14 (Packaging & Phase 1 Freeze)**.
+- **Stage 13 Status:** **COMPLETE** (`11/11` CTest, `6/6` ESP-IDF `v5.5.6` builds, Wokwi validated) — ready for **Stage 14 (Packaging & Phase 1 Freeze)**.
