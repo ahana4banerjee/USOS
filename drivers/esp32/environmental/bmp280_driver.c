@@ -1,5 +1,6 @@
 #include "bmp280_driver.h"
 #include "sensor_driver_types.h"
+#include "usos_pal_hw.h"
 #include <stdbool.h>
 #include <stddef.h>
 
@@ -34,17 +35,15 @@ static bmp280_config_t s_cfg = {
     .clk_speed_hz = 100000U
 };
 
-static i2c_master_bus_handle_t s_bus = NULL;
-static i2c_master_dev_handle_t s_dev = NULL;
 static bmp280_calib_t s_cal;
 static bool s_initialized = false;
 
-static int map_esp_err(esp_err_t err)
+static int map_pal_err(int err)
 {
-    if (err == ESP_OK) {
+    if (err == USOS_PAL_OK) {
         return SENSOR_DRV_OK;
     }
-    if (err == ESP_ERR_TIMEOUT) {
+    if (err == USOS_PAL_ERR_TIMEOUT) {
         return SENSOR_DRV_ERR_TIMEOUT;
     }
     return SENSOR_DRV_ERR_COMM;
@@ -52,34 +51,17 @@ static int map_esp_err(esp_err_t err)
 
 static int reg_read(uint8_t reg, uint8_t *buf, size_t len)
 {
-    if (s_dev == NULL) {
-        return SENSOR_DRV_ERR_COMM;
-    }
-    esp_err_t err = i2c_master_transmit_receive(s_dev, &reg, 1U, buf, len, BMP280_I2C_TIMEOUT_MS);
-    return map_esp_err(err);
+    int rc = usos_pal_i2c_tx_rx((uint8_t)s_cfg.i2c_port, s_cfg.dev_addr,
+                                &reg, 1U, buf, len, BMP280_I2C_TIMEOUT_MS);
+    return map_pal_err(rc);
 }
 
 static int reg_write(uint8_t reg, uint8_t val)
 {
-    if (s_dev == NULL) {
-        return SENSOR_DRV_ERR_COMM;
-    }
     uint8_t pkt[2] = { reg, val };
-    esp_err_t err = i2c_master_transmit(s_dev, pkt, sizeof(pkt), BMP280_I2C_TIMEOUT_MS);
-    return map_esp_err(err);
-}
-
-static void deinit_handles(void)
-{
-    if (s_dev != NULL) {
-        i2c_master_bus_rm_device(s_dev);
-        s_dev = NULL;
-    }
-    if (s_bus != NULL) {
-        i2c_del_master_bus(s_bus);
-        s_bus = NULL;
-    }
-    s_initialized = false;
+    int rc = usos_pal_i2c_tx((uint8_t)s_cfg.i2c_port, s_cfg.dev_addr,
+                             pkt, sizeof(pkt), BMP280_I2C_TIMEOUT_MS);
+    return map_pal_err(rc);
 }
 
 static uint16_t u16_le(const uint8_t *b)
@@ -98,31 +80,10 @@ int bmp280_driver_init(const bmp280_config_t *cfg)
         s_cfg = *cfg;
     }
 
-    if (s_bus == NULL) {
-        i2c_master_bus_config_t bus_cfg = {
-            .i2c_port = s_cfg.i2c_port,
-            .sda_io_num = s_cfg.sda_gpio,
-            .scl_io_num = s_cfg.scl_gpio,
-            .clk_source = I2C_CLK_SRC_DEFAULT,
-            .glitch_ignore_cnt = 7U,
-            .flags.enable_internal_pullup = true
-        };
-        if (i2c_new_master_bus(&bus_cfg, &s_bus) != ESP_OK) {
-            s_initialized = false;
-            return SENSOR_DRV_ERR_COMM;
-        }
-    }
-
-    if (s_dev == NULL) {
-        i2c_device_config_t dev_cfg = {
-            .dev_addr_length = I2C_ADDR_BIT_LEN_7,
-            .device_address = s_cfg.dev_addr,
-            .scl_speed_hz = s_cfg.clk_speed_hz
-        };
-        if (i2c_master_bus_add_device(s_bus, &dev_cfg, &s_dev) != ESP_OK) {
-            deinit_handles();
-            return SENSOR_DRV_ERR_COMM;
-        }
+    if (usos_pal_i2c_init((uint8_t)s_cfg.i2c_port, (uint16_t)s_cfg.sda_gpio,
+                          (uint16_t)s_cfg.scl_gpio, s_cfg.clk_speed_hz) != USOS_PAL_OK) {
+        s_initialized = false;
+        return SENSOR_DRV_ERR_COMM;
     }
 
     uint8_t chip_id = 0U;
@@ -168,9 +129,6 @@ int bmp280_driver_init(const bmp280_config_t *cfg)
 
 int bmp280_driver_reinit(void)
 {
-    if (s_bus != NULL) {
-        (void)i2c_master_bus_reset(s_bus);
-    }
     s_initialized = false;
     return bmp280_driver_init(NULL);
 }
