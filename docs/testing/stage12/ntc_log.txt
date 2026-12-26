@@ -1,0 +1,245 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+I (360) cpu_start: Multicore app
+I (182) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (182) cpu_start: Pro cpu start user code
+I (183) cpu_start: cpu freq: 160000000 Hz
+I (184) app_init: Application information:
+I (188) app_init: Project name:     usos_stage12_ntc
+I (192) app_init: App version:      99a298f-dirty
+I (197) app_init: Compile time:     Dec 26 2026 12:44:26
+I (202) app_init: ELF file SHA256:  2cde57592...
+I (206) app_init: ESP-IDF:          v5.5.6
+I (210) efuse_init: Min chip rev:     v0.0
+I (214) efuse_init: Max chip rev:     v3.99 
+I (218) efuse_init: Chip rev:         v3.0
+I (222) heap_init: Initializing. RAM available for dynamic allocation:
+I (228) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (233) heap_init: At 3FFC0010 len 0001FFF0 (127 KiB): DRAM
+I (238) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (244) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (249) heap_init: At 4008D3AC len 00012C54 (75 KiB): IRAM
+I (256) spi_flash: detected chip: gd
+I (258) spi_flash: flash io: dio
+I (262) main_task: Started on CPU0
+I (262) main_task: Calling app_main()
+I (463) USOS_FLT: comp=255 fault=WATCHDOG sev=3 ctx=4294967294
+I (467) USOS_OBS: health=97(FAULT) faults=1 | tasks=6 cpu=255.0% heap=250716B | ram=16164B q=1/1/16 drops=0 hwm=2196B
+I (476) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=1 err=0 | temperature=0.94C(ok)
+I (485) USOS_TEL: Wi-Fi SSID empty; telemetry running in offline queue mode
+I (491) USOS: Initialized (1 sensors registered)
+I (495) USOS_PAL: mcu=ESP32 rev=300 cores=2 board=ESP32_DEVKIT_V1 validated=1 caps=0x5fff
+I (1476) USOS_OBS: health=97(FAULT) faults=1 | tasks=7 cpu=2.2% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (1479) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=2 err=0 | temperature=24.00C(ok)
+I (2486) USOS_OBS: health=97(FAULT) faults=1 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (2489) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=4 err=0 | temperature=24.00C(ok)
+I (3496) USOS_OBS: health=92(FAULT) faults=1 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (3499) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=5 err=0 | temperature=24.00C(ok)
+I (3506) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (4505) USOS_ADAPT: sensor=ntc_main old=500ms new=625ms mode=STABLE reason=STABLE_SIGNAL
+I (4508) USOS_OBS: health=82(FAULT) faults=2 | tasks=7 cpu=0.9% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1668B
+I (4514) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=7 err=0 | temperature=24.00C(ok)
+I (5515) USOS_ADAPT: sensor=ntc_main old=625ms new=500ms mode=DIAGNOSTIC reason=DEGRADED_HEALTH
+I (5518) USOS_OBS: health=77(FAULT) faults=2 | tasks=7 cpu=1.0% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (5524) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=8 err=0 | temperature=24.00C(ok)
+I (6526) USOS_OBS: health=72(FAULT) faults=2 | tasks=7 cpu=1.0% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (6529) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=10 err=0 | temperature=24.00C(ok)
+I (6735) USOS_ADAPT: sensor=ntc_main old=500ms new=500ms mode=HIGH_ACTIVITY reason=DEGRADED_HEALTH
+I (7536) USOS_OBS: health=97(FAULT) faults=2 | tasks=7 cpu=0.8% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (7539) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=12 err=0 | temperature=67.51C(ok)
+I (8545) USOS_ADAPT: sensor=ntc_main old=500ms new=500ms mode=NORMAL reason=STABLE_SIGNAL
+I (8548) USOS_OBS: health=97(FAULT) faults=2 | tasks=7 cpu=0.6% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (8554) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=13 err=0 | temperature=67.51C(ok)
+I (9155) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (9555) USOS_ADAPT: sensor=ntc_main old=500ms new=500ms mode=DIAGNOSTIC reason=RECENT_FAULTS
+I (9558) USOS_OBS: health=87(FAULT) faults=3 | tasks=7 cpu=1.1% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (9564) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=15 err=0 | temperature=67.51C(ok)
+I (10566) USOS_OBS: health=77(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (10569) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=17 err=0 | temperature=67.51C(ok)
+I (11576) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (11579) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=18 err=0 | temperature=67.51C(ok)
+I (12586) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (12589) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=20 err=0 | temperature=67.51C(ok)
+I (13596) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (13599) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=22 err=0 | temperature=67.51C(ok)
+I (14606) USOS_OBS: health=72(FAULT) faults=3 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (14609) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=23 err=0 | temperature=67.51C(ok)
+I (15215) USOS_ADAPT: sensor=ntc_main old=500ms new=500ms mode=HIGH_ACTIVITY reason=DEGRADED_HEALTH
+I (15616) USOS_OBS: health=97(FAULT) faults=3 | tasks=7 cpu=0.8% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (15619) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=25 err=0 | temperature=-1.00C(ok)
+I (16625) USOS_ADAPT: sensor=ntc_main old=500ms new=500ms mode=NORMAL reason=STABLE_SIGNAL
+I (16628) USOS_OBS: health=97(FAULT) faults=3 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (16634) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=27 err=0 | temperature=-1.70C(ok)
+I (17636) USOS_OBS: health=97(FAULT) faults=3 | tasks=7 cpu=1.0% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (17639) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=28 err=0 | temperature=-1.70C(ok)
+I (18245) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (18645) USOS_ADAPT: sensor=ntc_main old=500ms new=500ms mode=DIAGNOSTIC reason=RECENT_FAULTS
+I (18648) USOS_OBS: health=87(FAULT) faults=4 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (18654) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=30 err=0 | temperature=-1.70C(ok)
+I (19656) USOS_OBS: health=77(FAULT) faults=4 | tasks=7 cpu=1.0% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (19659) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=32 err=0 | temperature=-1.70C(ok)
+I (20666) USOS_OBS: health=72(FAULT) faults=4 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (20669) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=33 err=0 | temperature=-1.70C(ok)
+I (21676) USOS_OBS: health=72(FAULT) faults=4 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (21679) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=35 err=0 | temperature=-1.70C(ok)
+I (22686) USOS_OBS: health=72(FAULT) faults=4 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (22689) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=37 err=0 | temperature=-1.70C(ok)
+I (23696) USOS_OBS: health=72(FAULT) faults=4 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (23699) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=38 err=0 | temperature=-1.70C(ok)
+I (24706) USOS_OBS: health=72(FAULT) faults=4 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (24709) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=40 err=0 | temperature=-1.70C(ok)
+I (24915) USOS_ADAPT: sensor=ntc_main old=500ms new=500ms mode=HIGH_ACTIVITY reason=DEGRADED_HEALTH
+I (25716) USOS_OBS: health=97(FAULT) faults=4 | tasks=7 cpu=0.8% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (25719) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=42 err=0 | temperature=22.61C(ok)
+I (26725) USOS_ADAPT: sensor=ntc_main old=500ms new=500ms mode=NORMAL reason=STABLE_SIGNAL
+I (26728) USOS_OBS: health=97(FAULT) faults=4 | tasks=7 cpu=0.6% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (26734) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=43 err=0 | temperature=22.61C(ok)
+I (27736) USOS_OBS: health=92(FAULT) faults=4 | tasks=7 cpu=1.0% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (27739) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=45 err=0 | temperature=22.61C(ok)
+I (27945) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (28745) USOS_ADAPT: sensor=ntc_main old=500ms new=500ms mode=DIAGNOSTIC reason=RECENT_FAULTS
+I (28748) USOS_OBS: health=82(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (28754) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=47 err=0 | temperature=22.61C(ok)
+I (29756) USOS_OBS: health=77(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (29759) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=48 err=0 | temperature=22.61C(ok)
+I (30766) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (30769) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=50 err=0 | temperature=22.61C(ok)
+I (31776) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (31779) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=52 err=0 | temperature=22.61C(ok)
+I (32786) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (32789) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=53 err=0 | temperature=22.61C(ok)
+I (33796) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (33799) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=55 err=0 | temperature=22.61C(ok)
+I (34806) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (34809) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=57 err=0 | temperature=22.61C(ok)
+I (35816) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (35819) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=58 err=0 | temperature=22.61C(ok)
+I (36826) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (36829) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=60 err=0 | temperature=22.61C(ok)
+I (37836) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (37839) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=62 err=0 | temperature=22.61C(ok)
+I (38846) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (38849) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=63 err=0 | temperature=22.61C(ok)
+I (39856) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (39859) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=65 err=0 | temperature=22.61C(ok)
+I (40866) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (40869) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=67 err=0 | temperature=22.61C(ok)
+I (41876) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (41879) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=68 err=0 | temperature=22.61C(ok)
+I (42886) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (42889) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=70 err=0 | temperature=22.61C(ok)
+I (43896) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (43899) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=72 err=0 | temperature=22.61C(ok)
+I (44906) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (44909) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=73 err=0 | temperature=22.61C(ok)
+I (45916) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (45919) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=75 err=0 | temperature=22.61C(ok)
+I (46926) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (46929) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=77 err=0 | temperature=22.61C(ok)
+I (47936) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (47939) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=78 err=0 | temperature=22.61C(ok)
+I (48946) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (48949) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=80 err=0 | temperature=22.61C(ok)
+I (49956) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (49959) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=82 err=0 | temperature=22.61C(ok)
+I (50966) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (50969) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=83 err=0 | temperature=22.61C(ok)
+I (51976) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (51979) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=85 err=0 | temperature=22.61C(ok)
+I (52986) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (52989) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=87 err=0 | temperature=22.61C(ok)
+I (53996) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (53999) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=88 err=0 | temperature=22.61C(ok)
+I (55006) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (55009) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=90 err=0 | temperature=22.61C(ok)
+I (56016) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (56019) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=92 err=0 | temperature=22.61C(ok)
+I (57026) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (57029) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=93 err=0 | temperature=22.61C(ok)
+I (58036) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (58039) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=95 err=0 | temperature=22.61C(ok)
+I (59046) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (59049) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=97 err=0 | temperature=22.61C(ok)
+I (60056) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (60059) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=98 err=0 | temperature=22.61C(ok)
+I (61066) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (61069) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=100 err=0 | temperature=22.61C(ok)
+I (62076) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (62079) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=102 err=0 | temperature=22.61C(ok)
+I (63086) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (63089) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=103 err=0 | temperature=22.61C(ok)
+I (64096) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (64099) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=105 err=0 | temperature=22.61C(ok)
+I (65106) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (65109) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=107 err=0 | temperature=22.61C(ok)
+I (66116) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (66119) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=108 err=0 | temperature=22.61C(ok)
+I (67126) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (67129) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=110 err=0 | temperature=22.61C(ok)
+I (68136) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (68139) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=112 err=0 | temperature=22.61C(ok)
+I (69146) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (69149) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=113 err=0 | temperature=22.61C(ok)
+I (70156) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (70159) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=115 err=0 | temperature=22.61C(ok)
+I (71166) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (71169) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=117 err=0 | temperature=22.61C(ok)
+I (72176) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (72179) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=118 err=0 | temperature=22.61C(ok)
+I (73186) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (73189) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=120 err=0 | temperature=22.61C(ok)
+I (74196) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (74199) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=122 err=0 | temperature=22.61C(ok)
+I (75206) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (75209) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=123 err=0 | temperature=22.61C(ok)
+I (76216) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (76219) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=125 err=0 | temperature=22.61C(ok)
+I (77226) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (77229) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=127 err=0 | temperature=22.61C(ok)
+I (78236) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (78239) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=128 err=0 | temperature=22.61C(ok)
+I (79246) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (79249) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=130 err=0 | temperature=22.61C(ok)
+I (80256) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (80259) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=132 err=0 | temperature=22.61C(ok)
+I (81266) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (81269) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=133 err=0 | temperature=22.61C(ok)
+I (82276) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (82279) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=135 err=0 | temperature=22.61C(ok)
+I (83286) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (83289) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=137 err=0 | temperature=22.61C(ok)
+I (84296) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (84299) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=138 err=0 | temperature=22.61C(ok)
+I (85306) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (85309) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=140 err=0 | temperature=22.61C(ok)
+I (86316) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (86319) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=142 err=0 | temperature=22.61C(ok)
+I (87326) USOS_OBS: health=72(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (87329) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=143 err=0 | temperature=22.61C(ok)
+I (87935) USOS_ADAPT: sensor=ntc_main old=500ms new=500ms mode=HIGH_ACTIVITY reason=DEGRADED_HEALTH
+I (88336) USOS_OBS: health=97(FAULT) faults=5 | tasks=7 cpu=0.8% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (88339) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=145 err=0 | temperature=30.71C(ok)
+I (89345) USOS_ADAPT: sensor=ntc_main old=500ms new=500ms mode=NORMAL reason=STABLE_SIGNAL
+I (89348) USOS_OBS: health=97(FAULT) faults=5 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (89354) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=147 err=0 | temperature=35.79C(ok)
+I (90356) USOS_OBS: health=97(FAULT) faults=5 | tasks=7 cpu=1.0% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (90359) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=148 err=0 | temperature=35.79C(ok)
+I (90965) USOS_FLT: comp=0 fault=STUCK_VALUE sev=1 ctx=4
+I (91365) USOS_ADAPT: sensor=ntc_main old=500ms new=625ms mode=STABLE reason=STABLE_SIGNAL
+I (91368) USOS_OBS: health=87(FAULT) faults=6 | tasks=7 cpu=0.7% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (91374) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=150 err=0 | temperature=35.79C(ok)
+I (92375) USOS_ADAPT: sensor=ntc_main old=625ms new=781ms mode=STABLE reason=STABLE_SIGNAL
+I (92378) USOS_OBS: health=82(FAULT) faults=6 | tasks=7 cpu=1.0% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (92384) USOS_SENS: ntc_main[NTC_THERMISTOR] state=HEALTHY reads=151 err=0 | temperature=35.79C(ok)
+I (93385) USOS_ADAPT: sensor=ntc_main old=781ms new=500ms mode=DIAGNOSTIC reason=DEGRADED_HEALTH
+I (93388) USOS_OBS: health=77(FAULT) faults=6 | tasks=7 cpu=1.0% heap=250492B | ram=16164B q=1/1/16 drops=0 hwm=1652B
+I (93395) USOS_SENS: ntc_main[NTC_THERMISTOR] state=DEGRADED reads=152 err=0 | temperature=35.79C(ok)
