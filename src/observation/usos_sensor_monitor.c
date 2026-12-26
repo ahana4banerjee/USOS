@@ -117,7 +117,9 @@ static void update_value_metrics(usos_sensor_stats_t *st,
 
     bool from_cache = (ev->flags & USOS_OBS_FLAG_FROM_CACHE) != 0U;
     if (st->has_reading) {
-        if (!from_cache && usos_absf(ev->value - st->last_value) <= USOS_STUCK_EPSILON) {
+        bool is_bool_ch = (cfg != NULL && cfg->channels[0].type == USOS_VAL_BOOL);
+        if (!from_cache && !is_bool_ch &&
+            usos_absf(ev->value - st->last_value) <= USOS_STUCK_EPSILON) {
             st->stuck_count++;
         } else if (!from_cache) {
             st->stuck_count = 0U;
