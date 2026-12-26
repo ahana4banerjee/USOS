@@ -1,5 +1,6 @@
 #include "ldr_driver.h"
 #include "sensor_driver_types.h"
+#include "usos_pal_hw.h"
 #include <stdbool.h>
 #include <stddef.h>
 
@@ -10,7 +11,6 @@ static ldr_config_t s_cfg = {
     .atten = ADC_ATTEN_DB_12
 };
 
-static adc_oneshot_unit_handle_t s_adc_handle = NULL;
 static bool s_initialized = false;
 
 int ldr_driver_init(const ldr_config_t *cfg)
@@ -19,22 +19,7 @@ int ldr_driver_init(const ldr_config_t *cfg)
         s_cfg = *cfg;
     }
 
-    if (s_adc_handle == NULL) {
-        adc_oneshot_unit_init_cfg_t unit_cfg = {
-            .unit_id = s_cfg.unit,
-            .ulp_mode = ADC_ULP_MODE_DISABLE
-        };
-        if (adc_oneshot_new_unit(&unit_cfg, &s_adc_handle) != ESP_OK) {
-            s_initialized = false;
-            return SENSOR_DRV_ERR_COMM;
-        }
-    }
-
-    adc_oneshot_chan_cfg_t chan_cfg = {
-        .atten = s_cfg.atten,
-        .bitwidth = ADC_BITWIDTH_DEFAULT
-    };
-    if (adc_oneshot_config_channel(s_adc_handle, s_cfg.channel, &chan_cfg) != ESP_OK) {
+    if (usos_pal_adc_init((uint8_t)s_cfg.unit, (uint8_t)s_cfg.channel) != USOS_PAL_OK) {
         s_initialized = false;
         return SENSOR_DRV_ERR_COMM;
     }
@@ -45,10 +30,6 @@ int ldr_driver_init(const ldr_config_t *cfg)
 
 int ldr_driver_reinit(void)
 {
-    if (s_adc_handle != NULL) {
-        (void)adc_oneshot_del_unit(s_adc_handle);
-        s_adc_handle = NULL;
-    }
     s_initialized = false;
     return ldr_driver_init(NULL);
 }
@@ -63,7 +44,11 @@ int ldr_driver_read_raw(float *out_raw, float *out_volts)
     }
 
     int raw = 0;
-    if (adc_oneshot_read(s_adc_handle, s_cfg.channel, &raw) != ESP_OK) {
+    int rc = usos_pal_adc_read_raw((uint8_t)s_cfg.unit, (uint8_t)s_cfg.channel, &raw);
+    if (rc == USOS_PAL_ERR_TIMEOUT) {
+        return SENSOR_DRV_ERR_TIMEOUT;
+    }
+    if (rc != USOS_PAL_OK) {
         return SENSOR_DRV_ERR_COMM;
     }
     if (raw < 0 || raw > 4095) {
