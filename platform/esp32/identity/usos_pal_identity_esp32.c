@@ -51,6 +51,13 @@ int usos_pal_platform_get_info(usos_platform_info_t *out_info)
         return USOS_PAL_ERR_INVALID;
     }
 
+    static bool s_cached = false;
+    static usos_platform_info_t s_info;
+    if (s_cached) {
+        *out_info = s_info;
+        return USOS_PAL_OK;
+    }
+
     esp_chip_info_t chip;
     esp_chip_info(&chip);
 
@@ -91,5 +98,7 @@ int usos_pal_platform_get_info(usos_platform_info_t *out_info)
 #endif
 
     out_info->capabilities = caps;
+    s_info = *out_info;
+    s_cached = true;
     return USOS_PAL_OK;
 }

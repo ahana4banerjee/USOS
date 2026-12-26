@@ -58,12 +58,12 @@ void __wrap_app_main(void)
             usos_pal_log("USOS", "FATAL: RTOS PAL init failed");
             return;
         }
+        (void)usos_registry_init_sensors();
         if (usos_pal_task_start(usos_supervisor_task, NULL) != 0) {
             usos_pal_log("USOS", "FATAL: Failed to start usos_task");
             return;
         }
         usos_telemetry_start();
-        (void)usos_registry_init_sensors();
         s_usos_initialized = true;
         usos_pal_log("USOS", "Initialized (%u sensors registered)",
                      (unsigned)usos_registry_count());

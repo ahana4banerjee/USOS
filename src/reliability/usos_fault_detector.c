@@ -200,7 +200,8 @@ void usos_fault_detector_eval_runtime(uint32_t now_ms)
                 now_ms, USOS_SYSTEM_COMPONENT_ID, USOS_OBS_RUNTIME,
                 USOS_SEV_ERROR, 0, rt->total_cpu_permille);
 
-    latch_fault(&s_sys_active_mask, USOS_FAULT_WATCHDOG, (rt->wdt_status != 0),
+    latch_fault(&s_sys_active_mask, USOS_FAULT_WATCHDOG,
+                (rt->wdt_status != 0 && rt->wdt_status != -2),
                 now_ms, USOS_SYSTEM_COMPONENT_ID, USOS_OBS_RUNTIME,
                 USOS_SEV_CRITICAL, rt->wdt_status, (uint32_t)rt->wdt_status);
 }
