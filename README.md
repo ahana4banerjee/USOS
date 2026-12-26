@@ -1,7 +1,7 @@
 # USOS — Universal Sensor Operating System
 
 > **B.Tech Major Project (2-Semester Plan: Phase 4-1 & Phase 4-2)**  
-> **Current Status:** **Phase 4-1 (Stages 1–13) is COMPLETE & Wokwi Validated**, demonstrated end-to-end by our 12-sensor application ([examples/usos_complete_demo](examples/usos_complete_demo/main/main.c)) with live MQTT telemetry and NOC dashboard. **Stage 14 (Packaging & Phase 1 Freeze)** is next, and **Physical Hardware Validation** is scheduled for **Phase 4-2**.
+> **Current Status:** **Phase 4-1 (Stages 1–14) is COMPLETE, PACKAGED & FROZEN**, demonstrated end-to-end by our 12-sensor application ([examples/usos_complete_demo](examples/usos_complete_demo/main/main.c)) with live MQTT telemetry and NOC dashboard, plus the standalone zero-code acceptance test ([examples/stage14_zero_code_acceptance](examples/stage14_zero_code_acceptance/main/main.c)). **Physical Hardware Validation** is scheduled for **Phase 4-2**.
 
 ---
 
@@ -64,7 +64,7 @@ flowchart LR
 
 ---
 
-## 5. Supported Sensors & Properties (`drivers/`, `15/15` Bundled)
+## 5. Supported Sensors & Properties (`drivers/`)
 
 | # | Sensor | Category / Type | Interface / Bus | Channels & Quantities | Default Pins / Address & Properties | Verification Status |
 |---|---|---|---|---|---|---|

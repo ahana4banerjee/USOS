@@ -1,8 +1,8 @@
 # System and Software Architecture Specification
 ## Universal Sensor Operating System (USOS)
 
-**Document Version:** 1.0.0  
-**Status:** Frozen — Stage 1 Baseline  
+**Document Version:** 1.1.0  
+**Status:** Frozen — Phase 1 Complete (Stages 1–14, incl. `ADR-003` & `ADR-004`)  
 **Primary Source of Truth:** [USOS Complete Project Design.md](file:///d:/Projects/College/USOS/USOS%20Complete%20Project%20Design.md) | [SRS.md](file:///d:/Projects/College/USOS/SRS.md)
 
 ---
