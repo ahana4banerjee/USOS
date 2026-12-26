@@ -1,50 +1,51 @@
 # USOS — Universal Sensor Operating System
 
 > **B.Tech Major Project (2-Semester Plan: Phase 4-1 & Phase 4-2)**  
-> **Current Status:** **Phase 4-1 Core (Stages 1–8) is COMPLETE & Wokwi Validated.** Phase 4-1 is now being extended with **Stages 9–14 (`PLANNED`)** for scalable multi-channel sensors, clean ESP32 platform abstraction, and 15+ Wokwi sensors. **Physical Hardware Validation Pending** (scheduled for Phase 2 / Phase 4-2).
+> **Current Status:** **Phase 4-1 (Stages 1–13) is COMPLETE & Wokwi Validated**, demonstrated end-to-end by our 12-sensor application ([examples/usos_complete_demo](examples/usos_complete_demo/main/main.c)) with live MQTT telemetry and NOC dashboard. **Stage 14 (Packaging & Phase 1 Freeze)** is next, and **Physical Hardware Validation** is scheduled for **Phase 4-2**.
 
 ---
 
 ## 1. Overview of the Project
 
-**USOS (Universal Sensor Operating System)** is a lightweight software layer ("smart supervisor") that sits inside an **ESP32 microcontroller** running **FreeRTOS**.
+**USOS (Universal Sensor Operating System)** is a lightweight reliability middleware layer ("smart supervisor") that sits above **FreeRTOS** on an **ESP32 microcontroller**.
 
-Normally, when an IoT device reads sensors (like temperature, pressure, distance, or light), the developer's app just asks each sensor for a number and hopes everything works. If a wire comes loose, a sensor freezes on the same number, or the device runs low on memory, a normal app either crashes, sends wrong numbers, or wastes battery/CPU checking steady sensors too often.
+Normally, when an embedded application reads multiple sensors (temperature, pressure, motion, distance, gas, light, RFID, buttons), the developer has to write and maintain separate driver code, retry loops, timeouts, bus-sharing locks, and health checks for every sensor. If a wire loosens, a sensor freezes, or the system gets busy, the app either crashes, publishes stale data, or wastes CPU polling steady sensors too often.
 
-**USOS solves this automatically without forcing the developer to rewrite their sensor code.** It watches every sensor in the background, scores system health from `0` to `100`, detects faults early, tries safe automatic recovery steps, adjusts how often sensors are checked, and streams live status to a web dashboard—while still working 100% locally even if Wi-Fi or the internet goes down.
+**USOS handles all of this automatically.** With just `#include "usos.h"` and a single declarative `USOS_ADAPTER(...)` block, USOS owns the sensor drivers, initializes shared buses (`I2C`, `SPI`, `ADC1`, `GPIO`), auto-polls all sensors in the background, scores health from `0` to `100`, detects faults, runs bounded self-healing recovery, adapts sampling rates dynamically, and streams live telemetry to a web dashboard—while continuing to protect the device **100% locally** even if Wi-Fi or the dashboard goes offline.
 
 ---
 
 ## 2. Problem Statement
 
-In real-world embedded and IoT projects (smart homes, agriculture, healthcare, industrial monitoring), sensor systems face four common problems:
+In real-world embedded and IoT systems (smart environments, industrial monitoring, robotics, healthcare), multi-sensor applications face four recurring challenges:
 
-1. **Silent Sensor Failures:** A disconnected wire, loose I2C bus, or frozen sensor often returns `0`, `NaN`, or the same stale number without anyone noticing.
-2. **Repeated Boilerplate Code:** Developers have to manually write retry loops, timeouts, error logs, and watchdog checks for every single sensor in every project.
-3. **Wasted Power & CPU:** Conventional devices read every sensor at a fixed speed—even when temperature or light hasn't changed for hours—wasting CPU time and bus traffic.
-4. **Cloud Dependency:** Many dashboards stop working or block the device when Wi-Fi disconnects, instead of letting the microcontroller heal itself locally.
+1. **Silent Sensor Failures:** A disconnected wire, loose I2C bus, or frozen sensor often returns `0`, `NaN`, or stale values without the application noticing.
+2. **Driver & Boilerplate Duplication:** Developers repeatedly write per-sensor initialization, bus locking, retry logic, timeout guards, and watchdog checks in every project.
+3. **Wasted CPU & Bus Traffic:** Conventional firmware polls every sensor at a fixed rate—even when environmental readings have not changed—wasting CPU cycles and bus bandwidth.
+4. **Cloud Dependency:** Many monitoring systems stall or lose visibility when Wi-Fi disconnects, instead of operating autonomously on the microcontroller.
 
 ---
 
 ## 3. Solution & Block Diagram
 
-USOS adds a **non-blocking reliability layer** between the user's application and the sensor hardware, plus an optional live web dashboard:
+USOS inserts a **non-blocking reliability & abstraction layer** between the application and physical sensors, with an optional live telemetry pipeline:
 
 ```mermaid
 flowchart LR
-    APP["Your Sensor App<br/>(main.c — Unchanged)"] -->|"Calls DHT_Read(), etc."| WRAP["USOS Auto-Wrapper<br/>(Zero Boilerplate)"]
-    WRAP -->|"Actual Hardware Read"| SENS["Sensors<br/>(DHT22, BMP280, HC-SR04, LDR)"]
-    WRAP -->|"Non-Blocking Events"| OBS["Observation & Health Engine<br/>(Score 0–100 + Faults)"]
+    APP["Application (main.c)<br/>#include usos.h + USOS_ADAPTER(...)"] -->|"Zero Driver Code"| REG["USOS Registry & Built-in Drivers<br/>(15 Bundled Drivers + PAL)"]
+    REG -->|"Shared I2C0 / SPI2 / ADC1 / GPIO"| SENS["Physical / Virtual Sensors<br/>(12 Active Wokwi Sensors)"]
+    REG -->|"Non-Blocking Events"| OBS["Observation & Health Engine<br/>(0–100 Score + Fault Detection)"]
     OBS --> REC["Self-Healing Recovery<br/>(Retry → Reinit → Reset → Isolate)"]
     OBS --> ADP["Adaptive Sampling<br/>(Slow down when steady, speed up on change)"]
-    OBS -->|"Bounded Queue (Works Offline)"| MQTT["MQTT Telemetry"]
+    OBS -->|"Priority Queue (Works Offline)"| MQTT["MQTT Telemetry"]
     MQTT -->|"Wi-Fi"| API["FastAPI Backend + PostgreSQL"]
     API -->|"Live WebSocket + REST"| UI["React NOC Dashboard"]
 ```
 
-**How it works in plain terms:**
-- **Zero App Rewrite:** You keep your normal sensor calls (`DHT_Read`, `BMP280_ReadPressure`, etc.). USOS automatically intercepts them at compile/link time.
-- **Always Safe Offline:** Everything important (health checks, fault detection, recovery, adaptive speed) runs **locally on the ESP32**. If Wi-Fi or the server goes offline, USOS keeps protecting the device and saves critical fault alerts in a fixed-size queue until the connection returns.
+**How it supports your application:**
+- **Zero Driver Boilerplate:** Your `main.c` contains no register reads, no `i2c_new_master_bus()`, no `adc_oneshot_new_unit()`, and no manual polling loops.
+- **Shared-Bus Safe:** Multiple sensors share `I2C0` (`BMP180` + `MPU6050`) and `ADC1` (`LDR` + `NTC` + `MQ-2` + `Potentiometer` + `Joystick`) through USOS's Platform Abstraction Layer (`PAL`) without resource conflicts.
+- **Offline-First Reliability:** Health scoring, fault detection, recovery, and adaptive sampling run locally on FreeRTOS. Telemetry uses a bounded priority queue so critical fault/recovery events are preserved even if the network drops.
 
 ---
 
@@ -52,146 +53,154 @@ flowchart LR
 
 | Feature | How It Works (Simple Explanation) | Detailed Documentation |
 |---|---|---|
-| **Zero-Boilerplate Integration** | Add `#include "usos.h"` and one `USOS_ADAPTER(...)` block. CMake automatically generates the wrapper code. | [Architecture.md](Architecture.md), [ADR-001](docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md), [ADR-003](docs/architecture/ADR-003-Scalable-Sensor-Abstraction-and-Multi-Channel-Model.md), [ADR-004](docs/architecture/ADR-004-Platform-Identity-and-PAL-Architecture.md), [API_Specification.md](docs/design/API_Specification.md) |
-| **Continuous Observation** | Tracks every sensor read, latency, timeout, bus error, CPU %, free memory (heap), and FreeRTOS task stack space. | [SRS.md](SRS.md), [Stage3_Benchmark_Report.md](docs/testing/Stage3_Benchmark_Report.md) |
-| **Health Scoring (`0–100`) & Fault Detection** | Calculates an explainable health score using 6 factors (Communication, Validity, Latency, Freshness, Runtime, Memory) and flags faults like `COMM_FAILURE`, `TIMEOUT`, `OUT_OF_RANGE`, `STUCK_VALUE`, and `BUS_NACK`. | [ADR-002](docs/architecture/ADR-002-Core-Reliability-and-Telemetry-Design.md), [Stage4_Benchmark_Report.md](docs/testing/Stage4_Benchmark_Report.md) |
-| **Tiered Self-Healing Recovery** | Escalates safely step-by-step: `RETRY → REINIT_DRIVER → RESET_HW → ISOLATED`, then verifies that the sensor actually recovered before marking it healthy. | [Stage5_Recovery_Report.md](docs/testing/Stage5_Recovery_Report.md) |
-| **Adaptive Sampling** | Automatically slows down reading steady sensors (saving up to ~74–77% reads) and speeds up immediately when values change fast or health drops—while keeping fixed-rate sensors (`adaptive_allowed = false`) strictly on schedule. | [Stage6_Benchmark_Report.md](docs/testing/Stage6_Benchmark_Report.md) |
-| **Non-Blocking Telemetry & Live Dashboard** | Uses a fixed-size priority queue (protects critical fault/recovery events over routine snapshots) to stream JSON batches over MQTT to a FastAPI + PostgreSQL backend and a React live dashboard. | [Telemetry_Specification.md](docs/design/Telemetry_Specification.md), [Stage7_Telemetry_Benchmark_Report.md](docs/testing/Stage7_Telemetry_Benchmark_Report.md) |
-| **Testing & Project Journal** | Every stage is verified with host unit tests, ESP-IDF builds, and Wokwi ESP32 simulations. | [Test_Strategy.md](docs/testing/Test_Strategy.md), [Wokwi_Real_Drivers_Validation_Guide.md](docs/testing/Wokwi_Real_Drivers_Validation_Guide.md), [Roadmap.md](Roadmap.md), [CHANGELOG.md](CHANGELOG.md) |
+| **Zero-Code Application Integration** | Declare sensors once in `USOS_ADAPTER(...)`. USOS owns the drivers, binds them internally, and starts automatically before `app_main()`. | [Architecture.md](Architecture.md), [ADR-001](docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md), [ADR-003](docs/architecture/ADR-003-Scalable-Sensor-Abstraction-and-Multi-Channel-Model.md), [API_Specification.md](docs/design/API_Specification.md) |
+| **Platform Abstraction Layer (PAL)** | Isolates ESP32 hardware (`GPIO`, `ADC1`, `I2C`, `SPI`, `1-Wire`, `WDT`, `FreeRTOS`) behind portable `usos_pal_*` interfaces. | [ADR-004](docs/architecture/ADR-004-Platform-Identity-and-PAL-Architecture.md) |
+| **Continuous Observation** | Tracks every sensor read, multi-channel value, latency, timeout, bus error, CPU %, free heap, and FreeRTOS task stack high-water mark. | [SRS.md](SRS.md), [Stage3_Benchmark_Report.md](docs/testing/Stage3_Benchmark_Report.md) |
+| **Health Scoring (`0–100`) & Fault Detection** | Evaluates 6 weighted factors (Communication, Validity, Latency, Freshness, Runtime, Memory) and flags `COMM_FAILURE`, `TIMEOUT`, `OUT_OF_RANGE`, `STUCK_VALUE`, `MISSED_SAMPLES`, and `BUS_NACK`. | [ADR-002](docs/architecture/ADR-002-Core-Reliability-and-Telemetry-Design.md), [Stage4_Benchmark_Report.md](docs/testing/Stage4_Benchmark_Report.md) |
+| **Tiered Self-Healing Recovery** | Escalates safely on communication faults: `RETRY → REINIT_DRIVER → RESET_HW → ISOLATED`, verifying recovery before restoring health. | [Stage5_Recovery_Report.md](docs/testing/Stage5_Recovery_Report.md) |
+| **Adaptive Sampling** | Slows down steady sensors (`STABLE_SIGNAL`) to save CPU/bus traffic and immediately drops to diagnostic rates (`DIAGNOSTIC`) when health degrades or values change rapidly. | [Stage6_Benchmark_Report.md](docs/testing/Stage6_Benchmark_Report.md) |
+| **Non-Blocking Telemetry & Live Dashboard** | Streams JSON snapshots and prioritized events over MQTT (`usos/<device_id>/*`) to a FastAPI + PostgreSQL backend and React NOC Dashboard. | [Telemetry_Specification.md](docs/design/Telemetry_Specification.md), [Stage7_Telemetry_Benchmark_Report.md](docs/testing/Stage7_Telemetry_Benchmark_Report.md) |
+| **Verification & Project Journal** | Validated across host unit tests (`11/11` CTest), ESP-IDF `v5.5.6` builds, and Wokwi ESP32 simulations. | [Test_Strategy.md](docs/testing/Test_Strategy.md), [Stage12_Sensor_Verification_Report.md](docs/testing/Stage12_Sensor_Verification_Report.md), [Stage13_Scalability_Benchmark_Report.md](docs/testing/Stage13_Scalability_Benchmark_Report.md), [Roadmap.md](Roadmap.md), [CHANGELOG.md](CHANGELOG.md) |
 
 ---
 
-## 5. Validation Metrics (Stages 1 to 8 Summary)
-
-| Stage | What Was Built | Key Measured Result | Validation Status |
-|---|---|---|---|
-| **Stage 1** | Architecture, SRS & ADRs | Frozen specs (`FR`, `NFR`, `HLT`, `FLT`, `REC`, `ADP`, `TEL`, `PRF`) | Complete |
-| **Stage 2** | Adapter Registry, PAL & `--wrap` Proof | `4` sensors registered; zero-crash startup before `app_main()` | Host Tested (`test_stage2`) + Wokwi Validated |
-| **Stage 3** | Observation Engine | `0.4%` CPU overhead, `0` queue drops, `7,411 B` USOS static RAM | Host Tested (`test_stage3`) + Wokwi Validated |
-| **Stage 4** | Health & Fault Engine | `HEALTHY → DEGRADED → FAULT → HEALTHY` hysteresis; `+0.1%` CPU | Host Tested (`test_stage4`) + Wokwi Validated |
-| **Stage 5** | Recovery & Self-Healing Engine | Bounded `RETRY → REINIT → RESET → ISOLATED` (`~5.06 s` to isolate missing BMP280) | Host Tested (`test_stage5`) + Wokwi Validated |
-| **Stage 6** | Adaptive Sampling Engine | **77.1%** DHT/LDR & **44.8%–80.2%** BMP transaction reduction; fixed `1000 ms` enforced | Host Tested (`test_stage6`) + Wokwi Validated |
-| **Stage 7** | MQTT Telemetry, FastAPI, PostgreSQL & React UI | `10,315 B` core RAM (`42.2 KB` w/ telemetry), `0.5%` tel task CPU, `0` drops (`138.8 s` live run) | Host (`5/5` backend, `2/2` UI) + Live Wokwi Validated |
-| **Stage 8** | Zero-Boilerplate CMake Wrapper Generation | **0 B** binary size overhead (`0xe5800` B); `7/7` CTest suites pass; `60.6 s` Wokwi + live UI | Host Tested (`test_stage8`) + Wokwi Validated |
-| **Stage 9** | Scalable Multi-Channel Model & USOS-Owned Drivers | `USOS_MAX_SENSORS=16`, `USOS_MAX_CHANNELS=8`, Tier-2 dispatch, `drivers/` inside USOS; `8/8` CTest suites (`0.28 s`), `0xe6220` B `.bin` | Host Tested (`test_stage9`) + ESP-IDF Build Verified |
-| **Stage 10** | Platform Abstraction Layer & ESP32 Identity | `usos_pal_platform.h`, `usos_pal_telemetry.h`, `platform/esp32/*`, `0` platform includes in `src/`; `9/9` CTest (`1.02 s`), `0xe6cc0` B `.bin` | Host Tested (`test_stage10`) + ESP-IDF Build Verified |
-| **Stage 11** | 15-Sensor USOS Driver & Adapter Library | `15/15` drivers in `drivers/esp32/` + `drivers/adapters/`, `10/10` CTest (`1.17 s`), `0xe6e10` B `.bin` | Host Tested (`test_stage11`) + ESP-IDF Build Verified |
-| **Stage 12** | Individual Sensor Wokwi Verification | `12` zero-code Wokwi examples + [Manual Verification Guide](docs/testing/Stage12_Manual_Wokwi_Verification_Guide.md) (`BMP280` HW/custom-chip; `DS18B20` & `HX711` deferred) | **Wokwi Verified (`12/12`)** |
-| **Stage 13** | Multi-Sensor & 16-Sensor Scalability | `6` zero-code Wokwi configs (`A–F`) + [Benchmark Report](docs/testing/Stage13_Scalability_Benchmark_Report.md) (`11/11` CTest, `6/6` ESP-IDF + Wokwi) | **Complete (`6/6` Validated)** |
-| **Stage 14** *(Phase 1 Ext.)* | Component Packaging & Phase 1 Freeze | External-app zero-code acceptance test & final doc freeze | **Planned (Next)** |
-
-### Supported Sensors & Properties (`drivers/`, `15/15` Bundled)
+## 5. Supported Sensors & Properties (`drivers/`, `15/15` Bundled)
 
 | # | Sensor | Category / Type | Interface / Bus | Channels & Quantities | Default Pins / Address & Properties | Verification Status |
 |---|---|---|---|---|---|---|
 | 1 | **DHT22** | Environmental (Temp & Humidity) | GPIO (Single-Wire) | `2` (`temperature` °C, `humidity` %) | `GPIO 4` (`SDA`), internal pull-up; `min_rate ≥ 2000 ms`, Adaptive, range `-40..80 °C` | **Wokwi Verified** |
 | 2 | **BMP180** | Environmental (Pressure & Temp) | I2C | `2` (`pressure` hPa, `temperature` °C) | `I2C0` (`SDA=21, SCL=22`), addr `0x77`, `400 kHz`; Adaptive, range `300..1100 hPa` | **Wokwi Verified** |
-| 3 | **BMP280** | Environmental (Pressure) | I2C | `1` (`pressure` hPa) | `I2C0` (`SDA=21, SCL=22`), addr `0x76`; Adaptive, range `300..1100 hPa` | **ESP-IDF Built** *(No native Wokwi part; HW pending)* |
-| 4 | **NTC Thermistor** | Environmental (Temperature) | ADC | `1` (`temperature` °C) | `GPIO 35` (`ADC1_CH7`), Beta `3950 K`, 10k divider; Adaptive, range `-55..150 °C` | **Wokwi Verified** |
-| 5 | **DS18B20** | Environmental (Temperature) | 1-Wire | `1` (`temperature` °C) | `1-Wire` GPIO + `4.7 kΩ` pull-up, CRC-8; Adaptive, range `-55..125 °C` | **ESP-IDF Built** *(Stage 12 Wokwi deferred)* |
-| 6 | **HC-SR04** | Distance / Proximity | GPIO (Pulse/Echo) | `1` (`distance` cm) | `TRIG=GPIO 5`, `ECHO=GPIO 18`; `10 µs` trigger, Fixed `500 ms`, range `2..400 cm` | **Wokwi Verified** |
-| 7 | **PIR HC-SR501** | Distance / Proximity (Motion) | GPIO (Digital) | `1` (`motion` bool) | `GPIO 13` (`OUT`); `2000 ms` warmup, Fixed `500 ms`, range `0..1` | **Wokwi Verified** |
-| 8 | **LDR** | Light / Optical | ADC | `1` (`adc_raw` ADC) | `GPIO 34` (`ADC1_CH6`, `12-bit`); Adaptive, range `0..4095` | **Wokwi Verified** |
-| 9 | **MPU6050** | Motion / Inertial (IMU) | I2C | `7` (`accel_x/y/z` m/s², `gyro_x/y/z` °/s, `temp` °C) | `I2C0` (`SDA=21, SCL=22`), addr `0x68`; Fixed `200 ms`, range `±160` | **Wokwi Verified** |
-| 10 | **MQ-2** | Gas / Air Quality | ADC | `2` (`adc_raw` ADC, `voltage` V) | `GPIO 33` (`ADC1_CH5`, `12-bit`); Adaptive, range `0..4095` | **Wokwi Verified** |
-| 11 | **HX711** | Load / Force | GPIO (2-Wire Bitbang) | `1` (`raw_counts` 24-bit) | `DT` + `SCK` GPIO (`24-bit` signed); range `-8388608..8388607` | **ESP-IDF Built** *(Stage 12 Wokwi deferred)* |
-| 12 | **MFRC522** | Identification (RFID) | SPI | `2` (`card_present` bool, `uid` int32) | `SPI2` (`CS=5, SCK=18, MISO=19, MOSI=23, RST=22`); Fixed `500 ms` | **Wokwi Verified** |
-| 13 | **Potentiometer** | General I/O (Analog) | ADC | `2` (`adc_raw` ADC, `percent` %) | `GPIO 32` (`ADC1_CH4`, `12-bit`); Adaptive, range `0..4095` | **Wokwi Verified** |
-| 14 | **Analog Joystick** | General I/O (2-Axis + Button) | ADC + GPIO | `3` (`x_axis` ADC, `y_axis` ADC, `button` bool) | `VERT=GPIO 32`, `HORZ=GPIO 33`, `SEL=GPIO 25` (pull-up); Fixed `200 ms` | **Wokwi Verified** |
-| 15 | **Pushbutton** | General I/O (Digital) | GPIO (Digital) | `1` (`pressed` bool) | `GPIO 26` (active-low internal pull-up, `20 ms` debounce); Fixed `100 ms` | **Wokwi Verified** |
+| 3 | **NTC Thermistor** | Environmental (Temperature) | ADC | `1` (`temperature` °C) | `GPIO 35` (`ADC1_CH7`), Beta `3950 K`, 10k divider; Adaptive, range `-55..150 °C` | **Wokwi Verified** |
+| 4 | **HC-SR04** | Distance / Proximity | GPIO (Pulse/Echo) | `1` (`distance` cm) | `TRIG=GPIO 16`, `ECHO=GPIO 17` *(demo)*; `10 µs` trigger, Fixed `500 ms`, range `2..400 cm` | **Wokwi Verified** |
+| 5 | **PIR HC-SR501** | Distance / Proximity (Motion) | GPIO (Digital) | `1` (`motion` bool) | `GPIO 13` (`OUT`); `2000 ms` warmup, Fixed `500 ms`, range `0..1` | **Wokwi Verified** |
+| 6 | **LDR** | Light / Optical | ADC | `1` (`adc_raw` ADC) | `GPIO 34` (`ADC1_CH6`, `12-bit`); Adaptive, range `0..4095` | **Wokwi Verified** |
+| 7 | **MPU6050** | Motion / Inertial (IMU) | I2C | `7` (`accel_x/y/z` m/s², `gyro_x/y/z` °/s, `temp` °C) | `I2C0` (`SDA=21, SCL=22`), addr `0x68`; Fixed `500 ms` *(demo)*, range `±160` | **Wokwi Verified** |
+| 8 | **MQ-2** | Gas / Air Quality | ADC | `2` (`adc_raw` ADC, `voltage` V) | `GPIO 33` (`ADC1_CH5`, `12-bit`); Adaptive, range `0..4095` | **Wokwi Verified** |
+| 9 | **MFRC522** | Identification (RFID) | SPI | `2` (`card_present` bool, `uid` int32) | `SPI2` (`CS=5, SCK=18, MISO=19, MOSI=23, RST=14`); Fixed `500 ms` | **Wokwi Verified** |
+| 10 | **Potentiometer** | General I/O (Analog) | ADC | `2` (`adc_raw` ADC, `percent` %) | `GPIO 32` (`ADC1_CH4`, `12-bit`); Adaptive, range `0..4095` | **Wokwi Verified** |
+| 11 | **Analog Joystick** | General I/O (2-Axis + Button) | ADC + GPIO | `3` (`x_axis` ADC, `y_axis` ADC, `button` bool) | `VERT=GPIO 36 (VP)`, `HORZ=GPIO 39 (VN)`, `SEL=GPIO 25` (pull-up); Fixed `500 ms` | **Wokwi Verified** |
+| 12 | **Pushbutton** | General I/O (Digital) | GPIO (Digital) | `1` (`pressed` bool) | `GPIO 26` (active-low internal pull-up, `20 ms` debounce); Fixed `500 ms` | **Wokwi Verified** |
 
 > **Hardware Note:** All runtime validations above were performed using **Wokwi's virtual ESP32 and virtual sensors** (`Physical Hardware Validation Pending`).
 
 ---
 
-## 6. Example of `main.c` (Adding Just Two Elements)
+## 6. Complete 12-Sensor Application Example (`main.c`)
 
-With Stage 9 complete, integrating USOS into an ESP-IDF sensor application requires **only `#include "usos.h"` and `USOS_ADAPTER(...)`**—USOS owns the drivers, auto-initializes, auto-polls, monitors health, recovers faults, and streams telemetry with zero driver or wrapper code in `main.c`:
+Our main demonstration application ([examples/usos_complete_demo/main/main.c](examples/usos_complete_demo/main/main.c)) runs **all 12 Wokwi-verified sensors simultaneously** on one ESP32 with Wi-Fi + MQTT telemetry enabled. The application code contains **zero driver or wrapper boilerplate**—it simply declares the sensors in `USOS_ADAPTER(...)` and reads USOS's observed values for clean serial display while USOS handles everything else in the background:
 
 ```c
+#include <stdio.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "usos.h"        /* 1. Include USOS */
+#include "usos.h"
+#include "usos_registry.h"
+#include "usos_observation.h"
 
-/* 2. Declare your sensors once (USOS owns drivers & auto-polls via Tier-2) */
 USOS_ADAPTER(
     .board = USOS_BOARD_ESP32,
-    .device_id = "esp32-baseline-01",
+    .device_id = "esp32-usos-complete-demo",
     .sensors = {
-        USOS_SENSOR_DHT22("dht_main", .address_or_pin = 4,
-                          .min_rate_ms = 2000, .max_rate_ms = 10000,
-                          .adaptive_allowed = true),
-        USOS_SENSOR_BMP280("bmp_env", .address_or_pin = 0x76,
-                           .min_rate_ms = 500, .max_rate_ms = 5000,
-                           .adaptive_allowed = true),
-        USOS_SENSOR_HCSR04("ultrasonic", .address_or_pin = 5,
-                           .echo_or_aux_pin = 18,
-                           .required_rate_ms = 500, .adaptive_allowed = false),
-        USOS_SENSOR_LDR("ldr_light", .address_or_pin = 34,
-                        .min_rate_ms = 1000, .max_rate_ms = 10000,
-                        .adaptive_allowed = true)
+        USOS_SENSOR_DHT22("dht22_main",         .address_or_pin = 4,  .min_rate_ms = 2000, .max_rate_ms = 10000, .adaptive_allowed = true),
+        USOS_SENSOR_BMP180("bmp180_main",       .bus_port = 0, .address_or_pin = 0x77, .min_rate_ms = 500, .max_rate_ms = 5000, .adaptive_allowed = true),
+        USOS_SENSOR_MPU6050("mpu6050_main",     .bus_port = 0, .address_or_pin = 0x68, .required_rate_ms = 500, .adaptive_allowed = false),
+        USOS_SENSOR_HCSR04("hcsr04_main",       .address_or_pin = 16, .echo_or_aux_pin = 17, .required_rate_ms = 500, .adaptive_allowed = false),
+        USOS_SENSOR_PIR_HCSR501("pir_main",     .address_or_pin = 13, .required_rate_ms = 500, .adaptive_allowed = false),
+        USOS_SENSOR_LDR("ldr_main",             .address_or_pin = 34, .min_rate_ms = 1000, .max_rate_ms = 10000, .adaptive_allowed = true),
+        USOS_SENSOR_NTC_THERMISTOR("ntc_main",  .address_or_pin = 35, .min_rate_ms = 500,  .max_rate_ms = 5000,  .adaptive_allowed = true),
+        USOS_SENSOR_MQ2("mq2_main",             .address_or_pin = 33, .min_rate_ms = 500,  .max_rate_ms = 5000,  .adaptive_allowed = true),
+        USOS_SENSOR_POTENTIOMETER("pot_main",   .address_or_pin = 32, .min_rate_ms = 200,  .max_rate_ms = 2000,  .adaptive_allowed = true),
+        USOS_SENSOR_JOYSTICK("joy_main",        .address_or_pin = 36, .echo_or_aux_pin = 39, .required_rate_ms = 500, .adaptive_allowed = false),
+        USOS_SENSOR_MFRC522("mfrc522_main",     .bus_port = 1, .address_or_pin = 5, .echo_or_aux_pin = 14, .required_rate_ms = 500, .adaptive_allowed = false),
+        USOS_SENSOR_PUSHBUTTON("btn_main",      .address_or_pin = 26, .required_rate_ms = 500, .adaptive_allowed = false)
     }
 );
 
+static void print_sensor_values(void)
+{
+    uint8_t n = usos_registry_count();
+    printf("\n=== USOS SENSOR VALUES (%u SENSORS) ===\n", (unsigned)n);
+    for (uint8_t i = 0U; i < n; ++i) {
+        const usos_sensor_entry_t *e = usos_registry_get(i);
+        const usos_sensor_stats_t *st = usos_observation_get_sensor(i);
+        if (e == NULL || e->config == NULL || st == NULL) { continue; }
+        printf("  [%2u] %-14s (%-14s):", (unsigned)i, e->config->id, usos_registry_sensor_type_str(e->config->type));
+        for (uint8_t c = 0U; c < e->config->channel_count && c < USOS_MAX_CHANNELS; ++c) {
+            const char *cname = (e->config->channels[c].name != NULL) ? e->config->channels[c].name : "ch";
+            const char *u = (e->config->channels[c].unit != NULL) ? e->config->channels[c].unit : "";
+            printf(" %s=%.2f%s", cname, st->channels[c].last_value, u);
+        }
+        printf("\n");
+    }
+}
+
 void app_main(void)
 {
-    float temperature = 0.0f, humidity = 0.0f, pressure = 0.0f, distance = 0.0f, light = 0.0f;
-
     while (1) {
-        /* Existing application calls remain 100% unchanged */
-        DHT_Read(&temperature);
-        humidity = DHT_GetLastHumidity();
-        BMP280_ReadPressure(&pressure);
-        HCSR04_ReadDistance(&distance);
-        LDR_ReadRaw(&light);
-
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        vTaskDelay(pdMS_TO_TICKS(2000));
+        print_sensor_values();
     }
 }
 ```
 
-See the full working example in [examples/baseline_sensors/main/main.c](examples/baseline_sensors/main/main.c) and [Stage8_Integration_Report.md](docs/testing/Stage8_Integration_Report.md).
-
 ---
 
-## 7. Screenshots of the Dashboard
+## 7. Dashboard Screenshots (12-Sensor Live Demonstration)
 
-Live captures from the **React + Vite NOC Dashboard** connected to the Wokwi ESP32 simulation over MQTT, FastAPI, and PostgreSQL:
+Live captures from the **React + Vite NOC Dashboard** connected to `esp32-usos-complete-demo` over MQTT (`broker.hivemq.com`), FastAPI, and PostgreSQL:
 
-### System Overview & Health Factors
-![USOS Dashboard — Overview](docs/assets/dashboard_overview.png)
+### System Overview & Health Factor Breakdown
+![USOS 12-Sensor Dashboard — Overview](docs/assets/demo_12sensors_overview.png)
 
-### Sensor Monitoring (DHT22, HC-SR04, LDR)
-![USOS Dashboard — DHT22](docs/assets/dashboard_sensors_dht22.png)
-![USOS Dashboard — Ultrasonic](docs/assets/dashboard_sensors_hcsr04.png)
-![USOS Dashboard — LDR](docs/assets/dashboard_sensors_ldr.png)
+### All 12 Active Sensors
+![USOS 12-Sensor Dashboard — Sensors](docs/assets/demo_12sensors_sensors.png)
 
-### FreeRTOS Runtime & Queue Monitoring
-![USOS Dashboard — Runtime](docs/assets/dashboard_runtime.png)
-
-### Fault Timeline & Self-Healing Recovery
-![USOS Dashboard — Faults & Recovery](docs/assets/dashboard_faults_recovery.png)
+### FreeRTOS Runtime, Heap & Queue Monitoring
+![USOS 12-Sensor Dashboard — Runtime](docs/assets/demo_12sensors_runtime.png)
 
 ### Adaptive Sampling & Interval Transitions
-![USOS Dashboard — Adaptive Sampling](docs/assets/dashboard_adaptive.png)
+![USOS 12-Sensor Dashboard — Adaptive Sampling](docs/assets/demo_12sensors_adaptive.png)
 
 ---
 
-## 8. Future Development (Planned Phase 4-2)
+## 8. What These Screenshots Show & How USOS Supports the Application
 
-Phase 4-2 (next semester) builds intelligence and hardware evaluation on top of the completed Phase 4-1 core (see [Roadmap.md](Roadmap.md)):
+The live captures above demonstrate USOS operating as a complete reliability and observability supervisor for the 12-sensor application:
 
-1. **Physical ESP32 Hardware Validation:** Bench-test all 4 sensors (DHT22, BMP280, HC-SR04 with 5V→3.3V divider, LDR) on physical ESP32 hardware.
-2. **Priority-Based Adaptive Management:** Keep critical sensors at full speed while throttling lower-priority sensors during high CPU or low memory pressure.
-3. **Cross-Component Fault Correlation:** Automatically recognize when multiple sensors on the same bus fail together (e.g., an I2C bus fault rather than separate sensor faults).
-4. **Long-Term Backend Analytics & Advanced Dashboard:** Track multi-hour reliability metrics (MTBF, recovery success rate, and estimated power/CPU savings).
-5. **Optional TinyML Experiment (`USOS_ENABLE_TINYML`):** Evaluate lightweight on-device ML anomaly detection strictly behind an optional compile-time flag.
-6. **Formal Comparative Evaluation:** Benchmark USOS vs. a conventional fixed-rate system across 1 to N sensors.
+1. **End-to-End Live Connectivity (`Overview`):**
+   - The top status bar confirms all four links are active simultaneously (`ESP32: ONLINE`, `MQTT: ONLINE`, `BACKEND: ONLINE`, `WS: ONLINE`) for device `esp32-usos-complete-demo`, with `ACTIVE SENSORS: 12` and `ACTIVE FAULTS: 0`.
+   - The **Health Factor Breakdown** explains why overall system health is `87/100`: `Communication = 100`, `Memory = 100`, `Latency = 98`, `Freshness = 93`, `Value Validity = 66` (reflecting 3 stationary sensors flagged as unchanged), and `Runtime = 40`.
+
+2. **Multi-Interface Coexistence Without Errors (`Sensors`):**
+   - All **12/12 sensors** (`mpu6050_main`, `hcsr04_main`, `pir_main`, `ldr_main`, `ntc_main`, `mq2_main`, `pot_main`, `joy_main`, `mfrc522_main`, `btn_main`, `bmp180_main`, `dht22_main`) report **`Comm Quality: 100%` and `Errors: 0`**, proving that USOS's PAL cleanly shares `I2C0` (`BMP180` + `MPU6050`), `ADC1` (`LDR` + `NTC` + `MQ-2` + `Potentiometer` + `Joystick`), `SPI2` (`MFRC522`), and `GPIO` without bus contention or ADC2/Wi-Fi conflicts.
+   - Boolean/digital sensors (`pir_main`, `btn_main`, `mfrc522_main`) remain `HEALTHY` (`Score: 94–97`) even when idle at `0.00`/`1.00`, while stationary continuous sensors (`mpu6050_main`, `pot_main`, `bmp180_main`) are flagged `DEGRADED` (`Score: 69–77`) until their values change.
+
+3. **Bounded, Deterministic Resource Footprint (`Runtime`):**
+   - Running all 12 sensors plus Wi-Fi and MQTT leaves **`135.5 KB` Free Heap** (`Min: 131.9 KB`) and uses **`57.7 KB` USOS Static RAM** across **`13` FreeRTOS tasks** (`usos_task` at `7.4%` CPU, `usos_tel_task` at `0.7%` CPU, `mqtt_task` at `0.4%` CPU).
+   - The **Telemetry Queue** (`3 / hwm 24`) shows **`Drops: 0`** and **`Coal: 70`**, confirming that routine periodic snapshots coalesce safely in-place without dropping critical events.
+
+4. **Autonomous Adaptive Sampling (`Adaptive`):**
+   - Steady sensors automatically scale up their polling intervals (`dht22_main`: `3125 → 3906 ms`, `ldr_main`: `1562 → 1952 ms`, `mq2_main` / `ntc_main`: `781 → 976 ms`, `reason=STABLE_SIGNAL`) to save CPU and bus bandwidth.
+   - As soon as `bmp180_main` enters `DEGRADED`, USOS automatically switches it to **`DIAGNOSTIC`** mode (`976 → 500 ms`, `reason=DEGRADED_HEALTH`) to inspect it faster—all with **zero adaptive logic** written in `main.c`.
 
 ---
 
-## 9. Authors
+## 9. Future Development (Planned Phase 4-2)
+
+Phase 4-2 (next semester) builds physical hardware validation, ecosystem growth, cross-board portability, and advanced intelligence on top of Phase 4-1 (see [Roadmap.md](Roadmap.md)):
+
+1. **Physical Hardware Verification for All Sensors:** Bench-test all bundled sensors (`DHT22`, `BMP180`, `BMP280`, `DS18B20`, `HC-SR04` with voltage divider, `PIR`, `LDR`, `NTC`, `MQ-2`, `HX711`, `MFRC522`, `MPU6050`, `Potentiometer`, `Joystick`, `Pushbutton`) on physical ESP32 hardware.
+2. **Adding More Sensors:** Expand the USOS-owned `drivers/` library with additional environmental, motion, power/current, and industrial sensors.
+3. **Expanding USOS for Arduino and STM32 Boards:** Implement `platform/arduino/` and `platform/stm32/` backends behind the Stage 10 Platform Abstraction Layer (`usos_pal_*`) so the same `USOS_ADAPTER(...)` application code runs across ESP32, Arduino, and STM32.
+4. **Priority-Based Adaptive Management:** Keep mission-critical sensors at full speed while throttling lower-priority sensors under high CPU or low memory pressure.
+5. **Cross-Component Fault Correlation:** Automatically correlate simultaneous failures on a shared bus (e.g., attributing `BMP180` + `MPU6050` failures to `I2C0` bus failure rather than isolating each sensor individually).
+6. **Long-Term Backend Analytics & Advanced Dashboard:** Track multi-hour reliability KPIs (MTBF, recovery success rate, and estimated CPU/power savings).
+7. **Optional TinyML Experiment (`USOS_ENABLE_TINYML`):** Evaluate lightweight on-device ML anomaly detection behind an optional compile-time flag.
+8. **Formal Comparative Evaluation:** Benchmark USOS against a conventional fixed-rate system across 1 to 16 sensors on physical hardware.
+
+---
+
+## 10. Authors
 
 - **Ahana Banerjee**
 - **G. Abhinikshith**
@@ -199,4 +208,3 @@ Phase 4-2 (next semester) builds intelligence and hardware evaluation on top of 
 - **G. Deepak**
 
 B.Tech 4th Year ECE IDP
-
