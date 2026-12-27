@@ -47,3 +47,6 @@ pnpm-debug.log*
 *.swp
 .DS_Store
 Thumbs.db
+
+# Local Wokwi verification logs
+docs/testing/stage12/*_log.txt
