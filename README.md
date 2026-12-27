@@ -1,7 +1,7 @@
 # USOS — Universal Sensor Operating System
 
 > **B.Tech Major Project (2-Semester Plan: Phase 4-1 & Phase 4-2)**  
-> **Current Status:** **Phase 4-1 (Stages 1–14) is COMPLETE, PACKAGED & FROZEN**, demonstrated end-to-end by our 12-sensor application ([examples/usos_complete_demo](examples/usos_complete_demo/main/main.c)) with live MQTT telemetry and NOC dashboard, plus the standalone zero-code acceptance test ([examples/stage14_zero_code_acceptance](examples/stage14_zero_code_acceptance/main/main.c)). **Physical Hardware Validation** is scheduled for **Phase 4-2**.
+> **Current Status:** **Phase 4-1 (Stages 1–14) is COMPLETE, PACKAGED & FROZEN**, demonstrated end-to-end by our 12-sensor application ([examples/usos_complete_demo](examples/usos_complete_demo/main/main.c)) with live MQTT telemetry and NOC dashboard. **Physical Hardware Validation** is scheduled for **Phase 4-2**.
 
 ---
 
@@ -53,14 +53,14 @@ flowchart LR
 
 | Feature | How It Works (Simple Explanation) | Detailed Documentation |
 |---|---|---|
-| **Zero-Code Application Integration** | Declare sensors once in `USOS_ADAPTER(...)`. USOS owns the drivers, binds them internally, and starts automatically before `app_main()`. | [Architecture.md](Architecture.md), [ADR-001](docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md), [ADR-003](docs/architecture/ADR-003-Scalable-Sensor-Abstraction-and-Multi-Channel-Model.md), [API_Specification.md](docs/design/API_Specification.md) |
+| **Zero-Code Application Integration** | Declare sensors once in `USOS_ADAPTER(...)`. USOS owns the drivers, binds them internally, and starts automatically before `app_main()`. | [ARCHITECTURE.md](ARCHITECTURE.md), [ADR-001](docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md), [ADR-003](docs/architecture/ADR-003-Scalable-Sensor-Abstraction-and-Multi-Channel-Model.md), [API_Specification.md](docs/design/API_Specification.md) |
 | **Platform Abstraction Layer (PAL)** | Isolates ESP32 hardware (`GPIO`, `ADC1`, `I2C`, `SPI`, `1-Wire`, `WDT`, `FreeRTOS`) behind portable `usos_pal_*` interfaces. | [ADR-004](docs/architecture/ADR-004-Platform-Identity-and-PAL-Architecture.md) |
 | **Continuous Observation** | Tracks every sensor read, multi-channel value, latency, timeout, bus error, CPU %, free heap, and FreeRTOS task stack high-water mark. | [SRS.md](SRS.md), [Stage3_Benchmark_Report.md](docs/testing/Stage3_Benchmark_Report.md) |
 | **Health Scoring (`0–100`) & Fault Detection** | Evaluates 6 weighted factors (Communication, Validity, Latency, Freshness, Runtime, Memory) and flags `COMM_FAILURE`, `TIMEOUT`, `OUT_OF_RANGE`, `STUCK_VALUE`, `MISSED_SAMPLES`, and `BUS_NACK`. | [ADR-002](docs/architecture/ADR-002-Core-Reliability-and-Telemetry-Design.md), [Stage4_Benchmark_Report.md](docs/testing/Stage4_Benchmark_Report.md) |
 | **Tiered Self-Healing Recovery** | Escalates safely on communication faults: `RETRY → REINIT_DRIVER → RESET_HW → ISOLATED`, verifying recovery before restoring health. | [Stage5_Recovery_Report.md](docs/testing/Stage5_Recovery_Report.md) |
 | **Adaptive Sampling** | Slows down steady sensors (`STABLE_SIGNAL`) to save CPU/bus traffic and immediately drops to diagnostic rates (`DIAGNOSTIC`) when health degrades or values change rapidly. | [Stage6_Benchmark_Report.md](docs/testing/Stage6_Benchmark_Report.md) |
 | **Non-Blocking Telemetry & Live Dashboard** | Streams JSON snapshots and prioritized events over MQTT (`usos/<device_id>/*`) to a FastAPI + PostgreSQL backend and React NOC Dashboard. | [Telemetry_Specification.md](docs/design/Telemetry_Specification.md), [Stage7_Telemetry_Benchmark_Report.md](docs/testing/Stage7_Telemetry_Benchmark_Report.md) |
-| **Verification & Project Journal** | Validated across host unit tests (`11/11` CTest), ESP-IDF `v5.5.6` builds, and Wokwi ESP32 simulations. | [Test_Strategy.md](docs/testing/Test_Strategy.md), [Stage12_Sensor_Verification_Report.md](docs/testing/Stage12_Sensor_Verification_Report.md), [Stage13_Scalability_Benchmark_Report.md](docs/testing/Stage13_Scalability_Benchmark_Report.md), [Roadmap.md](Roadmap.md), [CHANGELOG.md](CHANGELOG.md) |
+| **Verification & Project Journal** | Validated across host unit tests (`11/11` CTest), ESP-IDF `v5.5.6` builds, and Wokwi ESP32 simulations. | [Test_Strategy.md](docs/testing/Test_Strategy.md), [Stage12_Sensor_Verification_Report.md](docs/testing/Stage12_Sensor_Verification_Report.md), [Stage13_Scalability_Benchmark_Report.md](docs/testing/Stage13_Scalability_Benchmark_Report.md), [ROADMAP.md](ROADMAP.md), [CHANGELOG.md](CHANGELOG.md) |
 
 ---
 
@@ -185,9 +185,27 @@ The live captures above demonstrate USOS operating as a complete reliability and
 
 ---
 
-## 9. Future Development (Planned Phase 4-2)
+## 9. Comparison Benchmark
 
-Phase 4-2 (next semester) builds physical hardware validation, ecosystem growth, cross-board portability, and advanced intelligence on top of Phase 4-1 (see [Roadmap.md](Roadmap.md)):
+Side-by-side summary of the 12-sensor application **Without USOS** ([conventional_baseline](examples/conventional_baseline/main/main.c)) vs. **With USOS** ([usos_complete_demo](examples/usos_complete_demo/main/main.c)):
+
+| Metric | Without USOS (`conventional_baseline`) | With USOS (`usos_complete_demo`) |
+|---|---|---|
+| **Developer Code (`main/` LOC)** | `376` lines (`main.c` + `drivers.c` + `drivers.h`) | **`49` lines** (`main.c` only — **87% less code**) |
+| **Flash Binary (`.bin`)** | `218,112 B` (`0` reliability/network) | `246,400 B` (core only) / `977,088 B` (w/ Wi-Fi + MQTT) |
+| **CPU Utilization** | `0% – 5%` steady (`83%` boot) | `8.1% – 19.1%` (`~13.1%` avg w/ Wi-Fi + MQTT + 12 sensors) |
+| **Free Heap** | `298,896 B` (no network) | `80,176 B – 121,148 B` steady (auto-recovered after `1,200 B` MQTT spike) |
+| **DHT22 Polling** | Fixed `2000 ms` (~`30` reads / `60 s`) | **`7` reads** in `60.5 s` (`10,000 ms` `STABLE_SIGNAL` — **~76% fewer reads**) |
+| **Fault & Adaptive Control** | None (`rc` only) | Active (`STUCK_VALUE`, `MISSED_SAMPLES`, `HEAP_PRESSURE`, `DIAGNOSTIC`) |
+| **Offline Resilience** | N/A | **100% autonomous** (`MQTT disconnected` → local reads continue → auto-reconnected) |
+
+Refer to [PHASE1_COMPARISON_REPORT.md](docs/PHASE1_COMPARISON_REPORT.md) for the detailed comparison.
+
+---
+
+## 10. Future Development (Planned Phase 4-2)
+
+Phase 4-2 (next semester) builds physical hardware validation, ecosystem growth, cross-board portability, and advanced intelligence on top of Phase 4-1 (see [ROADMAP.md](ROADMAP.md)):
 
 1. **Physical Hardware Verification for All Sensors:** Bench-test all bundled sensors (`DHT22`, `BMP180`, `BMP280`, `DS18B20`, `HC-SR04` with voltage divider, `PIR`, `LDR`, `NTC`, `MQ-2`, `HX711`, `MFRC522`, `MPU6050`, `Potentiometer`, `Joystick`, `Pushbutton`) on physical ESP32 hardware.
 2. **Adding More Sensors:** Expand the USOS-owned `drivers/` library with additional environmental, motion, power/current, and industrial sensors.
@@ -198,9 +216,10 @@ Phase 4-2 (next semester) builds physical hardware validation, ecosystem growth,
 7. **Optional TinyML Experiment (`USOS_ENABLE_TINYML`):** Evaluate lightweight on-device ML anomaly detection behind an optional compile-time flag.
 8. **Formal Comparative Evaluation:** Benchmark USOS against a conventional fixed-rate system across 1 to 16 sensors on physical hardware.
 
+
 ---
 
-## 10. Authors
+## 11. Authors
 
 - **Ahana Banerjee**
 - **G. Abhinikshith**
