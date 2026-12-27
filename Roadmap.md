@@ -44,7 +44,7 @@ flowchart LR
 ### Stage 1: Architecture and Specification `[FROZEN / COMPLETE]`
 - **Objective:** Establish the complete engineering, architectural, and interface baseline before writing implementation code.
 - **Tasks:**
-  - Finalize `SRS.md`, `Architecture.md`, `Roadmap.md`, `API_Specification.md`, `Test_Strategy.md`, `STAGE_1_REVIEW.md`, and ADRs.
+  - Finalize `SRS.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `API_Specification.md`, `Test_Strategy.md`, `STAGE_1_REVIEW.md`, and ADRs.
   - Resolve build framework choice (ESP-IDF with CMake) and `USOS_ADAPTER` interception strategy.
   - Define health, fault, recovery, adaptive (pass-through default), and telemetry data contracts.
 - **Expected Deliverables:** Frozen documentation suite in root and `docs/`.
@@ -185,7 +185,7 @@ flowchart LR
 
 ### Stage 14: Documentation, Packaging and Phase 1 Freeze `[COMPLETE — PHASE 1 FROZEN]`
 - **Objective:** Package USOS as a self-contained reusable ESP-IDF component (consumable by external projects without copying internal driver files), verify a concrete **Zero-Code Acceptance Test** (`#include "usos.h"` + `USOS_ADAPTER(...)` with empty/business-only `app_main()`), and freeze Phase 1 (Stages 1–14) documentation.
-- **Expected Deliverables:** Reusable `USOS` component packaging ([idf_component.yml](file:///d:/Projects/College/USOS/idf_component.yml)), external-app zero-code acceptance test (`examples/stage14_zero_code_acceptance/`), [Stage14_Phase1_Freeze_Report.md](file:///d:/Projects/College/USOS/docs/testing/Stage14_Phase1_Freeze_Report.md), and synchronized `Architecture.md`, `SRS.md`, `Roadmap.md`, `README.md`, `CHANGELOG.md`, and `Test_Strategy.md`.
+- **Expected Deliverables:** Reusable `USOS` component packaging ([idf_component.yml](file:///d:/Projects/College/USOS/idf_component.yml)), external-app zero-code acceptance test (`examples/stage14_zero_code_acceptance/`), [Stage14_Phase1_Freeze_Report.md](file:///d:/Projects/College/USOS/docs/testing/Stage14_Phase1_Freeze_Report.md), and synchronized `ARCHITECTURE.md`, `SRS.md`, `ROADMAP.md`, `README.md`, `CHANGELOG.md`, and `Test_Strategy.md`.
 - **Dependencies:** Phase 4-1 Stage 13.
 - **Validation Criteria:** External ESP-IDF app consumes `USOS` with zero copied driver/platform files and zero manual sensor-reading calls; `Physical Hardware Validation Pending` clearly tracked for Phase 2.
 - **Verification Status:** **COMPLETE** — `idf_component.yml` added, `examples/stage14_zero_code_acceptance` built cleanly on ESP-IDF `v5.5.6` (`0x3aea0` B `.bin`, `77%` free), `scripts/check_platform_isolation.ps1` passed (`0` violations), and `11/11` CTest suites passed. **Phase 4-1 Frozen; Physical Hardware Validation Pending for Phase 4-2.**
