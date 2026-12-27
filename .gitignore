@@ -50,3 +50,6 @@ Thumbs.db
 
 # Local Wokwi verification logs
 docs/testing/stage12/*_log.txt
+
+# Uncompressed release staging directory (keep USOS-v1.0.0.zip)
+dist/USOS-v1.0.0/
