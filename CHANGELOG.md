@@ -11,7 +11,7 @@
 ### What We Built
 - **ESP-IDF Component Packaging (`idf_component.yml`):** Packaged USOS (`v1.0.0`, `esp32`, `idf >= 5.5.0`) as a self-contained reusable ESP-IDF component.
 - **External Zero-Code Acceptance Test (`examples/stage14_zero_code_acceptance/`):** Verified a standalone ESP-IDF application consuming `USOS` via `EXTRA_COMPONENT_DIRS` + `REQUIRES USOS` with **only** `#include "usos.h"` + `USOS_ADAPTER(...)` and an empty `app_main()` loop.
-- **Phase 1 Freeze Documentation:** Created `docs/testing/Stage14_Phase1_Freeze_Report.md` and synchronized `Roadmap.md`, `SRS.md`, `Architecture.md`, `Test_Strategy.md`, `README.md`, and `CHANGELOG.md`.
+- **Phase 1 Freeze Documentation:** Created `docs/testing/Stage14_Phase1_Freeze_Report.md` and synchronized `ROADMAP.md`, `SRS.md`, `ARCHITECTURE.md`, `Test_Strategy.md`, `README.md`, and `CHANGELOG.md`.
 
 ### Verification Results
 - **Host & Isolation:** `scripts/check_platform_isolation.ps1` passed (`0` violations); `11/11` CTest suites passed in `1.89 s`.
@@ -94,7 +94,7 @@
 - **Repository Audit & Gap Analysis:** Audited `src/`, `include/`, `platform/`, and `examples/` — confirmed core reliability engines are sensor-model-independent, and identified single-scalar `float` observations, Tier-1 `--wrap` multi-instance collision, missing `USOS_BUS_1WIRE`, no-op PAL stubs, and direct FreeRTOS/ESP-IDF includes in `src/telemetry/`.
 - **ADR-003 (`docs/architecture/ADR-003-Scalable-Sensor-Abstraction-and-Multi-Channel-Model.md`):** Finalized two-axis sensor categorization, capability bitmasks, statically bounded multi-channel sample (`USOS_MAX_CHANNELS = 8`), Tier-2 instance-based adapter dispatch alongside Tier-1 `--wrap`, source-level compatibility (without claiming binary ABI compatibility), and reusable `drivers/{interfaces,esp32,adapters}` separation.
 - **ADR-004 (`docs/architecture/ADR-004-Platform-Identity-and-PAL-Architecture.md`):** Finalized `usos_platform_info_t` (explicit compile-time board + runtime MCU discovery), board-aware capability validation, separated PAL headers (`usos_pal_platform.h`, `usos_pal_rtos.h`, `usos_pal_hw.h`, `usos_pal_telemetry.h`), and `platform/{common,esp32,mock}` isolation.
-- **Updated Specifications & Plans:** Synchronized `Architecture.md`, `SRS.md` (`SCL-001`–`SCL-006`, `PLT-001`–`PLT-003`), `Roadmap.md` (added Phase 1 Stages 9–14, keeping Phase 2 separate), `USOS Complete Project Design.md`, `Test_Strategy.md`, and `README.md`—establishing complete USOS ownership of `drivers/` and `platform/`, zero-code application integration (`#include "usos.h"` + `USOS_ADAPTER(...)`), and Stage 14 reusable component packaging. *(All Stage 9–14 items remain `PLANNED`.)*
+- **Updated Specifications & Plans:** Synchronized `ARCHITECTURE.md`, `SRS.md` (`SCL-001`–`SCL-006`, `PLT-001`–`PLT-003`), `ROADMAP.md` (added Phase 1 Stages 9–14, keeping Phase 2 separate), `USOS Complete Project Design.md`, `Test_Strategy.md`, and `README.md`—establishing complete USOS ownership of `drivers/` and `platform/`, zero-code application integration (`#include "usos.h"` + `USOS_ADAPTER(...)`), and Stage 14 reusable component packaging. *(All Stage 9–14 items remain `PLANNED`.)*
 
 ---
 
@@ -286,7 +286,7 @@
 
 ### What We Built
 - Established the complete engineering baseline before writing any C/C++ code:
-  - **Primary Docs:** `SRS.md` (requirements with unique IDs `FR-*`, `NFR-*`, `ADP-*`, etc.), `Architecture.md` (12-module layered design + Mermaid diagrams), `Roadmap.md` (Phase 4-1 & 4-2 milestones), and `README.md` (project overview tailored for B.Tech 4th Year ECE Major Project).
+  - **Primary Docs:** `SRS.md` (requirements with unique IDs `FR-*`, `NFR-*`, `ADP-*`, etc.), `ARCHITECTURE.md` (12-module layered design + Mermaid diagrams), `ROADMAP.md` (Phase 4-1 & 4-2 milestones), and `README.md` (project overview tailored for B.Tech 4th Year ECE Major Project).
   - **Supporting Docs:** `CONTRIBUTING.md`, `.gitignore`, `docs/design/API_Specification.md`, `docs/testing/Test_Strategy.md`, `docs/architecture/ADR-001` & `ADR-002`, and `STAGE_1_REVIEW.md`.
 
 ### Why We Did Documentation First

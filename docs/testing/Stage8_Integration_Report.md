@@ -3,7 +3,7 @@
 **Document Version:** 1.0.0  
 **Date:** 2026-12-11  
 **ESP-IDF Version:** `v5.5.6` (`xtensa-esp-elf`)  
-**Related Documents:** [ADR-001](file:///d:/Projects/College/USOS/docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md) | [Architecture.md](file:///d:/Projects/College/USOS/Architecture.md) | [Stage7_Telemetry_Benchmark_Report.md](file:///d:/Projects/College/USOS/docs/testing/Stage7_Telemetry_Benchmark_Report.md)
+**Related Documents:** [ADR-001](file:///d:/Projects/College/USOS/docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md) | [ARCHITECTURE.md](file:///d:/Projects/College/USOS/ARCHITECTURE.md) | [Stage7_Telemetry_Benchmark_Report.md](file:///d:/Projects/College/USOS/docs/testing/Stage7_Telemetry_Benchmark_Report.md)
 
 ---
 
@@ -25,7 +25,7 @@ Stage 8 eliminates all manual `__wrap_*`, `__real_*`, and trampoline boilerplate
   - [examples/stage5_fault_injection/main/main.c](file:///d:/Projects/College/USOS/examples/stage5_fault_injection/main/main.c)
   - [examples/stage6_adaptive/main/main.c](file:///d:/Projects/College/USOS/examples/stage6_adaptive/main/main.c)
 - **Host Unit Tests:** [tests/unit/test_stage8.c](file:///d:/Projects/College/USOS/tests/unit/test_stage8.c), [tests/unit/test_stage8_drivers.c](file:///d:/Projects/College/USOS/tests/unit/test_stage8_drivers.c), [tests/unit/CMakeLists.txt](file:///d:/Projects/College/USOS/tests/unit/CMakeLists.txt)
-- **Documentation:** [README.md](file:///d:/Projects/College/USOS/README.md), [Architecture.md](file:///d:/Projects/College/USOS/Architecture.md), [Roadmap.md](file:///d:/Projects/College/USOS/Roadmap.md), [CHANGELOG.md](file:///d:/Projects/College/USOS/CHANGELOG.md), [ADR-001](file:///d:/Projects/College/USOS/docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md)
+- **Documentation:** [README.md](file:///d:/Projects/College/USOS/README.md), [ARCHITECTURE.md](file:///d:/Projects/College/USOS/ARCHITECTURE.md), [ROADMAP.md](file:///d:/Projects/College/USOS/ROADMAP.md), [CHANGELOG.md](file:///d:/Projects/College/USOS/CHANGELOG.md), [ADR-001](file:///d:/Projects/College/USOS/docs/architecture/ADR-001-Build-Framework-and-Integration-Mechanism.md)
 
 ---
 
