@@ -6,6 +6,15 @@
 
 ---
 
+## [Phase 4-1 — v1.0.0 ZIP Distribution & External Validation] — 2026-12-27
+
+### What We Built
+- **Clean Release Package (`dist/USOS-v1.0.0/` & `dist/USOS-v1.0.0.zip`):** Packaged `CMakeLists.txt`, `idf_component.yml`, `Kconfig`, `LICENSE`, `README.md`, `RELEASE_NOTES.md`, `cmake/`, `drivers/`, `include/`, `platform/`, `src/`, and `docs/{USOS_Installation_and_Integration_Guide.md,Supported_Platforms.md}` (`121,250 B` ZIP).
+- **Independent External Consumer Validation (`D:\Projects\College\USOS_External_Validation\`):** Extracted `USOS-v1.0.0.zip` directly into `components/USOS/` outside the USOS repository and built `usos_external_validation.bin` (`0x3aef0` B, `77%` partition free, `0` errors) on ESP-IDF `v5.5.6` using only `#include "usos.h"` + `USOS_ADAPTER(...)`.
+- **Distribution Validation Report:** Created `docs/testing/USOS_Distribution_Validation_Report.md`.
+
+---
+
 ## [Phase 4-1 — Stage 14: Documentation, Packaging & Phase 1 Freeze (Complete)] — 2026-12-27
 
 ### What We Built

@@ -417,3 +417,9 @@ All Stage 1 architectural decisions are **frozen** in [ADR-001](file:///d:/Proje
 
 - **[ADR-003](docs/architecture/ADR-003-Scalable-Sensor-Abstraction-and-Multi-Channel-Model.md):** Establishes two-axis sensor categorization, capability bitmasks, static `USOS_MAX_CHANNELS = 8` multi-channel samples, Tier-2 instance-based dispatch for multi-instance/shared-bus sensors, and source-level compatibility.
 - **[ADR-004](docs/architecture/ADR-004-Platform-Identity-and-PAL-Architecture.md):** Establishes `usos_platform_info_t` (explicit compile-time board + runtime MCU discovery), capability validation, and strict separation of RTOS, HW, Platform, and Telemetry Transport PALs under `platform/common/`, `platform/esp32/`, and `platform/mock/`.
+
+---
+
+## 28. Component Packaging & ZIP Distribution (`v1.0.0`)
+
+USOS is packaged as a self-contained ESP-IDF component (`dist/USOS-v1.0.0.zip`) containing `CMakeLists.txt`, `idf_component.yml`, `Kconfig`, `LICENSE`, `cmake/`, `include/`, `src/`, `drivers/`, `platform/`, and `docs/{USOS_Installation_and_Integration_Guide.md,Supported_Platforms.md}`. Extracting it directly into `<App>/components/USOS/` enables independent ESP-IDF builds without referencing the development repository (verified via `D:\Projects\College\USOS_External_Validation\`, `0x3aef0` B `.bin`; see [USOS_Distribution_Validation_Report.md](docs/testing/USOS_Distribution_Validation_Report.md)).

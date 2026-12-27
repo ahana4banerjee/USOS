@@ -5,6 +5,14 @@
 
 ---
 
+## Distribution & Release (`v1.0.0`)
+
+USOS is packaged as a self-contained **ESP-IDF component** (`dist/USOS-v1.0.0.zip`, `121,250 B`) that extracts directly into any ESP-IDF application's `components/USOS/` directory with zero copied drivers or manual glue code:
+- **Installation & Integration:** [USOS_Installation_and_Integration_Guide.md](docs/USOS_Installation_and_Integration_Guide.md) · [Supported_Platforms.md](docs/Supported_Platforms.md)
+- **Release & External Validation:** [RELEASE_NOTES.md](RELEASE_NOTES.md) · [USOS_Distribution_Validation_Report.md](docs/testing/USOS_Distribution_Validation_Report.md) (`0x3aef0` B `.bin` built independently outside the USOS repo)
+
+---
+
 ## 1. Overview of the Project
 
 **USOS (Universal Sensor Operating System)** is a lightweight reliability middleware layer ("smart supervisor") that sits above **FreeRTOS** on an **ESP32 microcontroller**.
@@ -215,7 +223,6 @@ Phase 4-2 (next semester) builds physical hardware validation, ecosystem growth,
 6. **Long-Term Backend Analytics & Advanced Dashboard:** Track multi-hour reliability KPIs (MTBF, recovery success rate, and estimated CPU/power savings).
 7. **Optional TinyML Experiment (`USOS_ENABLE_TINYML`):** Evaluate lightweight on-device ML anomaly detection behind an optional compile-time flag.
 8. **Formal Comparative Evaluation:** Benchmark USOS against a conventional fixed-rate system across 1 to 16 sensors on physical hardware.
-
 
 ---
 
