@@ -2,7 +2,7 @@
 
 **Document Version:** 1.0.0  
 **Status:** Frozen — Stage 1 Baseline  
-**References:** [SRS.md](file:///d:/Projects/College/USOS/SRS.md) (`IF-001`–`IF-005`, `INT-001`–`INT-005`) | [Architecture.md](file:///d:/Projects/College/USOS/Architecture.md)
+**References:** [SRS.md](file:///d:/Projects/College/USOS/SRS.md) (`IF-001`–`IF-005`, `INT-001`–`INT-005`) | [ARCHITECTURE.md](file:///d:/Projects/College/USOS/ARCHITECTURE.md)
 
 ---
 

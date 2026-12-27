@@ -2,7 +2,7 @@
 
 **Document Version:** 1.0.0  
 **Status:** Frozen — Stage 1 Baseline  
-**References:** [SRS.md](file:///d:/Projects/College/USOS/SRS.md) (`TST-001`–`TST-004`, `PRF-001`–`PRF-006`) | [Roadmap.md](file:///d:/Projects/College/USOS/Roadmap.md)
+**References:** [SRS.md](file:///d:/Projects/College/USOS/SRS.md) (`TST-001`–`TST-004`, `PRF-001`–`PRF-006`) | [ROADMAP.md](file:///d:/Projects/College/USOS/ROADMAP.md)
 
 ---
 
